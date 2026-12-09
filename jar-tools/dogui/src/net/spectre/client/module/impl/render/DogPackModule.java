@@ -20,7 +20,7 @@ public final class DogPackModule extends ClientModule {
 
     public DogPackModule() {
         super("dog_pack", "Dog Pack",
-                "Dog-themed textures: paw hearts, a bone hunger bar, a paw crosshair, tennis-ball snowballs and pearls, a dog totem, bone sticks, dog biscuits and a smiling dog sun.",
+                "Dog-themed textures: paw hearts, a bone hunger bar, tennis-ball snowballs and pearls, a dog totem, bone sticks, dog biscuits and a smiling dog sun.",
                 ModuleCategory.VISUALS);
         if (!registered) {
             registered = true;
