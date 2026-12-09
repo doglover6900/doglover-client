@@ -1,0 +1,12 @@
+Doglover Client is a modified build of Spectre 0.9.24 by cody-raves, licensed GPL-3.0-only (see LICENSE_spectre).
+Original source: https://github.com/cody-raves/Spectre
+
+Modified by doglover6900 on 2026-12-08. Changes:
+- Display name "Spectre Client" changed to "Doglover Client" (window title, logs, UI text)
+- "Spectre Hive Map" renamed "Doglover Hive Map"
+- Atmosphere module renamed "Doglover Sky"; its "Spectre" palette renamed "Dog Park" with amber/plum dusk colors
+- Default theme changed to an amber accent with warm dark panels
+- Logo and window icons replaced with a paw; menu backdrop, menu scene layers and ghost mascots replaced with dog art
+- fabric.mod.json name, description and contributors updated
+The mod id, Java packages, config folder and share-code prefixes are unchanged.
+These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.
