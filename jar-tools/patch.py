@@ -40,6 +40,15 @@ CLASS_DIR = NEW + 'classes/'
 EXTRA = {'assets/spectre/textures/gui/dog_mascot.png': NEW + 'dog_mascot.png',
          'assets/spectre/textures/gui/dog_workspace_bg.png': NEW + 'dog_workspace_bg.png',
          'net/spectre/client/gui/DogDecor.class': CLASS_DIR + 'net/spectre/client/gui/DogDecor.class'}
+# applied to the final text of every String constant (after the rules above)
+POST = {
+    "Spectral Hood": "Glow Hood", "Spectral Halo": "Glow Halo", "Spectral Pendant": "Glow Pendant",
+    "Spectral Wisps": "Glow Wisps", "Spectral sun": "Glow sun",
+    "Doglover Client spectral sun": "Doglover Client glow sun",
+    "A ghost hood, wraith cowl or spectral halo for your player model.": "A ghost hood, wraith cowl or glowing halo for your player model.",
+    "Spectral ghost and stardust particles for totem pops, projectiles and footsteps.": "Glowing ghost and stardust particles for totem pops, projectiles and footsteps.",
+    ".gg/spectre": "Doglover Client",
+}
 LANG = {'key.spectre.open_gui': 'Open Doglover Client', 'key.category.spectre.controls': 'Doglover Client'}
 def sgn(v): return v - (1 << 32) if v >= (1 << 31) else v
 INT_PATCH = {
@@ -91,11 +100,11 @@ def patch_class(name, b):
         s = b[e[1]+3:e[1]+3+e[2]]
         try: s = s.decode('utf8')
         except Exception: continue
-        if s in table: repl[idx] = table[s]
-        elif s in SUB: repl[idx] = SUB[s]
-        else:
-            r = rewrite(s)
-            if r != s: repl[idx] = r
+        if s in table: r = table[s]
+        elif s in SUB: r = SUB[s]
+        else: r = rewrite(s)
+        r = POST.get(r, r)
+        if r != s: repl[idx] = r
     if not repl: return b, ni
     out = bytearray(); pos = 0
     for idx in sorted(repl, key=lambda x: cp[x][1]):
@@ -172,7 +181,10 @@ zout.writestr('NOTICE_doglover.txt', (
     '- "SPECTRE" headings (loading screen, module workspace, HUD bar, HUD editor, map, main-menu emblem) and keybind names changed to Doglover\n'
     '- The animated ghost mascot (WorkspaceMascot.drawRig/drawSplash) now draws a dog image via the new class DogDecor\n'
     '- The module workspace (ClickGuiRenderer.renderWorkspaceFrame) draws a dog-park backdrop via DogDecor\n'
+    '- Themed surfaces (SurfaceBackground.draw: panels, cards, tab bar) get a faint paw-print pattern via DogDecor\n'
+    '- The workspace backdrop drifts with the mouse and glows under the cursor; paw prints move away from the cursor; the mascot leans toward it\n'
     '  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)\n'
+    '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
 zout.close()
