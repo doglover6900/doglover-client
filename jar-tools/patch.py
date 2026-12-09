@@ -26,7 +26,21 @@ SUB = {"Minecraft \x01 - Spectre Client": "Minecraft \x01 - Doglover Client"}
 CLASS_EXACT = {
     "net/spectre/client/ClientBrand.class": {"Spectre": "Doglover"},
     "net/spectre/client/module/impl/render/AtmosphereModule.class": {"Spectre": "Dog Park", "Spectre Sky": "Doglover Sky"},
+    "net/spectre/client/gui/LoadingScreens.class": {"SPECTRE": "DOGLOVER"},
+    "net/spectre/client/gui/ClickGuiRenderer.class": {"SPECTRE": "DOGLOVER", "SPECTRE   /   YOUR WORKSPACE": "DOGLOVER   /   YOUR WORKSPACE"},
+    "net/spectre/client/map/HiveMapScreen.class": {"SPECTRE": "DOGLOVER", "SPECTRE   /   YOUR WORKSPACE": "DOGLOVER   /   YOUR WORKSPACE"},
+    "net/spectre/client/gui/HudRenderer.class": {"SPECTRE": "DOGLOVER"},
+    "net/spectre/client/gui/ImGuiScreen.class": {"SPECTRE": "DOGLOVER"},
+    "net/spectre/client/gui/HudEditorScreen.class": {"SPECTRE HUD Layout": "DOGLOVER HUD Layout"},
+    "net/spectre/client/gui/SuspectPanel.class": {"SPECTRE / DISCOVERIES": "DOGLOVER / DISCOVERIES"},
+    "net/spectre/client/gui/mainmenu/DuskEmblem.class": {"SPECTRE CLIENT": "DOGLOVER CLIENT"},
 }
+# classes rebuilt by dogui/Patch.java (ASM) and new classes/art, under newassets/
+CLASS_DIR = NEW + 'classes/'
+EXTRA = {'assets/spectre/textures/gui/dog_mascot.png': NEW + 'dog_mascot.png',
+         'assets/spectre/textures/gui/dog_workspace_bg.png': NEW + 'dog_workspace_bg.png',
+         'net/spectre/client/gui/DogDecor.class': CLASS_DIR + 'net/spectre/client/gui/DogDecor.class'}
+LANG = {'key.spectre.open_gui': 'Open Doglover Client', 'key.category.spectre.controls': 'Doglover Client'}
 def sgn(v): return v - (1 << 32) if v >= (1 << 31) else v
 INT_PATCH = {
     "net/spectre/client/config/ThemeStore.class": {-11084597: sgn(0xFFFFB347), -15195600: sgn(0xFF1C1420), -15722461: sgn(0xFF140E1A)},
@@ -34,6 +48,7 @@ INT_PATCH = {
 }
 
 def rewrite(s):
+    if s.startswith('SPECTRE / '): return 'DOGLOVER / ' + s[len('SPECTRE / '):]
     if 'Spectre' not in s: return s
     if s == 'Spectre' or s == 'SpectreClient': return s
     if 'SpectreProfile' in s or 'SpectreModule' in s: return s
@@ -120,8 +135,13 @@ changed = {}
 for info in zin.infolist():
     data = zin.read(info.filename); fn = info.filename
     if fn.endswith('.class'):
+        if os.path.isfile(CLASS_DIR + fn):
+            data = open(CLASS_DIR + fn, 'rb').read(); changed[fn] = 1
         data, n = patch_class(fn, data)
-        if n: changed[fn] = n
+        if n: changed[fn] = changed.get(fn, 0) + n
+    elif fn == 'assets/spectre/lang/en_us.json':
+        j = json.loads(data); j.update(LANG)
+        data = (json.dumps(j, indent=2) + '\n').encode(); changed[fn] = 1
     elif fn == 'fabric.mod.json':
         j = json.loads(data)
         j['name'] = 'Doglover Client'
@@ -136,6 +156,9 @@ for info in zin.infolist():
         data = open(NEW + fn[len('assets/spectre/textures/gui/'):], 'rb').read(); changed[fn] = 1
     ni = zipfile.ZipInfo(fn, date_time=info.date_time); ni.compress_type = info.compress_type; ni.external_attr = info.external_attr
     zout.writestr(ni, data)
+for fn, src in EXTRA.items():
+    zout.writestr(zipfile.ZipInfo(fn, date_time=(2026, 12, 8, 0, 0, 0)), open(src, 'rb').read(), compress_type=zipfile.ZIP_DEFLATED)
+    changed[fn] = 1
 zout.writestr('NOTICE_doglover.txt', (
     'Doglover Client is a modified build of Spectre 0.9.24 by cody-raves, licensed GPL-3.0-only (see LICENSE_spectre).\n'
     'Original source: https://github.com/cody-raves/Spectre\n\n'
@@ -146,6 +169,10 @@ zout.writestr('NOTICE_doglover.txt', (
     '- Default theme changed to an amber accent with warm dark panels\n'
     '- Logo and window icons replaced with a paw; menu backdrop, menu scene layers and ghost mascots replaced with dog art\n'
     '- fabric.mod.json name, description and contributors updated\n'
+    '- "SPECTRE" headings (loading screen, module workspace, HUD bar, HUD editor, map, main-menu emblem) and keybind names changed to Doglover\n'
+    '- The animated ghost mascot (WorkspaceMascot.drawRig/drawSplash) now draws a dog image via the new class DogDecor\n'
+    '- The module workspace (ClickGuiRenderer.renderWorkspaceFrame) draws a dog-park backdrop via DogDecor\n'
+    '  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
 zout.close()
