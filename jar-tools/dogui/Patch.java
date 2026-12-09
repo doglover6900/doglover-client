@@ -107,6 +107,27 @@ public class Patch {
         r.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "hudCard", "(" + DL + "FFFFFF)V", false));
         card.instructions.insert(border, r);
         write(hn, out.resolve(hc));
-        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card");
+
+        // Module list: grow the array in BuiltinModuleProvider.createModules by one and add DogPackModule last.
+        String bp = "net/spectre/client/module/BuiltinModuleProvider.class";
+        ClassNode bn = read(in.resolve(bp));
+        MethodNode create = method(bn, "createModules", "()Ljava/util/List;");
+        IntInsnNode size = null; AbstractInsnNode listOf = null;
+        for (AbstractInsnNode n : create.instructions) {
+            if (size == null && n instanceof IntInsnNode ii && n.getNext() instanceof TypeInsnNode t && t.getOpcode() == Opcodes.ANEWARRAY) size = ii;
+            if (n instanceof MethodInsnNode mi && mi.owner.equals("java/util/List") && mi.name.equals("of")) listOf = n;
+        }
+        if (size == null || listOf == null) throw new IllegalStateException("createModules layout changed");
+        int count = size.operand;
+        size.operand = count + 1;
+        String dog = "net/spectre/client/module/impl/render/DogPackModule";
+        InsnList d = new InsnList();
+        d.add(new InsnNode(Opcodes.DUP)); d.add(new IntInsnNode(Opcodes.SIPUSH, count));
+        d.add(new TypeInsnNode(Opcodes.NEW, dog)); d.add(new InsnNode(Opcodes.DUP));
+        d.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, dog, "<init>", "()V", false));
+        d.add(new InsnNode(Opcodes.AASTORE));
+        create.instructions.insertBefore(listOf, d);
+        write(bn, out.resolve(bp));
+        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card, BuiltinModuleProvider.createModules (" + count + " -> " + (count + 1) + " modules)");
     }
 }
