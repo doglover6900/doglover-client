@@ -1,0 +1,13 @@
+// Cloudflare Workers config for the Doglover Client website.
+// The site is static: the files in website/ are served as Worker static assets (no Worker script).
+// Deploy from this folder with:  npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "doglover-client",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./website",
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": true
+}
