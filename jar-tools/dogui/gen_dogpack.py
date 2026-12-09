@@ -157,7 +157,7 @@ def items():
     gold = {'o': hexc('6b3a10'), 'd': hexc('a8641c'), 'm': hexc('e0a13a'), 'h': hexc('ffd76a'), 'w': hexc('fff2b8'),
             'g': hexc('1fd36b'), 'n': hexc('3a1d08'), 'p': hexc('ff8fa0')}
     # Totem of Undying -> golden dog idol (floppy ears, emerald eyes, pink tongue)
-    save(grid([
+    totem_img = grid([
         "................",
         "....oooooooo....",
         "..oodmmhhmmdoo..",
@@ -174,7 +174,11 @@ def items():
         "....oddppddo....",
         ".....ooppoo.....",
         "......oooo......",
-    ], gold), 'item/totem_of_undying.png')
+    ], gold)
+    # Doglover: drawn at half size (16px idol centred on a 32px canvas) - the full-size idol covered too much of the screen
+    small = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    small.paste(totem_img, (8, 8), totem_img)
+    save(small, 'item/totem_of_undying.png')
 
     def ball(core, shade, dark, seam):
         rows = [

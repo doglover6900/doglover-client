@@ -165,6 +165,108 @@ public class Patch {
         u.add(new MethodInsnNode(Opcodes.INVOKESTATIC, hook, "render", "(" + cm + vis + "Lnet/spectre/client/event/impl/Render3DEvent;)V", false));
         r3.instructions.insert(u);
         write(sn, out.resolve(sc + ".class"));
+
+        // SkyMesh.draw (all Doglover Sky meshes)
+        String skm = "net/spectre/client/module/impl/render/SkyMesh";
+        ClassNode mn = read(in.resolve(skm + ".class"));
+        MethodNode skyDraw = method(mn, "draw", "(Lcom/mojang/blaze3d/vertex/PoseStack;F)V");
+        // The real hand bug: SkyMesh.draw handed the live model-view stack to DynamicUniforms.writeTransform. The
+        // stored Transform keeps that object, so after popMatrix it silently "equals" the hand's transform and the
+        // hand is drawn with the sky's stale uniform slice. Vanilla passes a copy; so do we now.
+        int copied = 0;
+        for (AbstractInsnNode n : skyDraw.instructions.toArray()) {
+            if (!(n instanceof MethodInsnNode mi) || !mi.owner.equals("com/mojang/blaze3d/systems/RenderSystem") || !mi.name.equals("getDynamicUniforms")) continue;
+            AbstractInsnNode load = mi.getNext();
+            if (!(load instanceof VarInsnNode v) || v.getOpcode() != Opcodes.ALOAD) throw new IllegalStateException("SkyMesh.draw transform argument changed");
+            InsnList cp = new InsnList();
+            cp.add(new TypeInsnNode(Opcodes.NEW, "org/joml/Matrix4f"));
+            cp.add(new InsnNode(Opcodes.DUP));
+            cp.add(new VarInsnNode(Opcodes.ALOAD, v.var));
+            cp.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, "org/joml/Matrix4f", "<init>", "(Lorg/joml/Matrix4fc;)V", false));
+            skyDraw.instructions.insertBefore(load, cp);
+            skyDraw.instructions.remove(load);
+            copied++;
+        }
+        if (copied != 1) throw new IllegalStateException("SkyMesh.draw writeTransform calls changed: " + copied);
+
+        // Doglover Sky: new "Galaxy" palette (deep indigo sky, violet and pink nebula clouds, lavender milky way).
+        String am = "net/spectre/client/module/impl/render/AtmosphereModule";
+        String ms = "net/spectre/client/module/setting/ModeSetting";
+        String th = am + "$Theme";
+        ClassNode an = read(in.resolve(am + ".class"));
+        MethodNode actor = method(an, "<init>", "()V");
+        AbstractInsnNode custom = null;
+        for (AbstractInsnNode n : actor.instructions.toArray()) {
+            if (n instanceof LdcInsnNode crim && "Crimson".equals(crim.cst)) {
+                AbstractInsnNode x = n.getNext();
+                while (x != null && !(x instanceof LdcInsnNode cl && "Custom".equals(cl.cst))) x = x.getNext();
+                custom = x;
+                break;
+            }
+        }
+        if (custom == null || custom.getNext().getOpcode() != Opcodes.AASTORE) throw new IllegalStateException("Sky palette list changed");
+        AbstractInsnNode idx = custom.getPrevious();
+        int customAt = idx instanceof IntInsnNode in2 ? in2.operand : ((InsnNode) idx).getOpcode() - Opcodes.ICONST_0;
+        AbstractInsnNode arr = custom;
+        while (arr != null && arr.getOpcode() != Opcodes.ANEWARRAY) arr = arr.getPrevious();
+        if (!(arr.getPrevious() instanceof IntInsnNode palSize) || palSize.operand != customAt + 1) throw new IllegalStateException("Sky palette array size changed");
+        palSize.operand = customAt + 2;
+        InsnList g = new InsnList();
+        g.add(new InsnNode(Opcodes.DUP)); g.add(new IntInsnNode(Opcodes.BIPUSH, customAt + 1));
+        g.add(new LdcInsnNode("Galaxy")); g.add(new InsnNode(Opcodes.AASTORE));
+        actor.instructions.insert(custom.getNext(), g);
+        MethodNode cur = method(an, "currentTheme", "()L" + th + ";");
+        InsnList h = new InsnList();
+        LabelNode notGalaxy = new LabelNode();
+        h.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        h.add(new FieldInsnNode(Opcodes.GETFIELD, am, "theme", "L" + ms + ";"));
+        h.add(new LdcInsnNode("Galaxy"));
+        h.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, ms, "is", "(Ljava/lang/String;)Z", false));
+        h.add(new JumpInsnNode(Opcodes.IFEQ, notGalaxy));
+        h.add(new TypeInsnNode(Opcodes.NEW, th)); h.add(new InsnNode(Opcodes.DUP));
+        h.add(new LdcInsnNode("Galaxy"));
+        for (int col : new int[]{0x0A0624, 0x2B1552, 0x9C5AC8, 0x7B4DFF, 0xE27BD6, 0xD8B0F2}) h.add(new LdcInsnNode(col));
+        h.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, th, "<init>", "(Ljava/lang/String;IIIIII)V", false));
+        h.add(new InsnNode(Opcodes.ARETURN));
+        h.add(notGalaxy);
+        h.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));   // same state as method entry, so later frames stay valid
+        cur.instructions.insert(h);
+        write(an, out.resolve(am + ".class"));
+
+        // Doglover Sky stars: rebuild + re-upload the 5,200-quad star field for twinkling every 100 ms instead of 50 ms
+        // (half the CPU work, same look).
+        String ast = "net/spectre/client/module/impl/render/AtmosphereStars";
+        ClassNode stn = read(in.resolve(ast + ".class"));
+        int twinkle = 0;
+        for (AbstractInsnNode n : method(stn, "renderStars", "(Lcom/mojang/blaze3d/vertex/PoseStack;FF)V").instructions.toArray())
+            if (n instanceof LdcInsnNode tw && Long.valueOf(50_000_000L).equals(tw.cst)) { tw.cst = 100_000_000L; twinkle++; }
+        if (twinkle != 1) throw new IllegalStateException("AtmosphereStars twinkle interval changed");
+        write(stn, out.resolve(ast + ".class"));
+        // Anti Vanish: DogVanishFx runs the vanished player's character across the screen (see DogVanishFx).
+        String avm = "net/spectre/client/module/impl/misc/AntiVanishModule";
+        String fx = "net/spectre/client/module/DogVanishFx", cmd = "(Lnet/spectre/client/module/ClientModule;)V";
+        ClassNode avn = read(in.resolve(avm + ".class"));
+        MethodNode avCtor = method(avn, "<init>", "()V");
+        int avReturns = 0;
+        for (AbstractInsnNode n : avCtor.instructions.toArray()) {
+            if (n.getOpcode() != Opcodes.RETURN) continue;
+            InsnList i = new InsnList();
+            i.add(new VarInsnNode(Opcodes.ALOAD, 0));
+            i.add(new MethodInsnNode(Opcodes.INVOKESTATIC, fx, "init", cmd, false));
+            avCtor.instructions.insertBefore(n, i);
+            avReturns++;
+        }
+        if (avReturns == 0) throw new IllegalStateException("AntiVanishModule.<init> has no return");
+        InsnList en = new InsnList();
+        en.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        en.add(new MethodInsnNode(Opcodes.INVOKESTATIC, fx, "enable", cmd, false));
+        method(avn, "onEnable", "()V").instructions.insert(en);
+        InsnList rh = new InsnList();
+        rh.add(new VarInsnNode(Opcodes.ALOAD, 1)); rh.add(new VarInsnNode(Opcodes.ALOAD, 2));
+        rh.add(new MethodInsnNode(Opcodes.INVOKESTATIC, fx, "trigger", "(Ljava/util/UUID;Ljava/lang/String;)V", false));
+        method(avn, "reportHidden", "(Ljava/util/UUID;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;I)V").instructions.insert(rh);
+        write(avn, out.resolve(avm + ".class"));
+        write(mn, out.resolve(skm + ".class"));
         System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card, SusChunkFinderModule (bark + chunk highlight), BuiltinModuleProvider.createModules (" + count + " -> " + (count + added.length) + " modules)");
     }
 }

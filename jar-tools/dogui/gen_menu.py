@@ -1,4 +1,5 @@
-# Doglover Client: paints the main-menu / screen backdrop (spectre_backdrop.png) as a sunset dog park.
+# Doglover Client: paints the sunset dog park picture (dog_park_backdrop.png). It is no longer packed into the jar:
+# since dog11 the menu / loading-screen backdrop is the website's night scene (dogui/gen_night.py).
 # Usage: python gen_menu.py <newassets dir>
 import math, random, sys
 from PIL import Image, ImageDraw, ImageFilter
@@ -169,5 +170,5 @@ dd.arc([gx, hy + gs * .08, gx + gs * .11, hy + gs * .20], 20, 160, fill=OL, widt
 E(gx, hy + gs * .23, gs * .045, gs * .055, TONGUE)
 img.alpha_composite(dl)
 
-img.convert('RGB').resize((W, H), Image.LANCZOS).save(OUT + '/spectre_backdrop.png', optimize=True)
+img.convert('RGB').resize((W, H), Image.LANCZOS).save(OUT + '/dog_park_backdrop.png', optimize=True)
 print('menu backdrop done')
