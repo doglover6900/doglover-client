@@ -1,5 +1,5 @@
 <title>Doglover Client</title>
-<meta name="claude:search" content="Website for Doglover Client, a dog-themed Minecraft 26.2 Fabric client. Visitors try modules in an explorer that shows an animated dog-park scene for each one and lets them switch it on, read what is new, and follow step-by-step instructions to install it with or without Voice Chat. Sunset dog-park look with a big animated dog mascot, drifting paw prints and amber accents.">
+<meta name="claude:search" content="Website for Doglover Client, a dog-themed Minecraft 26.2 Fabric client. Has a 'Not a rat' section where visitors can read the raw source code. Visitors try modules in an explorer that shows an animated dog-park scene for each one and lets them switch it on, read what is new, and follow step-by-step instructions to install it with or without Voice Chat. Sunset dog-park look with a big animated dog mascot, drifting paw prints and amber accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
@@ -209,6 +209,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .install { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+#trust .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
+#trust .trust-card { padding: 18px; }
+#trust .trust-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+#trust .trust-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+#trust .badge { display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--font-body); color: var(--new); border: 1px solid currentColor; border-radius: 999px; padding: 5px 12px; margin-bottom: 12px; }
+#trust .trust-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; align-items: center; }
+#trust .hash { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(20,13,24,.62); font-size: 14px; color: var(--muted); display: grid; gap: 8px; }
+#trust .hash code { font-family: var(--font-mono); font-size: 12px; color: #f0dccb; word-break: break-all; }
+#srcVeil .modal { width: min(940px, 100%); }
+#srcVeil .srcfiles { display: flex; gap: 6px; flex-wrap: wrap; }
+#srcVeil .srcfiles .tab { font-size: 13px; padding: 6px 11px; }
+#srcVeil pre { max-height: 52vh; white-space: pre; }
+#srcVeil .srcinfo { margin: 0; color: var(--muted); font-size: 14px; }
+#srcVeil .srcinfo code { font-family: var(--font-mono); font-size: 12px; }
 </style>
 
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -223,6 +238,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <a href="#new">What's new</a>
       <a class="opt" href="#modules">Modules</a>
       <a href="#install">Install</a>
+      <a href="#trust">Is it safe?</a>
     </nav>
   </div>
 </header>
@@ -355,6 +371,29 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       </div>
     </div>
   </section>
+
+  <section id="trust">
+    <div class="wrap">
+      <span class="badge">&#10003; Not a rat</span>
+      <h2 class="h2">Safe to use, and you can check it yourself</h2>
+      <p class="sub">A rat is a mod that secretly steals your Minecraft account or files. Doglover Client is open source, so you don't have to take our word for it: every line of the installer, the launcher and the Doglover changes is public. Press the button and read it.</p>
+      <div class="trust-grid">
+        <article class="card trust-card"><h3>Never asks for your password</h3><p>You sign in with the official Minecraft Launcher, like always. The installer, the launcher app and the client never ask for your Microsoft login.</p></article>
+        <article class="card trust-card"><h3>Open source, GPL-3.0</h3><p>Built on Spectre by cody-raves. The Doglover changes are the dog look: pictures, names and menu drawing. NOTICE.txt lists each one.</p></article>
+        <article class="card trust-card"><h3>Built in public</h3><p>The installer and launcher .exe files are built by GitHub Actions straight from the public code on every release, not on someone's PC.</p></article>
+        <article class="card trust-card"><h3>Check your download</h3><p>Each release publishes the jar's SHA-256 fingerprint. If your file's fingerprint matches, it's the exact file from GitHub, untouched.</p></article>
+      </div>
+      <div class="trust-actions">
+        <button class="btn primary" type="button" id="srcBtn">Check the code</button>
+        <a class="btn" href="https://github.com/doglover6900/doglover-client" target="_blank" rel="noopener">Open on GitHub</a>
+      </div>
+      <div class="hash">
+        <span>SHA-256 of <b>doglover-client.jar</b> in the latest release (v0.9.24-dog4):</span>
+        <code>ee5163cddf1890c5e5ad6334ac4ef3014fd70c6c7bd3444f0a9f151f0866ea89</code>
+        <span>To check it, open PowerShell in the folder with the jar and run <code>(Get-FileHash .\doglover-client.jar).Hash</code>. The letters should match (capitals don't matter). The current fingerprint is always in <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client.jar.sha256</a>.</span>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -412,6 +451,1490 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   </div>
 </div>
 
+
+
+<div class="veil" id="srcVeil" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="srcTitle">
+    <button class="btn x" type="button" id="srcClose" aria-label="Close">Close</button>
+    <h2 id="srcTitle">Check the code</h2>
+    <p class="small" style="color:var(--muted);margin:0">This is the raw code, exactly as it is on GitHub. Pick a file to read it, copy it, or open the raw file.</p>
+    <div class="srcfiles" role="tablist"><button class="tab" type="button" data-i="0" aria-selected="true">Installer (PowerShell)</button><button class="tab" type="button" data-i="1" aria-selected="false">Installer (Python)</button><button class="tab" type="button" data-i="2" aria-selected="false">Launcher app</button><button class="tab" type="button" data-i="3" aria-selected="false">Release build</button><button class="tab" type="button" data-i="4" aria-selected="false">Change list</button><button class="tab" type="button" data-i="5" aria-selected="false">DogDecor.java</button><button class="tab" type="button" data-i="6" aria-selected="false">Patch.java</button><button class="tab" type="button" data-i="7" aria-selected="false">patch.py</button><button class="tab" type="button" data-i="8" aria-selected="false">gen_menu.py</button><button class="tab" type="button" data-i="9" aria-selected="false">gen_gui.py</button><button class="tab" type="button" data-i="10" aria-selected="false">gen.py</button><button class="tab" type="button" data-i="11" aria-selected="false">build.ps1</button><button class="tab" type="button" data-i="12" aria-selected="false">Verify.java</button></div>
+    <p class="srcinfo" id="srcInfo"></p>
+    <pre id="srcCode" tabindex="0"></pre>
+    <div class="actions">
+      <button class="btn primary" type="button" id="srcCopy">Copy code</button>
+      <a class="btn" id="srcRaw" href="#" target="_blank" rel="noopener">Open raw file</a>
+      <span class="ok" id="srcCopied" hidden>Copied.</span>
+    </div>
+  </div>
+</div>
+<script type="text/plain" id="src0">
+﻿& {
+$ErrorActionPreference = 'Stop'
+$McVersion = '26.2'
+# $true = also install Simple Voice Chat; $false = no Voice Chat (an old copy is moved to the backup folder).
+$WithVoiceChat = $true
+# Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
+$SpectreUrl = 'https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar'
+$SpectreFile = 'doglover-client-0.9.24+mc26.2.jar'
+$Mc = Join-Path $env:APPDATA '.minecraft'
+$Mods = Join-Path $Mc 'mods'
+$Stage = Join-Path $Mods '.installer_tmp'
+$UA = 'Doglover6900Installer/1.1'
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
+Write-Host ''
+Write-Host '== Doglover Client installer (updated by doglover6900) ==' -ForegroundColor Cyan
+Write-Host "Doglover Client 0.9.24 | Minecraft $McVersion | Fabric"
+Write-Host ''
+Write-Host 'This will:'
+Write-Host "  - set up Fabric for Minecraft $McVersion and add a 'Doglover Client' profile to the Minecraft Launcher"
+if ($WithVoiceChat) { Write-Host "  - download Doglover Client, Fabric API and Simple Voice Chat into: $Mods" }
+else { Write-Host "  - download Doglover Client and Fabric API (no Voice Chat) into: $Mods" }
+Write-Host '  - move older copies of these mods into a backup folder'
+$ans = Read-Host 'Allow this installer to make changes to your Minecraft folder? (y/n)'
+if ($ans -notmatch '^(y|yes)$') { Write-Host 'Cancelled. Nothing was changed.'; return }
+
+try {
+  New-Item -ItemType Directory -Force -Path $Mods | Out-Null
+  if (Test-Path $Stage) { Remove-Item -Recurse -Force $Stage }
+  New-Item -ItemType Directory -Force -Path $Stage | Out-Null
+  $ProgressPreference = 'SilentlyContinue'
+  $staged = @()
+
+  Write-Host "Getting Fabric for Minecraft $McVersion"
+  # Assign first, then wrap: Windows PowerShell 5.1 returns a JSON array as one object otherwise.
+  $loaders = Invoke-RestMethod -Uri "https://meta.fabricmc.net/v2/versions/loader/$McVersion" -Headers @{ 'User-Agent' = $UA }
+  $loaders = @($loaders)
+  if ($loaders.Count -eq 0) { throw "Fabric has no loader for Minecraft $McVersion yet." }
+  $pick = $loaders | Where-Object { $_.loader.stable } | Select-Object -First 1
+  if (-not $pick) { $pick = $loaders[0] }
+  $wc = New-Object Net.WebClient; $wc.Headers.Add('User-Agent', $UA); $wc.Encoding = [Text.Encoding]::UTF8
+  $fabricJson = $wc.DownloadString("https://meta.fabricmc.net/v2/versions/loader/$McVersion/$($pick.loader.version)/profile/json")
+  $fabricId = ($fabricJson | ConvertFrom-Json).id
+  Write-Host "  OK $fabricId" -ForegroundColor Green
+
+  $projects = @( @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = '0.160.0' } )
+  if ($WithVoiceChat) { $projects += @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = '2.6.24' } }
+  foreach ($p in $projects) {
+    Write-Host ("Downloading {0} {1}" -f $p.Label, $p.Want)
+    $url = "https://api.modrinth.com/v2/project/$($p.Slug)/version?loaders=%5B%22fabric%22%5D&game_versions=%5B%22$McVersion%22%5D"
+    $versions = Invoke-RestMethod -Uri $url -Headers @{ 'User-Agent' = $UA }
+    $versions = @($versions)
+    if ($versions.Count -eq 0) { throw "No Fabric build for Minecraft $McVersion found for $($p.Label)." }
+    $v = $versions | Where-Object { $_.version_number -like "*$($p.Want)*" } | Select-Object -First 1
+    if (-not $v) { $v = $versions[0] }
+    $f = $v.files | Where-Object { $_.primary } | Select-Object -First 1
+    if (-not $f) { $f = $v.files[0] }
+    $dest = Join-Path $Stage $f.filename
+    Invoke-WebRequest -Uri $f.url -OutFile $dest -UseBasicParsing
+    $hash = (Get-FileHash -Algorithm SHA512 $dest).Hash
+    if ($hash -ne $f.hashes.sha512.ToUpper()) { throw "Checksum mismatch for $($f.filename)." }
+    $staged += $f.filename
+    Write-Host "  OK $($f.filename)" -ForegroundColor Green
+  }
+
+  Write-Host 'Getting Doglover Client'
+  $spectreDest = Join-Path $Stage $SpectreFile
+  if ($SpectreUrl) {
+    Invoke-WebRequest -Uri $SpectreUrl -OutFile $spectreDest -UseBasicParsing
+  } else {
+    $found = Get-ChildItem -Path "$env:USERPROFILE\Downloads", "$env:USERPROFILE\Desktop" -Filter 'doglover-client-*.jar' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1
+    if ($found) { $src = $found.FullName } else { $src = (Read-Host '  Path or link to the client jar').Trim('"') }
+    if ($src -match '^https?://') { Invoke-WebRequest -Uri $src -OutFile $spectreDest -UseBasicParsing }
+    elseif (Test-Path $src) { Copy-Item $src $spectreDest }
+    else { throw 'Could not find the client jar.' }
+  }
+  $staged += $SpectreFile
+  Write-Host "  OK $SpectreFile" -ForegroundColor Green
+
+  $backup = Join-Path $Mods ('_old_' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+  Get-ChildItem -Path $Mods -Filter '*.jar' | Where-Object { $_.Name -match '^(fabric-api-|voicechat-fabric-|spectre-|doglover-client-)' } | ForEach-Object {
+    New-Item -ItemType Directory -Force -Path $backup | Out-Null
+    Move-Item $_.FullName $backup
+  }
+  foreach ($n in $staged) { Move-Item (Join-Path $Stage $n) (Join-Path $Mods $n) -Force }
+
+  $utf8 = New-Object Text.UTF8Encoding $false
+  $vdir = Join-Path $Mc "versions\$fabricId"
+  New-Item -ItemType Directory -Force -Path $vdir | Out-Null
+  [IO.File]::WriteAllText((Join-Path $vdir "$fabricId.json"), $fabricJson, $utf8)
+  $now = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss.000'Z'")
+  $profileFiles = @('launcher_profiles.json', 'launcher_profiles_microsoft_store.json') | ForEach-Object { Join-Path $Mc $_ } | Where-Object { Test-Path $_ }
+  if (-not $profileFiles) { $profileFiles = @(Join-Path $Mc 'launcher_profiles.json') }
+  foreach ($pf in $profileFiles) {
+    if (Test-Path $pf) {
+      Copy-Item $pf "$pf.before-doglover.bak" -Force
+      $data = [IO.File]::ReadAllText($pf, $utf8) | ConvertFrom-Json
+    } else {
+      $data = [pscustomobject]@{ profiles = [pscustomobject]@{}; version = 3 }
+    }
+    if (-not $data.profiles) { $data | Add-Member -NotePropertyName profiles -NotePropertyValue ([pscustomobject]@{}) -Force }
+    $entry = [pscustomobject]@{ name = 'Doglover Client'; type = 'custom'; created = $now; lastUsed = $now; lastVersionId = $fabricId; icon = 'Dirt' }
+    $data.profiles | Add-Member -NotePropertyName 'doglover-client' -NotePropertyValue $entry -Force
+    [IO.File]::WriteAllText($pf, ($data | ConvertTo-Json -Depth 32), $utf8)
+  }
+
+  Write-Host ''
+  Write-Host 'Done!' -ForegroundColor Cyan
+  Write-Host "Open the Minecraft Launcher, pick 'Doglover Client' in the list next to the Play button, and press Play."
+  Write-Host 'If the launcher was already open, close it and open it again so the new profile shows up.'
+} catch {
+  Write-Host ''
+  Write-Host "Install failed: $($_.Exception.Message)" -ForegroundColor Red
+  Write-Host 'Nothing in your mods folder was replaced.'
+} finally {
+  if (Test-Path $Stage) { Remove-Item -Recurse -Force $Stage }
+}
+}
+</script>
+<script type="text/plain" id="src1">
+#!/usr/bin/env python3
+"""Doglover6900 Installer - Doglover Client 0.9.24 for Minecraft 26.2 (Fabric).
+
+Puts Spectre, Fabric API and Simple Voice Chat into your Minecraft mods folder.
+Needs Python 3.8+ and an internet connection. Standard library only.
+"""
+import glob
+import hashlib
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+MC_VERSION = "26.2"
+# Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
+SPECTRE_URL = "https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar"
+SPECTRE_FILE = "doglover-client-0.9.24+mc26.2.jar"
+# True = also install Simple Voice Chat; False = no Voice Chat (an old copy is moved to the backup folder).
+WITH_VOICE_CHAT = True
+MODRINTH = [("Fabric API", "fabric-api", "0.160.0", "fabric-api-")]
+if WITH_VOICE_CHAT:
+    MODRINTH.append(("Simple Voice Chat", "simple-voice-chat", "2.6.24", "voicechat-fabric-"))
+UA = "Doglover6900Installer/1.0"
+
+
+def minecraft_dir():
+    system = platform.system()
+    if system == "Windows":
+        return os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), ".minecraft")
+    if system == "Darwin":
+        return os.path.expanduser("~/Library/Application Support/minecraft")
+    return os.path.expanduser("~/.minecraft")
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return resp.read()
+
+
+def download(url, dest, sha512=None):
+    data = fetch(url)
+    if sha512 and hashlib.sha512(data).hexdigest().lower() != sha512.lower():
+        raise RuntimeError("Download was corrupted (checksum mismatch): " + os.path.basename(dest))
+    with open(dest, "wb") as f:
+        f.write(data)
+
+
+def modrinth_file(slug, wanted):
+    query = urllib.parse.urlencode(
+        {"loaders": json.dumps(["fabric"]), "game_versions": json.dumps([MC_VERSION])}
+    )
+    versions = json.loads(fetch("https://api.modrinth.com/v2/project/%s/version?%s" % (slug, query)))
+    if not versions:
+        raise RuntimeError("No Fabric build for Minecraft %s found for %s" % (MC_VERSION, slug))
+    pick = next((v for v in versions if wanted in v["version_number"]), versions[0])
+    files = pick["files"]
+    f = next((x for x in files if x.get("primary")), files[0])
+    return f["url"], f["filename"], f["hashes"].get("sha512")
+
+
+def find_local_spectre():
+    here = os.path.dirname(os.path.abspath(sys.argv[0])) if sys.argv and sys.argv[0] else os.getcwd()
+    folders = [here, os.getcwd(), os.path.expanduser("~/Downloads"), os.path.expanduser("~/Desktop")]
+    for folder in folders:
+        hits = sorted(glob.glob(os.path.join(folder, "doglover-client-*.jar")))
+        if hits:
+            return hits[-1]
+    return None
+
+
+def check_java():
+    try:
+        out = subprocess.run(["java", "-version"], capture_output=True, text=True, timeout=15)
+        text = (out.stderr or out.stdout).splitlines()[0]
+        print("  Java found: " + text)
+    except Exception:
+        print("  Java not found on PATH. That is fine if you launch through the Minecraft launcher,")
+        print("  which bundles Java 25. The client needs Java 25 or newer.")
+
+
+def check_fabric(mc):
+    versions = os.path.join(mc, "versions")
+    found = os.path.isdir(versions) and any(
+        n.startswith("fabric-loader") and n.endswith(MC_VERSION) for n in os.listdir(versions)
+    )
+    if found:
+        print("  Fabric Loader profile for %s found." % MC_VERSION)
+    else:
+        print("  No Fabric Loader profile for %s found." % MC_VERSION)
+        print("  Install Fabric Loader 0.19.3 or newer from https://fabricmc.net/use/installer/")
+
+
+def main():
+    mc = minecraft_dir()
+    mods = os.path.join(mc, "mods")
+    print("=" * 56)
+    print(" Doglover Client installer  (updated by doglover6900)")
+    print(" Doglover Client 0.9.24 | Minecraft %s | Fabric" % MC_VERSION)
+    print("=" * 56)
+    print("\nThis will:")
+    print("  - download " + " and ".join(m[0] for m in MODRINTH) + " from Modrinth")
+    print("  - add Doglover Client 0.9.24")
+    print("  - copy all three jars into: " + mods)
+    print("  - move older copies of these mods into a backup folder\n")
+    if input("Allow this installer to make changes to your Minecraft folder? (y/n): ").strip().lower() not in ("y", "yes"):
+        print("Cancelled. Nothing was changed.")
+        return
+
+    print("\nChecking your setup")
+    check_java()
+    check_fabric(mc)
+
+    os.makedirs(mods, exist_ok=True)
+    stage = os.path.join(mods, ".installer_tmp")
+    shutil.rmtree(stage, ignore_errors=True)
+    os.makedirs(stage)
+    staged = []
+    try:
+        for label, slug, wanted, _prefix in MODRINTH:
+            print("\nDownloading %s %s" % (label, wanted))
+            url, name, sha = modrinth_file(slug, wanted)
+            download(url, os.path.join(stage, name), sha)
+            staged.append(name)
+            print("  OK " + name)
+
+        print("\nGetting Doglover Client")
+        spectre_dest = os.path.join(stage, SPECTRE_FILE)
+        if SPECTRE_URL:
+            download(SPECTRE_URL, spectre_dest)
+        else:
+            local = find_local_spectre()
+            if not local:
+                local = input("  Path or link to the client jar: ").strip().strip('"')
+            if local.lower().startswith(("http://", "https://")):
+                download(local, spectre_dest)
+            elif os.path.isfile(local):
+                shutil.copyfile(local, spectre_dest)
+            else:
+                raise RuntimeError("Could not find the client jar.")
+        staged.append(SPECTRE_FILE)
+        print("  OK " + SPECTRE_FILE)
+
+        prefixes = ["fabric-api-", "voicechat-fabric-", "spectre-", "doglover-client-"]
+        backup = os.path.join(mods, "_old_" + time.strftime("%Y%m%d-%H%M%S"))
+        for jar in glob.glob(os.path.join(mods, "*.jar")):
+            if os.path.basename(jar).startswith(tuple(prefixes)):
+                os.makedirs(backup, exist_ok=True)
+                shutil.move(jar, os.path.join(backup, os.path.basename(jar)))
+        for name in staged:
+            shutil.move(os.path.join(stage, name), os.path.join(mods, name))
+    except Exception as err:
+        print("\nInstall failed: %s\nNothing in your mods folder was replaced." % err)
+        return
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
+
+    print("\nDone. Installed to " + mods)
+    print("Launch the Fabric %s profile in the Minecraft launcher." % MC_VERSION)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    finally:
+        try:
+            input("\nPress Enter to close.")
+        except EOFError:
+            pass
+</script>
+<script type="text/plain" id="src2">
+#!/usr/bin/env python3
+"""Doglover Launcher - one-click setup for Doglover Client (Minecraft 26.2, Fabric).
+
+Press Install: it creates a "Doglover Client" profile in the official Minecraft launcher and
+downloads Fabric API, Simple Voice Chat and the Doglover Client jar into your mods folder.
+Press Play: it opens the Minecraft launcher with that profile selected.
+Standard library only. Needs Python 3.8+ (or build the .exe with the GitHub workflow).
+"""
+import glob, hashlib, json, os, platform, shutil, subprocess, sys, threading, time
+import urllib.parse, urllib.request
+import tkinter as tk
+from tkinter import filedialog, messagebox, scrolledtext
+
+MC_VERSION = "26.2"
+PROFILE_NAME = "Doglover Client"
+# Direct link to the Doglover Client jar (latest GitHub release). Empty = pick a local jar.
+DOGLOVER_URL = "https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar"
+DOGLOVER_FILE = "doglover-client-0.9.24+mc26.2.jar"
+# True = also install Simple Voice Chat; False = no Voice Chat (an old copy is moved to the backup folder).
+WITH_VOICE_CHAT = True
+MODRINTH = [("Fabric API", "fabric-api", "0.160.0")]
+if WITH_VOICE_CHAT:
+    MODRINTH.append(("Simple Voice Chat", "simple-voice-chat", "2.6.24"))
+OLD_PREFIXES = ("fabric-api-", "voicechat-fabric-", "spectre-", "doglover-client-")
+UA = "DogloverLauncher/1.0"
+
+BG, PANEL, FG, MUTED, AMBER, GREEN = "#0d0a14", "#1c1420", "#f6eee6", "#c2ab9c", "#ffb347", "#8be28f"
+
+
+def mc_dir():
+    s = platform.system()
+    if s == "Windows":
+        return os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), ".minecraft")
+    if s == "Darwin":
+        return os.path.expanduser("~/Library/Application Support/minecraft")
+    return os.path.expanduser("~/.minecraft")
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def modrinth_file(slug, wanted):
+    q = urllib.parse.urlencode({"loaders": json.dumps(["fabric"]), "game_versions": json.dumps([MC_VERSION])})
+    vs = json.loads(fetch("https://api.modrinth.com/v2/project/%s/version?%s" % (slug, q)))
+    if not vs:
+        raise RuntimeError("No Fabric build for Minecraft %s found for %s" % (MC_VERSION, slug))
+    v = next((x for x in vs if wanted in x["version_number"]), vs[0])
+    f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
+    return f["url"], f["filename"], f["hashes"].get("sha512")
+
+
+class App(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        self.title("Doglover Launcher")
+        self.configure(bg=BG)
+        self.geometry("560x520")
+        self.minsize(480, 460)
+        tk.Label(self, text="\U0001F43E Doglover Client", bg=BG, fg=AMBER, font=("Segoe UI", 24, "bold")).pack(pady=(22, 0))
+        tk.Label(self, text="Minecraft %s \u00b7 Fabric \u00b7 updated by doglover6900" % MC_VERSION, bg=BG, fg=MUTED, font=("Segoe UI", 10)).pack()
+        row = tk.Frame(self, bg=BG); row.pack(pady=18)
+        self.btn_install = tk.Button(row, text="Install / Update", command=self.start_install, bg=AMBER, fg="#20130a", activebackground="#ffc56b", relief="flat", font=("Segoe UI", 12, "bold"), padx=22, pady=10)
+        self.btn_install.grid(row=0, column=0, padx=8)
+        self.btn_play = tk.Button(row, text="Play", command=self.play, bg=PANEL, fg=GREEN, activebackground="#2a1d2e", relief="flat", font=("Segoe UI", 12, "bold"), padx=26, pady=10)
+        self.btn_play.grid(row=0, column=1, padx=8)
+        self.log = scrolledtext.ScrolledText(self, bg=PANEL, fg=FG, insertbackground=FG, relief="flat", height=14, font=("Consolas", 10), wrap="word")
+        self.log.pack(fill="both", expand=True, padx=18, pady=(0, 18))
+        self.log.configure(state="disabled")
+        self.say("Press Install / Update to set everything up. Your Minecraft folder: " + mc_dir())
+
+    def say(self, msg):
+        def w():
+            self.log.configure(state="normal"); self.log.insert("end", msg + "\n"); self.log.see("end"); self.log.configure(state="disabled")
+        self.after(0, w)
+
+    def busy(self, on):
+        self.after(0, lambda: self.btn_install.configure(state="disabled" if on else "normal"))
+
+    # ---------- install ----------
+    def start_install(self):
+        if not messagebox.askyesno("Allow changes?", "Doglover Launcher will add a profile to the Minecraft launcher and put mod files in:\n\n%s\n\nOlder copies of these mods are moved to a backup folder. Continue?" % os.path.join(mc_dir(), "mods")):
+            return
+        self.busy(True)
+        threading.Thread(target=self.install, daemon=True).start()
+
+    def install(self):
+        mc = mc_dir(); mods = os.path.join(mc, "mods"); stage = os.path.join(mods, ".installer_tmp")
+        try:
+            os.makedirs(mods, exist_ok=True)
+            shutil.rmtree(stage, ignore_errors=True); os.makedirs(stage)
+            self.say("Setting up Fabric for Minecraft %s ..." % MC_VERSION)
+            vid = self.fabric_profile(mc)
+            self.say("  OK Fabric version " + vid)
+            staged = []
+            for label, slug, want in MODRINTH:
+                self.say("Downloading %s %s ..." % (label, want))
+                url, name, sha = modrinth_file(slug, want)
+                data = fetch(url)
+                if sha and hashlib.sha512(data).hexdigest().lower() != sha.lower():
+                    raise RuntimeError("Checksum mismatch for " + name)
+                open(os.path.join(stage, name), "wb").write(data); staged.append(name)
+                self.say("  OK " + name)
+            self.say("Getting Doglover Client ...")
+            dest = os.path.join(stage, DOGLOVER_FILE)
+            if DOGLOVER_URL:
+                open(dest, "wb").write(fetch(DOGLOVER_URL))
+            else:
+                local = self.find_local()
+                if not local:
+                    self.say("  Pick the Doglover Client jar in the window that opened.")
+                    local = self.ask_file()
+                if not local:
+                    raise RuntimeError("No Doglover Client jar chosen.")
+                shutil.copyfile(local, dest)
+            staged.append(DOGLOVER_FILE); self.say("  OK " + DOGLOVER_FILE)
+            backup = os.path.join(mods, "_old_" + time.strftime("%Y%m%d-%H%M%S"))
+            for jar in glob.glob(os.path.join(mods, "*.jar")):
+                if os.path.basename(jar).startswith(OLD_PREFIXES):
+                    os.makedirs(backup, exist_ok=True); shutil.move(jar, os.path.join(backup, os.path.basename(jar)))
+            for n in staged:
+                shutil.move(os.path.join(stage, n), os.path.join(mods, n))
+            self.say("\nDone. Press Play, then pick the '%s' profile if it isn't selected." % PROFILE_NAME)
+        except Exception as e:
+            self.say("\nInstall failed: %s\nNothing in your mods folder was replaced." % e)
+        finally:
+            shutil.rmtree(stage, ignore_errors=True); self.busy(False)
+
+    def find_local(self):
+        here = os.path.dirname(os.path.abspath(sys.argv[0]))
+        for d in (here, os.getcwd(), os.path.expanduser("~/Downloads"), os.path.expanduser("~/Desktop")):
+            hits = sorted(glob.glob(os.path.join(d, "doglover-client-*.jar")))
+            if hits: return hits[-1]
+        return None
+
+    def ask_file(self):
+        box = {}; ev = threading.Event()
+        def ask():
+            box["p"] = filedialog.askopenfilename(title="Select the Doglover Client jar", filetypes=[("Jar files", "*.jar")]); ev.set()
+        self.after(0, ask); ev.wait(); return box.get("p")
+
+    def fabric_profile(self, mc):
+        loaders = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s" % MC_VERSION))
+        if not loaders:
+            raise RuntimeError("Fabric has no loader for Minecraft %s yet." % MC_VERSION)
+        loader = next((l for l in loaders if l["loader"].get("stable")), loaders[0])["loader"]["version"]
+        prof = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s/%s/profile/json" % (MC_VERSION, loader)))
+        vid = prof["id"]
+        vdir = os.path.join(mc, "versions", vid); os.makedirs(vdir, exist_ok=True)
+        with open(os.path.join(vdir, vid + ".json"), "w", encoding="utf-8") as f:
+            json.dump(prof, f)
+        now = time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime())
+        # The Microsoft Store launcher keeps its own profiles file; update whichever ones exist.
+        files = [os.path.join(mc, n) for n in ("launcher_profiles.json", "launcher_profiles_microsoft_store.json")]
+        files = [p for p in files if os.path.exists(p)] or files[:1]
+        for lp in files:
+            if os.path.exists(lp):
+                with open(lp, encoding="utf-8") as f:
+                    data = json.load(f)
+                shutil.copyfile(lp, lp + ".before-doglover.bak")
+            else:
+                data = {"profiles": {}, "version": 3}
+            data.setdefault("profiles", {})["doglover-client"] = {"name": PROFILE_NAME, "type": "custom", "created": now, "lastUsed": now, "lastVersionId": vid, "icon": "Dirt"}
+            with open(lp, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2)
+        return vid
+
+    # ---------- play ----------
+    def play(self):
+        try:
+            s = platform.system()
+            if s == "Windows":
+                for exe in (r"C:\Program Files (x86)\Minecraft Launcher\MinecraftLauncher.exe", r"C:\Program Files\Minecraft Launcher\MinecraftLauncher.exe"):
+                    if os.path.exists(exe):
+                        subprocess.Popen([exe]); break
+                else:
+                    subprocess.Popen(["explorer.exe", r"shell:AppsFolder\Microsoft.4297127D64EC6_8wekyb3d8bbwe!Minecraft"])
+            elif s == "Darwin":
+                subprocess.Popen(["open", "-a", "Minecraft"])
+            else:
+                subprocess.Popen(["minecraft-launcher"])
+            self.say("Opened the Minecraft launcher. Choose the '%s' profile and press Play." % PROFILE_NAME)
+        except Exception as e:
+            self.say("Could not open the launcher (%s). Open it yourself and pick '%s'." % (e, PROFILE_NAME))
+
+
+if __name__ == "__main__":
+    App().mainloop()
+</script>
+<script type="text/plain" id="src3">
+name: Build release files
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The jar is stored in two parts (browser uploads are limited in size); join them and check the hash.
+      - name: Join jar
+        shell: pwsh
+        run: |
+          $a = [IO.File]::ReadAllBytes("release/doglover-client.jar.part1")
+          $b = [IO.File]::ReadAllBytes("release/doglover-client.jar.part2")
+          [IO.File]::WriteAllBytes("release/doglover-client.jar", $a + $b)
+          $want = (Get-Content release/doglover-client.jar.sha256 -Raw).Trim()
+          $got = (Get-FileHash release/doglover-client.jar -Algorithm SHA256).Hash.ToLower()
+          if ($got -ne $want) { throw "Joined jar hash $got does not match $want" }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --name Doglover-Installer Doglover6900Installer.py
+      - run: pyinstaller --onefile --noconsole --name Doglover-Launcher Doglover-Launcher.py
+      # Attach the launcher, the console installer and the client jar to the release.
+      # The website and installers use /releases/latest/download/<name>, so keep these names fixed.
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name || 'latest' }}
+          files: |
+            dist/Doglover-Launcher.exe
+            dist/Doglover-Installer.exe
+            release/doglover-client.jar
+</script>
+<script type="text/plain" id="src4">
+Doglover Client is a modified build of Spectre 0.9.24 by cody-raves, licensed GPL-3.0-only (see LICENSE_spectre).
+Original source: https://github.com/cody-raves/Spectre
+
+Modified by doglover6900 on 2026-12-08. Changes:
+- Display name "Spectre Client" changed to "Doglover Client" (window title, logs, UI text)
+- "Spectre Hive Map" renamed "Doglover Hive Map"
+- Atmosphere module renamed "Doglover Sky"; its "Spectre" palette renamed "Dog Park" with amber/plum dusk colors
+- Default theme changed to an amber accent with warm dark panels
+- Logo and window icons replaced with a paw; menu backdrop, menu scene layers and ghost mascots replaced with dog art
+- fabric.mod.json name, description and contributors updated
+- "SPECTRE" headings (loading screen, module workspace, HUD bar, HUD editor, map, main-menu emblem) and keybind names changed to Doglover
+- The animated ghost mascot (WorkspaceMascot.drawRig/drawSplash) now draws a dog image via the new class DogDecor
+- The module workspace (ClickGuiRenderer.renderWorkspaceFrame) draws a dog-park backdrop via DogDecor
+- Themed surfaces (SurfaceBackground.draw: panels, cards, tab bar) get a faint paw-print pattern via DogDecor
+- GUI decorations are static (nothing follows the mouse) so panels stay easy to drag
+- Main menu and screen backdrop repainted as a sunset dog park (dogui/gen_menu.py); DuskScene.draw adds slowly floating paw prints
+- HUD cards (HudChrome.card) get a warm amber trim and a paw badge
+  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)
+- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"
+The mod id, Java packages, config folder and share-code prefixes are unchanged.
+These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.
+</script>
+<script type="text/plain" id="src5">
+// Doglover Client addition (GPL-3.0-only, like Spectre). Draws the dog mascot, a dog-park
+// backdrop inside the module workspace, and paw prints on themed panels. Nothing follows the
+// mouse, so dragging panels and windows stays easy.
+package net.spectre.client.gui;
+
+import imgui.ImDrawList;
+
+public final class DogDecor {
+    private static final String MASCOT = "/assets/spectre/textures/gui/dog_mascot.png";
+    private static final String WORKSPACE = "/assets/spectre/textures/gui/dog_workspace_bg.png";
+
+    private DogDecor() {}
+
+    private static float seconds() {
+        float speed = GuiPalette.animationSpeed();
+        if (speed <= 0f) return 0f;
+        return (System.nanoTime() / 1_000_000L % 3_600_000L) / 1000f * speed;
+    }
+
+    /** Top-left (x, y), side length size. */
+    public static void mascot(ImDrawList dl, float x, float y, float size, float alpha) {
+        if (alpha <= 0.01f || size <= 1f) return;
+        ThemeImages.Texture tex = SpectreDraw.texture(MASCOT);
+        if (tex == null) return;
+        float t = seconds();
+        float bob = (float) Math.sin(t * 2.2) * size * 0.025f;
+        float squash = (float) Math.sin(t * 4.4) * 0.015f;
+        float cx = x + size * 0.5f, cy = y + size * 0.5f + bob;
+        float hw = size * 0.5f * (1f + squash), hh = size * 0.5f * (1f - squash);
+        int col = SpectreWidgets.c(SpectreDraw.col(0xFFFFFFFF, alpha));
+        dl.addImage((long) tex.id(), cx - hw, cy - hh, cx + hw, cy + hh, 0f, 0f, 1f, 1f, col);
+    }
+
+    /** Splash box of 256 * (size / 160) centred on (cx, cy). */
+    public static void splash(ImDrawList dl, float cx, float cy, float size, float alpha, float progress) {
+        float box = 256f * (size / 160f);
+        mascot(dl, cx - box * 0.5f, cy - box * 0.5f, box, alpha);
+    }
+
+    /** Faint paw prints on every themed surface. */
+    public static void paws(ImDrawList dl, float x, float y, float w, float h, float alpha) {
+        if (alpha <= 0.01f || w < 24f || h < 24f) return;
+        ThemeImages.Texture tex = SpectreDraw.texture(SpectreBrand.LOGO_RESOURCE);
+        if (tex == null) return;
+        float cell = SpectreWidgets.s(96f), paw = SpectreWidgets.s(24f);
+        dl.pushClipRect(x, y, x + w, y + h, true);
+        int r0 = (int) Math.floor(y / cell) - 1, r1 = (int) Math.floor((y + h) / cell) + 1;
+        int c0 = (int) Math.floor(x / cell) - 1, c1 = (int) Math.floor((x + w) / cell) + 1;
+        for (int r = r0; r <= r1; r++) {
+            float off = (r & 1) == 0 ? 0f : cell * 0.5f;
+            for (int c = c0; c <= c1; c++) {
+                int hsh = (r * 73856093) ^ (c * 19349663);
+                float jx = ((hsh >>> 3) & 15) / 15f - 0.5f, jy = ((hsh >>> 9) & 15) / 15f - 0.5f;
+                float s = paw * (0.8f + ((hsh >>> 15) & 7) / 20f);
+                float px = c * cell + off + jx * cell * 0.3f, py = r * cell + jy * cell * 0.3f;
+                float a = 0.055f;
+                if (px + s < x || py + s < y || px > x + w || py > y + h) continue;
+                int col = SpectreWidgets.c(SpectreDraw.col(0xFFFFFFFF, a * alpha));
+                dl.addImage((long) tex.id(), px, py, px + s, py + s, 0f, 0f, 1f, 1f, col);
+            }
+        }
+        dl.popClipRect();
+    }
+
+    /** Main menu: paw prints drifting slowly up over the dog-park backdrop. */
+    public static void menu(ImDrawList dl, float w, float h) {
+        if (w <= 1f || h <= 1f) return;
+        ThemeImages.Texture tex = SpectreDraw.texture(SpectreBrand.LOGO_RESOURCE);
+        float t = seconds(), u = Math.min(w, h);
+        if (tex != null) {
+            for (int i = 0; i < 16; i++) {
+                int hsh = i * 73856093 ^ 0x5bd1e995;
+                float fx = ((hsh >>> 4) & 1023) / 1023f, speed = 0.018f + ((hsh >>> 14) & 15) / 15f * 0.022f;
+                float phase = ((hsh >>> 20) & 255) / 255f;
+                float life = (phase + t * speed) % 1f;            // 0 = bottom, 1 = top
+                float s = u * (0.026f + ((hsh >>> 9) & 7) / 7f * 0.02f);
+                float px = fx * w + (float) Math.sin(t * 0.6f + i) * u * 0.02f;
+                float py = h * (1.05f - life * 1.15f);
+                float a = 0.16f * (float) Math.sin(Math.PI * life);
+                dl.addImage((long) tex.id(), px - s * 0.5f, py - s * 0.5f, px + s * 0.5f, py + s * 0.5f, 0f, 0f, 1f, 1f,
+                        SpectreWidgets.c(SpectreDraw.col(0xFFFFF1DC, Math.min(0.45f, a))));
+            }
+        }
+    }
+
+    /** HUD cards: warm amber trim with a small paw badge in the top-right corner. */
+    public static void hudCard(ImDrawList dl, float x, float y, float w, float h, float rounding, float alpha) {
+        if (alpha <= 0.01f || w < 12f || h < 12f) return;
+        int top = SpectreWidgets.c(SpectreDraw.col(0xFFFFB347, 0.16f * alpha)), clear = SpectreWidgets.c(SpectreDraw.col(0xFFFFB347, 0f));
+        float band = Math.min(h, Math.max(6f, h * 0.45f));
+        dl.pushClipRect(x, y, x + w, y + h, true);
+        dl.addRectFilledMultiColor(x, y, x + w, y + band, top, top, clear, clear);
+        dl.popClipRect();
+        dl.addRect(x, y, x + w, y + h, SpectreWidgets.c(SpectreDraw.col(0xFFFFB347, 0.38f * alpha)), rounding, 0, Math.max(1f, SpectreWidgets.s(1.2f)));
+        ThemeImages.Texture tex = SpectreDraw.texture(SpectreBrand.LOGO_RESOURCE);
+        if (tex != null && h >= 18f) {
+            float s = Math.min(h * 0.42f, SpectreWidgets.s(13f)), m = Math.max(2f, s * 0.35f);
+            dl.addImage((long) tex.id(), x + w - m - s, y + m, x + w - m, y + m + s, 0f, 0f, 1f, 1f,
+                    SpectreWidgets.c(SpectreDraw.col(0xFFFFD9A0, 0.55f * alpha)));
+        }
+    }
+
+    /** Dog-park artwork filling the module workspace frame. */
+    public static void workspace(ImDrawList dl, float x, float y, float w, float h, float alpha) {
+        if (alpha <= 0.01f || w <= 1f || h <= 1f) return;
+        ThemeImages.Texture tex = SpectreDraw.texture(WORKSPACE);
+        if (tex == null || tex.width() <= 0 || tex.height() <= 0) return;
+        float ia = (float) tex.width() / tex.height(), ra = w / h;
+        float u0 = 0f, v0 = 0f, u1 = 1f, v1 = 1f;
+        if (ia > ra) { float k = ra / ia; u0 = (1f - k) * 0.5f; u1 = u0 + k; }
+        else { float k = ia / ra; v0 = (1f - k) * 0.5f; v1 = v0 + k; }
+        int col = SpectreWidgets.c(SpectreDraw.col(0xFFFFFFFF, alpha));
+        dl.addImageRounded((long) tex.id(), x, y, x + w, y + h, u0, v0, u1, v1, col, 18f, 0);
+    }
+}
+</script>
+<script type="text/plain" id="src6">
+// Rewrites three methods of the original Spectre classes with ASM so the dog art is drawn.
+// Usage: java -cp asm.jar;asm-tree.jar;. Patch <extracted-original-jar-dir> <outdir>
+import org.objectweb.asm.*;
+import org.objectweb.asm.tree.*;
+import java.nio.file.*;
+
+public class Patch {
+    static final String DECOR = "net/spectre/client/gui/DogDecor";
+    static final String DL = "Limgui/ImDrawList;";
+
+    static ClassNode read(Path p) throws Exception {
+        ClassNode cn = new ClassNode();
+        new ClassReader(Files.readAllBytes(p)).accept(cn, 0);
+        return cn;
+    }
+
+    static void write(ClassNode cn, Path out) throws Exception {
+        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+        cn.accept(cw);
+        Files.createDirectories(out.getParent());
+        Files.write(out, cw.toByteArray());
+    }
+
+    static MethodNode method(ClassNode cn, String name, String desc) {
+        for (MethodNode m : cn.methods) if (m.name.equals(name) && m.desc.equals(desc)) return m;
+        throw new IllegalStateException("missing " + cn.name + "." + name + desc);
+    }
+
+    static void replaceBody(MethodNode m, int floats, String target, String targetDesc) {
+        InsnList l = new InsnList();
+        l.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        for (int i = 1; i <= floats; i++) l.add(new VarInsnNode(Opcodes.FLOAD, i));
+        l.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, target, targetDesc, false));
+        l.add(new InsnNode(Opcodes.RETURN));
+        m.instructions = l;
+        m.tryCatchBlocks.clear();
+        if (m.localVariables != null) m.localVariables.clear();
+        m.visibleLocalVariableAnnotations = null; m.invisibleLocalVariableAnnotations = null;
+    }
+
+    public static void main(String[] a) throws Exception {
+        Path in = Paths.get(a[0]), out = Paths.get(a[1]);
+
+        String wm = "net/spectre/client/gui/WorkspaceMascot.class";
+        ClassNode m = read(in.resolve(wm));
+        replaceBody(method(m, "drawRig", "(" + DL + "FFFFLnet/spectre/client/gui/GhostRig;Ljava/lang/String;)V"),
+                4, "mascot", "(" + DL + "FFFF)V");
+        replaceBody(method(m, "drawSplash", "(" + DL + "FFFFF)V"), 5, "splash", "(" + DL + "FFFFF)V");
+        write(m, out.resolve(wm));
+
+        String cg = "net/spectre/client/gui/ClickGuiRenderer.class";
+        ClassNode c = read(in.resolve(cg));
+        MethodNode frame = method(c, "renderWorkspaceFrame", "(FF)V");
+        AbstractInsnNode hit = null;
+        for (AbstractInsnNode n : frame.instructions) {
+            if (n instanceof MethodInsnNode mi && mi.owner.equals("imgui/ImDrawList") && mi.name.equals("addRectFilled")) { hit = n; break; }
+        }
+        if (hit == null) throw new IllegalStateException("addRectFilled not found");
+        InsnList l = new InsnList();
+        l.add(new VarInsnNode(Opcodes.ALOAD, 4));
+        for (String f : new String[]{"workspaceX", "workspaceY", "workspaceW", "workspaceH"}) {
+            l.add(new VarInsnNode(Opcodes.ALOAD, 0));
+            l.add(new FieldInsnNode(Opcodes.GETFIELD, "net/spectre/client/gui/ClickGuiRenderer", f, "F"));
+        }
+        l.add(new VarInsnNode(Opcodes.FLOAD, 1));
+        l.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "workspace", "(" + DL + "FFFFF)V", false));
+        frame.instructions.insert(hit, l);
+        write(c, out.resolve(cg));
+
+        // Paw prints on every themed surface: call DogDecor.paws(dl, x, y, w, h, alpha) first in
+        // SurfaceBackground.draw(dl, surface, x, y, w, h, rounding, alpha).
+        String sb = "net/spectre/client/gui/SurfaceBackground.class";
+        ClassNode s = read(in.resolve(sb));
+        MethodNode draw = method(s, "draw", "(" + DL + "Lnet/spectre/client/config/Surface;FFFFFF)V");
+        InsnList p = new InsnList();
+        p.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        for (int i : new int[]{2, 3, 4, 5, 7}) p.add(new VarInsnNode(Opcodes.FLOAD, i));
+        p.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "paws", "(" + DL + "FFFFF)V", false));
+        draw.instructions.insert(p);
+        write(s, out.resolve(sb));
+        // Main menu: keep the backdrop, then draw floating paw prints.
+        String ds = "net/spectre/client/gui/mainmenu/DuskScene.class";
+        ClassNode dn = read(in.resolve(ds));
+        MethodNode scene = method(dn, "draw", "(" + DL + "FFFFFFFFFF)V");
+        InsnList q = new InsnList();
+        q.add(new VarInsnNode(Opcodes.ALOAD, 0)); q.add(new VarInsnNode(Opcodes.FLOAD, 1)); q.add(new VarInsnNode(Opcodes.FLOAD, 2));
+        q.add(new VarInsnNode(Opcodes.FLOAD, 4)); q.add(new InsnNode(Opcodes.FCONST_1));
+        q.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/gui/SpectreBrand", "backdrop", "(" + DL + "FFFF)V", false));
+        q.add(new VarInsnNode(Opcodes.ALOAD, 0)); q.add(new VarInsnNode(Opcodes.FLOAD, 1)); q.add(new VarInsnNode(Opcodes.FLOAD, 2));
+        q.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "menu", "(" + DL + "FF)V", false));
+        q.add(new InsnNode(Opcodes.RETURN));
+        scene.instructions = q; scene.tryCatchBlocks.clear();
+        if (scene.localVariables != null) scene.localVariables.clear();
+        write(dn, out.resolve(ds));
+
+        // HUD cards: after the border in HudChrome.card(dl, surface, x, y, w, h, rounding, alpha, ...), add the dog trim.
+        String hc = "net/spectre/client/gui/HudChrome.class";
+        ClassNode hn = read(in.resolve(hc));
+        MethodNode card = method(hn, "card", "(" + DL + "Lnet/spectre/client/config/Surface;FFFFFFZF)V");
+        AbstractInsnNode border = null;
+        for (AbstractInsnNode n : card.instructions)
+            if (n instanceof MethodInsnNode mi && mi.owner.equals("imgui/ImDrawList") && mi.name.equals("addRect")) border = n;
+        if (border == null) throw new IllegalStateException("HudChrome.card addRect not found");
+        InsnList r = new InsnList();
+        r.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        for (int i : new int[]{2, 3, 4, 5, 6, 7}) r.add(new VarInsnNode(Opcodes.FLOAD, i));
+        r.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "hudCard", "(" + DL + "FFFFFF)V", false));
+        card.instructions.insert(border, r);
+        write(hn, out.resolve(hc));
+        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card");
+    }
+}
+</script>
+<script type="text/plain" id="src7">
+import struct, zipfile, io, json, sys, os
+NEW = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'newassets') + '/'
+from PIL import Image, ImageDraw
+import numpy as np
+
+SRC = sys.argv[1]; OUT = sys.argv[2]
+
+def parse(b):
+    n = struct.unpack('>H', b[8:10])[0]; i = 10; cp = [None]*n; k = 1
+    while k < n:
+        t = b[i]
+        if t == 1:
+            l = struct.unpack('>H', b[i+1:i+3])[0]; cp[k] = (1, i, l); i += 3+l
+        elif t in (3, 4): cp[k] = (t, i); i += 5
+        elif t in (5, 6): cp[k] = (t,); i += 9; k += 1
+        elif t in (7, 8, 16, 19, 20): cp[k] = (t, struct.unpack('>H', b[i+1:i+3])[0]); i += 3
+        elif t in (9, 10, 11, 12, 17, 18): cp[k] = (t, struct.unpack('>H', b[i+1:i+3])[0], struct.unpack('>H', b[i+3:i+5])[0]); i += 5
+        elif t == 15: cp[k] = (t,); i += 4
+        else: raise Exception(t)
+        k += 1
+    return cp
+
+# exact display strings to change; only utf8s referenced solely by String constants
+EXACT = {"Spectre Client": "Doglover Client", "Spectre Hive Map": "Doglover Hive Map"}
+SUB = {"Minecraft \x01 - Spectre Client": "Minecraft \x01 - Doglover Client"}
+CLASS_EXACT = {
+    "net/spectre/client/ClientBrand.class": {"Spectre": "Doglover"},
+    "net/spectre/client/module/impl/render/AtmosphereModule.class": {"Spectre": "Dog Park", "Spectre Sky": "Doglover Sky"},
+    "net/spectre/client/gui/LoadingScreens.class": {"SPECTRE": "DOGLOVER"},
+    "net/spectre/client/gui/ClickGuiRenderer.class": {"SPECTRE": "DOGLOVER", "SPECTRE   /   YOUR WORKSPACE": "DOGLOVER   /   YOUR WORKSPACE"},
+    "net/spectre/client/map/HiveMapScreen.class": {"SPECTRE": "DOGLOVER", "SPECTRE   /   YOUR WORKSPACE": "DOGLOVER   /   YOUR WORKSPACE"},
+    "net/spectre/client/gui/HudRenderer.class": {"SPECTRE": "DOGLOVER"},
+    "net/spectre/client/gui/ImGuiScreen.class": {"SPECTRE": "DOGLOVER"},
+    "net/spectre/client/gui/HudEditorScreen.class": {"SPECTRE HUD Layout": "DOGLOVER HUD Layout"},
+    "net/spectre/client/gui/SuspectPanel.class": {"SPECTRE / DISCOVERIES": "DOGLOVER / DISCOVERIES"},
+    "net/spectre/client/gui/mainmenu/DuskEmblem.class": {"SPECTRE CLIENT": "DOGLOVER CLIENT"},
+}
+# classes rebuilt by dogui/Patch.java (ASM) and new classes/art, under newassets/
+CLASS_DIR = NEW + 'classes/'
+EXTRA = {'assets/spectre/textures/gui/dog_mascot.png': NEW + 'dog_mascot.png',
+         'assets/spectre/textures/gui/dog_workspace_bg.png': NEW + 'dog_workspace_bg.png',
+         'net/spectre/client/gui/DogDecor.class': CLASS_DIR + 'net/spectre/client/gui/DogDecor.class'}
+# applied to the final text of every String constant (after the rules above)
+POST = {
+    "Spectral Hood": "Glow Hood", "Spectral Halo": "Glow Halo", "Spectral Pendant": "Glow Pendant",
+    "Spectral Wisps": "Glow Wisps", "Spectral sun": "Glow sun",
+    "Doglover Client spectral sun": "Doglover Client glow sun",
+    "A ghost hood, wraith cowl or spectral halo for your player model.": "A ghost hood, wraith cowl or glowing halo for your player model.",
+    "Spectral ghost and stardust particles for totem pops, projectiles and footsteps.": "Glowing ghost and stardust particles for totem pops, projectiles and footsteps.",
+    ".gg/spectre": "Doglover Client",
+}
+LANG = {'key.spectre.open_gui': 'Open Doglover Client', 'key.category.spectre.controls': 'Doglover Client'}
+def sgn(v): return v - (1 << 32) if v >= (1 << 31) else v
+INT_PATCH = {
+    "net/spectre/client/config/ThemeStore.class": {-11084597: sgn(0xFFFFB347), -15195600: sgn(0xFF1C1420), -15722461: sgn(0xFF140E1A)},
+    "net/spectre/client/module/impl/render/AtmosphereModule.class": {657157: 0x0B0A1C, 2890512: 0x2A1630, 15239498: 0xC2603A, 16757306: 0xFFB347, 16730670: 0x8BE28F, 16769200: 0xFFE9CF},
+}
+
+def rewrite(s):
+    if s.startswith('SPECTRE / '): return 'DOGLOVER / ' + s[len('SPECTRE / '):]
+    if 'Spectre' not in s: return s
+    if s == 'Spectre' or s == 'SpectreClient': return s
+    if 'SpectreProfile' in s or 'SpectreModule' in s: return s
+    if not (' ' in s or s.startswith('[')): return s
+    s = s.replace('[SpectreEventBus]', '[Doglover Client EventBus]')
+    s = s.replace('an Spectre', 'a Doglover Client').replace('An Spectre', 'A Doglover Client')
+    s = s.replace('[Spectre+]', '[Doglover Client]').replace('[Spectre]', '[Doglover Client]')
+    return s.replace('Spectre', 'Doglover Client')
+
+def patch_ints(name, b):
+    tbl = INT_PATCH.get(name)
+    if not tbl: return b, 0
+    cp = parse(b); b = bytearray(b); n = 0
+    for e in cp:
+        if e and e[0] == 3:
+            v = sgn(struct.unpack('>I', bytes(b[e[1]+1:e[1]+5]))[0])
+            if v in tbl:
+                b[e[1]+1:e[1]+5] = struct.pack('>i', tbl[v]) if tbl[v] < 0 else struct.pack('>I', tbl[v]); n += 1
+    return bytes(b), n
+
+def patch_class(name, b):
+    b, ni = patch_ints(name, b)
+    try:
+        cp = parse(b)
+    except Exception:
+        return b, 0
+    n = len(cp)
+    string_refs = {}; other_refs = set()
+    for e in cp:
+        if not e: continue
+        if e[0] == 8: string_refs.setdefault(e[1], 0)
+        elif e[0] in (7, 16, 19, 20): other_refs.add(e[1])
+        elif e[0] in (9, 10, 11, 12): other_refs.update(e[1:])
+        elif e[0] in (17, 18): other_refs.add(e[2])
+    repl = {}
+    table = dict(EXACT); table.update(CLASS_EXACT.get(name, {}))
+    for idx in string_refs:
+        e = cp[idx]
+        if not e or e[0] != 1 or idx in other_refs: continue
+        s = b[e[1]+3:e[1]+3+e[2]]
+        try: s = s.decode('utf8')
+        except Exception: continue
+        if s in table: r = table[s]
+        elif s in SUB: r = SUB[s]
+        else: r = rewrite(s)
+        r = POST.get(r, r)
+        if r != s: repl[idx] = r
+    if not repl: return b, ni
+    out = bytearray(); pos = 0
+    for idx in sorted(repl, key=lambda x: cp[x][1]):
+        off = cp[idx][1]; l = cp[idx][2]
+        out += b[pos:off]
+        nb = repl[idx].encode('utf8')
+        out += b'\x01' + struct.pack('>H', len(nb)) + nb
+        pos = off + 3 + l
+    out += b[pos:]
+    return bytes(out), len(repl) + ni
+
+def paw(size, bg=None):
+    S = 4; W = size*S
+    im = Image.new('RGBA', (W, W), bg or (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    amber = (255, 179, 71, 255); dark = (120, 62, 18, 255)
+    def e(cx, cy, rx, ry, col):
+        d.ellipse([(cx-rx)*W, (cy-ry)*W, (cx+rx)*W, (cy+ry)*W], fill=col)
+    for col, dx, dy in ((dark, .012, .016), (amber, 0, 0)):
+        e(.5+dx, .64+dy, .24, .19, col)
+        e(.21+dx, .47+dy, .09, .125, col); e(.37+dx, .27+dy, .10, .14, col)
+        e(.63+dx, .27+dy, .10, .14, col); e(.79+dx, .47+dy, .09, .125, col)
+    return im.resize((size, size), Image.LANCZOS)
+
+def png(im):
+    buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True); return buf.getvalue()
+
+def backdrop(data):
+    im = Image.open(io.BytesIO(data)).convert('RGB')
+    hsv = np.array(im.convert('HSV'), dtype=np.int16)
+    hsv[..., 0] = (hsv[..., 0] + 130) % 256   # rotate purple/blue dusk to amber
+    out = Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGB')
+    return png(out)
+
+zin = zipfile.ZipFile(SRC)
+zout = zipfile.ZipFile(OUT, 'w')
+changed = {}
+for info in zin.infolist():
+    data = zin.read(info.filename); fn = info.filename
+    if fn.endswith('.class'):
+        if os.path.isfile(CLASS_DIR + fn):
+            data = open(CLASS_DIR + fn, 'rb').read(); changed[fn] = 1
+        data, n = patch_class(fn, data)
+        if n: changed[fn] = changed.get(fn, 0) + n
+    elif fn == 'assets/spectre/lang/en_us.json':
+        j = json.loads(data); j.update(LANG)
+        data = (json.dumps(j, indent=2) + '\n').encode(); changed[fn] = 1
+    elif fn == 'fabric.mod.json':
+        j = json.loads(data)
+        j['name'] = 'Doglover Client'
+        j['description'] = 'Doglover Client is a dog-themed build of Spectre (GPL-3.0), modified by doglover6900. Original client by cody-raves.'
+        j['contributors'] = j.get('contributors', []) + ['doglover6900 (dog theme, modifications)']
+        data = json.dumps(j, separators=(',', ':')).encode()
+        changed[fn] = 1
+    elif fn == 'assets/spectre/textures/gui/logo.png' or (fn.startswith('assets/spectre/icons/icon_') and fn.endswith('.png')):
+        w, h = Image.open(io.BytesIO(data)).size
+        data = png(paw(w)); changed[fn] = 1
+    elif fn.startswith('assets/spectre/textures/gui/') and os.path.isfile(NEW + fn[len('assets/spectre/textures/gui/'):]):
+        data = open(NEW + fn[len('assets/spectre/textures/gui/'):], 'rb').read(); changed[fn] = 1
+    ni = zipfile.ZipInfo(fn, date_time=info.date_time); ni.compress_type = info.compress_type; ni.external_attr = info.external_attr
+    zout.writestr(ni, data)
+for fn, src in EXTRA.items():
+    zout.writestr(zipfile.ZipInfo(fn, date_time=(2026, 12, 8, 0, 0, 0)), open(src, 'rb').read(), compress_type=zipfile.ZIP_DEFLATED)
+    changed[fn] = 1
+zout.writestr('NOTICE_doglover.txt', (
+    'Doglover Client is a modified build of Spectre 0.9.24 by cody-raves, licensed GPL-3.0-only (see LICENSE_spectre).\n'
+    'Original source: https://github.com/cody-raves/Spectre\n\n'
+    'Modified by doglover6900 on 2026-12-08. Changes:\n'
+    '- Display name "Spectre Client" changed to "Doglover Client" (window title, logs, UI text)\n'
+    '- "Spectre Hive Map" renamed "Doglover Hive Map"\n'
+    '- Atmosphere module renamed "Doglover Sky"; its "Spectre" palette renamed "Dog Park" with amber/plum dusk colors\n'
+    '- Default theme changed to an amber accent with warm dark panels\n'
+    '- Logo and window icons replaced with a paw; menu backdrop, menu scene layers and ghost mascots replaced with dog art\n'
+    '- fabric.mod.json name, description and contributors updated\n'
+    '- "SPECTRE" headings (loading screen, module workspace, HUD bar, HUD editor, map, main-menu emblem) and keybind names changed to Doglover\n'
+    '- The animated ghost mascot (WorkspaceMascot.drawRig/drawSplash) now draws a dog image via the new class DogDecor\n'
+    '- The module workspace (ClickGuiRenderer.renderWorkspaceFrame) draws a dog-park backdrop via DogDecor\n'
+    '- Themed surfaces (SurfaceBackground.draw: panels, cards, tab bar) get a faint paw-print pattern via DogDecor\n'
+    '- GUI decorations are static (nothing follows the mouse) so panels stay easy to drag\n'
+    '- Main menu and screen backdrop repainted as a sunset dog park (dogui/gen_menu.py); DuskScene.draw adds slowly floating paw prints\n'
+    '- HUD cards (HudChrome.card) get a warm amber trim and a paw badge\n'
+    '  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)\n'
+    '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
+    'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
+    'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
+zout.close()
+for k, v in sorted(changed.items()): print(v, k)
+</script>
+<script type="text/plain" id="src8">
+# Doglover Client: paints the main-menu / screen backdrop (spectre_backdrop.png) as a sunset dog park.
+# Usage: python gen_menu.py <newassets dir>
+import math, random, sys
+from PIL import Image, ImageDraw, ImageFilter
+
+OUT = sys.argv[1]
+W, H = 1920, 1080
+S = 2                      # supersample
+w, h = W * S, H * S
+rnd = random.Random(26)
+
+def hexc(s): return tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
+def lerp(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(len(a)))
+
+def gradient(stops):
+    im = Image.new('RGB', (1, h))
+    for y in range(h):
+        t = y / (h - 1)
+        for i in range(len(stops) - 1):
+            if stops[i][0] <= t <= stops[i + 1][0]:
+                f = (t - stops[i][0]) / (stops[i + 1][0] - stops[i][0])
+                im.putpixel((0, y), lerp(hexc(stops[i][1]), hexc(stops[i + 1][1]), f)); break
+    return im.resize((w, h)).convert('RGBA')
+
+img = gradient([(0, '#24183f'), (.30, '#5a2e63'), (.52, '#b4516a'), (.66, '#f08a5a'), (.76, '#ffc27a'), (1, '#ffd99a')])
+d = ImageDraw.Draw(img)
+
+# a few early stars up top
+for _ in range(140):
+    x, y = rnd.random() * w, rnd.random() * h * .28
+    r = rnd.choice([1.2, 1.6, 2.2]) * S
+    a = int(255 * (1 - y / (h * .3)))
+    d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 240, 220, a))
+
+def layer(): return Image.new('RGBA', (w, h), (0, 0, 0, 0))
+
+# sun with soft glow
+sx, sy, sr = w * .66, h * .60, h * .17
+glow = layer(); gd = ImageDraw.Draw(glow)
+for k, a in ((3.2, 40), (2.3, 60), (1.6, 90)):
+    gd.ellipse([sx - sr * k, sy - sr * k, sx + sr * k, sy + sr * k], fill=(255, 190, 110, a))
+img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(h * .06)))
+d = ImageDraw.Draw(img)
+d.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], fill=(255, 214, 140))
+d.ellipse([sx - sr * .88, sy - sr * .88, sx + sr * .88, sy + sr * .88], fill=(255, 236, 180))
+
+# puffy clouds
+def cloud(cx, cy, s, col):
+    c = layer(); cd = ImageDraw.Draw(c)
+    for dx, dy, r in ((-1.1, .15, .5), (-.45, -.2, .7), (.3, -.3, .8), (1.0, .05, .55)):
+        cd.ellipse([cx + (dx - r) * s, cy + (dy - r) * s, cx + (dx + r) * s, cy + (dy + r) * s], fill=col)
+    cd.ellipse([cx - 1.6 * s, cy - .1 * s, cx + 1.55 * s, cy + .55 * s], fill=col)
+    img.alpha_composite(c.filter(ImageFilter.GaussianBlur(s * .08)))
+cloud(w * .16, h * .22, h * .07, (255, 190, 200, 150))
+cloud(w * .46, h * .14, h * .05, (255, 200, 210, 120))
+cloud(w * .86, h * .30, h * .06, (255, 205, 190, 150))
+cloud(w * .34, h * .40, h * .045, (255, 215, 190, 120))
+
+def hill_poly(base, amp, seed, freq=(2.6, 6.1, 11.0)):
+    r = random.Random(seed); ph = [r.random() * 6.28 for _ in freq]
+    pts = [(0, h)]
+    for x in range(0, w + 16, 16):
+        t = x / w
+        y = base + amp * sum(math.sin(t * f * math.pi + p) * wt for f, p, wt in zip(freq, ph, (.6, .3, .1)))
+        pts.append((x, y))
+    pts.append((w, h)); return pts
+
+def ytop(pts, x):
+    for i in range(1, len(pts) - 2):
+        if pts[i][0] <= x <= pts[i + 1][0]: return pts[i][1]
+    return pts[-2][1]
+
+# far hills (dusky purple), mid hills (green) with round trees and a dog house
+far = hill_poly(h * .66, h * .05, 4)
+d = ImageDraw.Draw(img); d.polygon(far, fill=(122, 70, 110))
+mid = hill_poly(h * .74, h * .045, 9)
+ml = layer(); md = ImageDraw.Draw(ml)
+
+def tree(x, base, s, leaf, trunk):
+    md.rectangle([x - s * .07, base - s * .55, x + s * .07, base + s * .05], fill=trunk)
+    for dx, dy, r in ((0, -.95, .42), (-.28, -.70, .32), (.28, -.70, .32)):
+        md.ellipse([x + (dx - r) * s, base + (dy - r) * s, x + (dx + r) * s, base + (dy + r) * s], fill=leaf)
+for tx, ts in ((.08, .16), (.13, .12), (.40, .10), (.47, .13), (.83, .14), (.90, .11), (.97, .15)):
+    x = w * tx; tree(x, ytop(mid, x) + h * .01, h * ts, (58, 102, 62), (70, 44, 34))
+md.polygon(mid, fill=(76, 128, 70))
+
+# dog house on the mid hill
+hx = w * .58; hb = ytop(mid, hx) + h * .015; hs = h * .11
+md.rectangle([hx - hs * .55, hb - hs * .75, hx + hs * .55, hb], fill=(196, 120, 72))
+md.polygon([(hx - hs * .72, hb - hs * .70), (hx, hb - hs * 1.25), (hx + hs * .72, hb - hs * .70)], fill=(178, 52, 52))
+md.ellipse([hx - hs * .24, hb - hs * .52, hx + hs * .24, hb - hs * .04], fill=(60, 30, 24))
+md.rectangle([hx - hs * .24, hb - hs * .28, hx + hs * .24, hb], fill=(60, 30, 24))
+md.rectangle([hx - hs * .30, hb - hs * .92, hx + hs * .30, hb - hs * .76], fill=(255, 226, 170))
+img.alpha_composite(ml)
+
+# near meadow with grass tufts, paw-print trail, fence, bone and ball
+near = hill_poly(h * .86, h * .025, 17, (1.8, 4.2, 9.0))
+nl = layer(); nd = ImageDraw.Draw(nl)
+nd.polygon(near, fill=(92, 150, 76))
+for _ in range(420):
+    x = rnd.random() * w; y = ytop(near, x) + rnd.random() * (h - ytop(near, x))
+    s = h * rnd.uniform(.006, .014); c = rnd.choice([(110, 172, 88), (78, 132, 64), (124, 184, 96)])
+    nd.polygon([(x - s, y), (x - s * .3, y - s * 2.2), (x, y), (x + s * .4, y - s * 2.6), (x + s, y)], fill=c)
+
+# picket fence on the right
+fy = h * .865
+for i in range(11):
+    x = w * .70 + i * h * .045
+    top = ytop(near, x) - h * .085
+    nd.polygon([(x, top + h * .012), (x + h * .012, top), (x + h * .024, top + h * .012), (x + h * .024, ytop(near, x) + h * .01), (x, ytop(near, x) + h * .01)], fill=(250, 238, 220))
+for k in (.62, .30):
+    y0 = ytop(near, w * .70) - h * .085 * k
+    nd.rectangle([w * .695, y0, w, y0 + h * .010], fill=(236, 220, 200))
+
+# paw-print trail across the meadow
+def paw(x, y, s, a, col):
+    ca, sa = math.cos(a), math.sin(a)
+    def R(dx, dy): return (x + dx * ca - dy * sa, y + dx * sa + dy * ca)
+    px, py = R(0, 0); nd.ellipse([px - s * .55, py - s * .45, px + s * .55, py + s * .45], fill=col)
+    for dx, dy in ((-.6, -.65), (-.2, -.95), (.2, -.95), (.6, -.65)):
+        tx, ty = R(dx * s, dy * s); nd.ellipse([tx - s * .2, ty - s * .24, tx + s * .2, ty + s * .24], fill=col)
+for i in range(9):
+    t = i / 8; x = w * (.34 + t * .30); y = h * (.95 - t * .05) + (h * .012 if i % 2 else -h * .012)
+    paw(x, y, h * .014, -1.2, (70, 118, 58))
+
+# bone and ball
+bx, by, bs = w * .47, h * .93, h * .035
+nd.rounded_rectangle([bx - bs, by - bs * .18, bx + bs, by + bs * .18], radius=int(bs * .18), fill=(255, 248, 236))
+for ex in (-1, 1):
+    for ey in (-1, 1):
+        nd.ellipse([bx + ex * bs - bs * .26, by + ey * bs * .2 - bs * .26, bx + ex * bs + bs * .26, by + ey * bs * .2 + bs * .26], fill=(255, 248, 236))
+cx, cy, cr = w * .62, h * .915, h * .028
+nd.ellipse([cx - cr, cy - cr, cx + cr, cy + cr], fill=(206, 232, 70))
+nd.arc([cx - cr * 1.6, cy - cr * .7, cx + cr * .4, cy + cr * .9], 280, 80, fill=(255, 255, 255), width=int(S * 3))
+img.alpha_composite(nl)
+
+# the dog: sitting, tan with brown ears, facing the viewer
+dl = layer(); dd = ImageDraw.Draw(dl)
+OL = (52, 30, 20); TAN = (232, 168, 84); EAR = (150, 88, 42); CRM = (255, 238, 210); TONGUE = (240, 110, 130)
+gx, gb, gs = w * .20, h * .935, h * .30
+def E(cx, cy, rx, ry, col, ol=True):
+    if ol: dd.ellipse([cx - rx - S * 4, cy - ry - S * 4, cx + rx + S * 4, cy + ry + S * 4], fill=OL)
+    dd.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=col)
+# shadow
+dd.ellipse([gx - gs * .55, gb - gs * .05, gx + gs * .55, gb + gs * .06], fill=(40, 70, 36, 120))
+# tail (wagging up)
+dd.line([(gx + gs * .30, gb - gs * .12), (gx + gs * .52, gb - gs * .30), (gx + gs * .58, gb - gs * .52)], fill=OL, width=int(gs * .10), joint='curve')
+dd.line([(gx + gs * .30, gb - gs * .12), (gx + gs * .52, gb - gs * .30), (gx + gs * .58, gb - gs * .52)], fill=TAN, width=int(gs * .065), joint='curve')
+# body, chest, paws
+E(gx, gb - gs * .30, gs * .36, gs * .32, TAN)
+E(gx, gb - gs * .30, gs * .17, gs * .24, CRM, False)
+E(gx - gs * .16, gb - gs * .04, gs * .11, gs * .06, CRM)
+E(gx + gs * .16, gb - gs * .04, gs * .11, gs * .06, CRM)
+# collar + tag
+dd.rounded_rectangle([gx - gs * .22, gb - gs * .58, gx + gs * .22, gb - gs * .51], radius=int(gs * .03), fill=(214, 64, 64), outline=OL, width=S * 3)
+E(gx, gb - gs * .47, gs * .035, gs * .035, (255, 205, 80))
+# head
+hy = gb - gs * .82
+E(gx - gs * .29, hy + gs * .04, gs * .10, gs * .21, EAR)
+E(gx + gs * .29, hy + gs * .04, gs * .10, gs * .21, EAR)
+E(gx, hy, gs * .30, gs * .27, TAN)
+E(gx, hy + gs * .12, gs * .17, gs * .12, CRM)
+E(gx, hy + gs * .05, gs * .06, gs * .042, (40, 24, 20), False)
+for ex in (-1, 1):
+    E(gx + ex * gs * .11, hy - gs * .06, gs * .042, gs * .048, (30, 20, 20), False)
+    E(gx + ex * gs * .11 + gs * .012, hy - gs * .078, gs * .014, gs * .014, (255, 255, 255), False)
+dd.arc([gx - gs * .11, hy + gs * .08, gx, hy + gs * .20], 20, 160, fill=OL, width=S * 4)
+dd.arc([gx, hy + gs * .08, gx + gs * .11, hy + gs * .20], 20, 160, fill=OL, width=S * 4)
+E(gx, hy + gs * .23, gs * .045, gs * .055, TONGUE)
+img.alpha_composite(dl)
+
+img.convert('RGB').resize((W, H), Image.LANCZOS).save(OUT + '/spectre_backdrop.png', optimize=True)
+print('menu backdrop done')
+</script>
+<script type="text/plain" id="src9">
+# Draws the module-workspace backdrop and copies the dog mascot. Usage: python gen_gui.py <newassets-dir>
+import sys, os, math, random
+from PIL import Image, ImageDraw, ImageFilter
+
+out = sys.argv[1]
+W, H = 1600, 1000
+rnd = random.Random(6900)
+
+# warm dusk gradient matching the Doglover theme (#1C1420 -> #140E1A, amber glow bottom-right)
+bg = Image.new('RGB', (W, H))
+px = bg.load()
+for y in range(H):
+    for x in range(W):
+        t = y / H
+        r = 28 + (20 - 28) * t; g = 20 + (14 - 20) * t; b = 32 + (26 - 32) * t
+        d = math.hypot((x - W * 0.82) / W, (y - H * 1.05) / H)
+        glow = max(0.0, 1 - d / 0.75) ** 2
+        px[x, y] = (int(r + 70 * glow), int(g + 34 * glow), int(b + 6 * glow))
+img = bg.convert('RGBA')
+
+def paw(d, cx, cy, s, ang, col):
+    def rot(dx, dy):
+        c, si = math.cos(ang), math.sin(ang)
+        return cx + (dx * c - dy * si) * s, cy + (dx * si + dy * c) * s
+    def e(dx, dy, rx, ry):
+        x, y = rot(dx, dy); d.ellipse([x - rx * s, y - ry * s, x + rx * s, y + ry * s], fill=col)
+    e(0, 0.14, 0.24, 0.19)
+    e(-0.29, -0.03, 0.09, 0.125); e(-0.13, -0.23, 0.10, 0.14); e(0.13, -0.23, 0.10, 0.14); e(0.29, -0.03, 0.09, 0.125)
+
+def bone(d, cx, cy, s, ang, col):
+    c, si = math.cos(ang), math.sin(ang)
+    pts = []
+    for dx, dy in ((-0.5, -0.07), (0.5, -0.07), (0.5, 0.07), (-0.5, 0.07)):
+        pts.append((cx + (dx * c - dy * si) * s, cy + (dx * si + dy * c) * s))
+    d.polygon(pts, fill=col)
+    for ex in (-0.5, 0.5):
+        for ey in (-0.09, 0.09):
+            x = cx + (ex * c - ey * si) * s; y = cy + (ex * si + ey * c) * s
+            r = 0.1 * s; d.ellipse([x - r, y - r, x + r, y + r], fill=col)
+
+# trail of paw prints wandering across, plus scattered paws and bones
+layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+x, y, a = -40, 760, -0.35
+for i in range(26):
+    side = 1 if i % 2 else -1
+    px_, py_ = x + math.cos(a + math.pi / 2) * 18 * side, y + math.sin(a + math.pi / 2) * 18 * side
+    paw(d, px_, py_, 46, a + math.pi / 2, (255, 179, 71, 34))
+    x += math.cos(a) * 64; y += math.sin(a) * 64; a += rnd.uniform(-0.12, 0.10)
+for _ in range(34):
+    paw(d, rnd.uniform(0, W), rnd.uniform(0, H * 0.8), rnd.uniform(22, 44), rnd.uniform(-0.6, 0.6), (255, 205, 150, rnd.randint(10, 20)))
+for _ in range(10):
+    bone(d, rnd.uniform(0, W), rnd.uniform(0, H * 0.75), rnd.uniform(50, 80), rnd.uniform(-1, 1), (255, 233, 207, rnd.randint(10, 18)))
+img.alpha_composite(layer.filter(ImageFilter.GaussianBlur(0.6)))
+
+# low hills and sitting-dog silhouettes along the bottom
+hill = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(hill)
+for base, amp, col, ph in ((H - 110, 26, (58, 34, 44, 150), 0.0), (H - 60, 18, (40, 24, 34, 210), 1.7)):
+    pts = [(0, H)] + [(xx, base - amp * math.sin(xx / 210 + ph) - amp * 0.5 * math.sin(xx / 90 + ph)) for xx in range(0, W + 10, 10)] + [(W, H)]
+    d.polygon(pts, fill=col)
+
+def sit(d, cx, base, s, col, pointy):
+    P = lambda x, y: (cx + x * s, base + y * s)
+    e = lambda x0, y0, x1, y1: d.ellipse([*P(x0, y0), *P(x1, y1)], fill=col)
+    e(-0.42, -0.62, 0.22, 0.0)                                         # haunch
+    d.polygon([P(-0.20, -0.55), P(0.10, -1.02), P(0.30, -0.95), P(0.24, -0.30), P(0.02, -0.30)], fill=col)  # chest
+    d.rectangle([*P(0.08, -0.42), *P(0.22, 0.0)], fill=col)           # front leg
+    e(0.04, -0.06, 0.34, 0.02)                                         # front paw
+    e(-0.02, -1.30, 0.40, -0.90)                                       # head
+    e(0.22, -1.12, 0.62, -0.94)                                        # snout
+    if pointy:
+        d.polygon([P(0.04, -1.18), P(0.10, -1.52), P(0.22, -1.24)], fill=col)
+    else:
+        d.polygon([P(0.02, -1.20), P(-0.10, -0.98), P(-0.02, -0.86), P(0.12, -1.12)], fill=col)
+    d.line([P(-0.40, -0.10), P(-0.66, -0.26), P(-0.72, -0.52)], fill=col, width=max(3, int(0.08 * s)), joint='curve')  # tail
+for cx, s, pointy in ((230, 92, False), (1250, 110, True), (1400, 74, False)):
+    sit(d, cx, H - 64, s, (24, 14, 22, 235), pointy)
+img.alpha_composite(hill)
+
+img.convert('RGB').save(os.path.join(out, 'dog_workspace_bg.png'), optimize=True)
+
+m = Image.open(os.path.join(out, 'ghost_idle.png')).convert('RGBA')
+bb = m.getbbox(); side = max(bb[2] - bb[0], bb[3] - bb[1]); pad = int(side * 0.06)
+cx, cy = (bb[0] + bb[2]) // 2, (bb[1] + bb[3]) // 2; half = side // 2 + pad
+m = m.crop((cx - half, cy - half, cx + half, cy + half)).resize((512, 512), Image.LANCZOS)
+m.save(os.path.join(out, 'dog_mascot.png'), optimize=True)
+print('wrote dog_workspace_bg.png, dog_mascot.png')
+</script>
+<script type="text/plain" id="src10">
+import math, random, numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+import sys
+SRC = sys.argv[1]   # extracted jar dir
+OUT = sys.argv[2]
+G = SRC + '/assets/spectre/textures/gui/'
+random.seed(7)
+
+def lerp(a, b, t): return tuple(int(a[i] + (b[i]-a[i])*t) for i in range(3))
+def hexc(h): return tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
+
+# ---------- scene layers ----------
+def sky(w, h):
+    stops = [(0, hexc('#0b0a1c')), (.45, hexc('#2a1630')), (.75, hexc('#6b2f3a')), (1, hexc('#d0703c'))]
+    a = np.zeros((h, w, 3), np.uint8)
+    for y in range(h):
+        t = y / (h-1)
+        for i in range(len(stops)-1):
+            if stops[i][0] <= t <= stops[i+1][0]:
+                f = (t-stops[i][0])/(stops[i+1][0]-stops[i][0]); a[y, :] = lerp(stops[i][1], stops[i+1][1], f); break
+    im = Image.fromarray(a, 'RGB'); d = ImageDraw.Draw(im)
+    for _ in range(int(w*h/9000)):
+        x = random.random()*w; y = random.random()*h*.6; r = random.choice([1, 1, 1.5, 2.2]) * w/1672
+        al = random.randint(120, 255)
+        d.ellipse([x-r, y-r, x+r, y+r], fill=(255, 233, 207))
+    return im
+
+def sun(s):
+    im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    glow = Image.new('RGBA', (s, s), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    c = s/2
+    for r, a in ((.48, 40), (.40, 70), (.33, 110)):
+        gd.ellipse([c-r*s, c-r*s, c+r*s, c+r*s], fill=(255, 150, 70, a))
+    glow = glow.filter(ImageFilter.GaussianBlur(s*.04)); im.alpha_composite(glow)
+    d = ImageDraw.Draw(im); r = .27*s
+    d.ellipse([c-r, c-r, c+r, c+r], fill=(255, 205, 130, 255))
+    d.ellipse([c-r*.86, c-r*.86, c+r*.86, c+r*.86], fill=(255, 224, 166, 255))
+    return im
+
+def pine(d, x, base, h, w, col):
+    for k in range(5):
+        top = base - h + k*h*.17; half = w*(.35 + k*.16)
+        d.polygon([(x, top), (x-half, top+h*.30), (x+half, top+h*.30)], fill=col)
+    d.rectangle([x-w*.05, base-h*.12, x+w*.05, base], fill=col)
+
+def hills(W, H, ybase, amp, col, seed):
+    rnd = random.Random(seed); ph = [rnd.random()*6.28 for _ in range(3)]
+    pts = [(0, H)]
+    for x in range(0, W+8, 8):
+        y = ybase + amp*(math.sin(x/W*3.1+ph[0]) * .6 + math.sin(x/W*7.3+ph[1]) * .3 + math.sin(x/W*13+ph[2]) * .1)
+        pts.append((x, y))
+    pts.append((W, H)); return pts
+
+def dog_sit(d, cx, base, s, col):
+    # simple sitting dog silhouette, facing right toward the sun
+    P = lambda x, y: (cx + x*s, base - y*s)
+    d.polygon([P(-.30, 0), P(-.25, .55), P(-.10, .85), P(.05, .92), P(.12, .60), P(.28, .0)], fill=col)   # body
+    d.ellipse([cx+.02*s, base-1.28*s, cx+.46*s, base-.84*s], fill=col)                                   # head
+    d.polygon([P(.40, 1.0), P(.70, .95), P(.72, .86), P(.42, .84)], fill=col)                               # snout
+    d.polygon([P(.08, 1.22), P(.04, 1.52), P(.22, 1.32)], fill=col)                                          # ear
+    d.polygon([P(.24, 1.30), P(.24, 1.56), P(.36, 1.34)], fill=col)                                          # ear 2
+    d.polygon([P(-.30, .10), P(-.62, .12), P(-.78, .30), P(-.70, .32), P(-.55, .20), P(-.28, .24)], fill=col)  # tail
+
+def near_layer(W, H):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    col = (20, 11, 24, 255)
+    d.polygon(hills(W, H, H*.84, H*.035, col, 3), fill=col)
+    rnd = random.Random(11)
+    for x in (.04, .10, .90, .96, .84):
+        pine(d, x*W, H*.9, H*rnd.uniform(.36, .52), H*.17, col)
+    dog_sit(d, W*.30, H*.835, H*.22, col)
+    d.rectangle([0, H*.93, W, H], fill=col)
+    return im
+
+def mid_layer(W, H):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    col = (52, 24, 40, 255)
+    d.polygon(hills(W, H, H*.72, H*.05, col, 5), fill=col)
+    rnd = random.Random(2)
+    for i in range(26):
+        x = rnd.uniform(0, 1)*W; base = H*.76 + rnd.uniform(-.02, .03)*H
+        pine(d, x, base, H*rnd.uniform(.13, .24), H*.07, col)
+    d.rectangle([0, H*.85, W, H], fill=col)
+    return im
+
+W, H = 1672, 941
+sk = sky(2880, 1620); sk.save(OUT + '/menu/bg_sky.jpg', quality=92)
+sn = sun(1024); sn.save(OUT + '/menu/bg_sun.png')
+mid = mid_layer(W, H); mid.save(OUT + '/menu/bg_mid.png')
+near = near_layer(W, H); near.save(OUT + '/menu/bg_near.png')
+comp = sk.resize((W, H)).convert('RGBA'); comp.alpha_composite(sn.resize((600, 600)), (1000, 150)); comp.alpha_composite(mid); comp.alpha_composite(near)
+comp.convert('RGB').save(OUT + '/spectre_backdrop.png')
+
+# ---------- dog mascot ----------
+def ell(cx, cy, rx, ry, rot=0, n=48):
+    pts = []
+    for i in range(n):
+        a = i/n*6.2832; x = rx*math.cos(a); y = ry*math.sin(a)
+        pts.append((cx + x*math.cos(rot) - y*math.sin(rot), cy + x*math.sin(rot) + y*math.cos(rot)))
+    return pts
+
+def dog(size, expr='happy', hat=False):
+    S = 3; N = size*S; im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    U = lambda v: v*N
+    OL = (42, 24, 14, 255); TAN = (232, 168, 84, 255); EAR = (140, 84, 40, 255); CRM = (255, 238, 210, 255)
+    def shape(pts, col, w=.018):
+        d.polygon([(U(x), U(y)) for x, y in pts], fill=col, outline=None)
+    def outlined(pts, col):
+        big = []
+        cx = sum(p[0] for p in pts)/len(pts); cy = sum(p[1] for p in pts)/len(pts)
+        for x, y in pts:
+            dx, dy = x-cx, y-cy; L = math.hypot(dx, dy) or 1
+            big.append((x+dx/L*.016, y+dy/L*.016))
+        shape(big, OL); shape(pts, col)
+    outlined(ell(.20, .50, .10, .22, .25), EAR); outlined(ell(.80, .50, .10, .22, -.25), EAR)
+    outlined(ell(.5, .52, .33, .30), TAN)
+    outlined(ell(.5, .67, .19, .14), CRM)
+    outlined(ell(.5, .575, .065, .045), (40, 24, 20, 255))
+    d.line([(U(.5), U(.62)), (U(.5), U(.70))], fill=OL, width=int(N*.012))
+    if expr == 'happy':
+        d.arc([U(.38), U(.62), U(.5), U(.78)], 20, 160, fill=OL, width=int(N*.014)); d.arc([U(.5), U(.62), U(.62), U(.78)], 20, 160, fill=OL, width=int(N*.014))
+        outlined(ell(.5, .79, .05, .06), (240, 110, 130, 255))
+    else:
+        d.polygon([(U(.36), U(.70)), (U(.64), U(.70)), (U(.58), U(.80)), (U(.42), U(.80))], fill=OL)
+        outlined(ell(.5, .79, .05, .05), (240, 110, 130, 255))
+    for ex in (.38, .62):
+        d.ellipse([U(ex-.045), U(.42-.05), U(ex+.045), U(.42+.05)], fill=(30, 20, 20, 255))
+        d.ellipse([U(ex-.015), U(.42-.03), U(ex+.01), U(.42-.005)], fill=(255, 255, 255, 255))
+    if expr == 'angry':
+        d.line([(U(.31), U(.33)), (U(.44), U(.38))], fill=OL, width=int(N*.02)); d.line([(U(.69), U(.33)), (U(.56), U(.38))], fill=OL, width=int(N*.02))
+    if hat:
+        d.pieslice([U(.28), U(.12), U(.72), U(.52)], 180, 360, fill=(250, 205, 40, 255), outline=OL, width=int(N*.012))
+        d.rectangle([U(.24), U(.31), U(.76), U(.35)], fill=(250, 205, 40, 255), outline=OL, width=int(N*.01))
+    return im.resize((size, size), Image.LANCZOS)
+
+def comps(a):
+    # bounding boxes of connected alpha regions (coarse, via downsample + flood)
+    sm = (np.array(Image.fromarray(a).resize((a.shape[1]//6, a.shape[0]//6))) > 30)
+    from collections import deque
+    seen = np.zeros_like(sm); out = []
+    for y in range(sm.shape[0]):
+        for x in range(sm.shape[1]):
+            if sm[y, x] and not seen[y, x]:
+                q = deque([(y, x)]); seen[y, x] = 1; ys = [y]; xs = [x]
+                while q:
+                    cy, cx = q.popleft()
+                    for ny, nx in ((cy+1, cx), (cy-1, cx), (cy, cx+1), (cy, cx-1)):
+                        if 0 <= ny < sm.shape[0] and 0 <= nx < sm.shape[1] and sm[ny, nx] and not seen[ny, nx]:
+                            seen[ny, nx] = 1; q.append((ny, nx)); ys.append(ny); xs.append(nx)
+                if len(ys) > 40: out.append((min(xs)*6, min(ys)*6, (max(xs)+1)*6, (max(ys)+1)*6))
+    return out
+
+def camera(im, box):
+    d = ImageDraw.Draw(im); x0, y0, x1, y1 = box; w = x1-x0
+    d.line([(x0+w*.78, y0+(y1-y0)*.62), (x1-w*.05, y0+(y1-y0)*.12)], fill=(60, 60, 70, 255), width=int(w*.025))
+    d.rounded_rectangle([x1-w*.22, y0, x1, y0+w*.17], radius=int(w*.02), fill=(50, 50, 62, 255), outline=(20, 20, 26, 255), width=3)
+    d.ellipse([x1-w*.17, y0+w*.03, x1-w*.05, y0+w*.14], fill=(80, 215, 235, 255))
+
+for name, expr in (('ghost_idle', 'happy'), ('ghost_active', 'angry'), ('ghost_freecam', 'angry'), ('ghost_roles', 'angry')):
+    src = Image.open(G + name + '.png').convert('RGBA'); a = np.array(src)
+    out = Image.new('RGBA', src.size, (0, 0, 0, 0))
+    for (x0, y0, x1, y1) in comps(a[..., 3]):
+        cw, ch = x1-x0, y1-y0
+        if name == 'ghost_freecam' and cw > ch*1.2: pass
+        sub = a[y0:y1, x0:x1]
+        yellow = ((sub[..., 0] > 220) & (sub[..., 1] > 170) & (sub[..., 2] < 90) & (sub[..., 3] > 200)).sum() > 200
+        side = int(min(cw, ch*1.15)) if name != 'ghost_freecam' else int(min(cw*.78, ch))
+        side = max(side, 40)
+        d = dog(side, expr if name != 'ghost_roles' else 'angry', hat=bool(yellow))
+        px = x0 + (0 if name == 'ghost_freecam' else (cw-side)//2); py = y0 + max(0, (ch-side)//2) + (int(ch*.1) if name == 'ghost_freecam' else 0)
+        out.alpha_composite(d, (px, py))
+        if name == 'ghost_freecam': camera(out, (x0, y0, x1, y1))
+    out.save(OUT + '/' + name + '.png')
+print('done')
+</script>
+<script type="text/plain" id="src11">
+# Builds build\tmp.jar from the original Spectre jar. Usage: .\handoff\jar-tools\build.ps1 <original.jar>
+param([Parameter(Mandatory)] [string] $Orig)
+$ErrorActionPreference = 'Stop'
+$jdk = "$env:USERPROFILE\.jdks\temurin-26.0.2.1\bin"
+$py = "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
+$tools = $PSScriptRoot; $na = "$tools\newassets"
+$work = Join-Path $env:TEMP 'doglover-build'; $ox = "$work\orig"
+if (-not (Test-Path "$ox\net")) { Add-Type -AssemblyName System.IO.Compression.FileSystem; New-Item -ItemType Directory -Force $ox | Out-Null; [IO.Compression.ZipFile]::ExtractToDirectory($Orig, $ox) }
+$lib = "$env:APPDATA\.minecraft\libraries\org\ow2\asm"
+$asm = "$lib\asm\9.10.1\asm-9.10.1.jar;$lib\asm-tree\9.10.1\asm-tree-9.10.1.jar;$lib\asm-analysis\9.10.1\asm-analysis-9.10.1.jar"
+Remove-Item -Recurse -Force "$work\decor", "$work\patch" -ErrorAction SilentlyContinue
+New-Item -ItemType Directory "$work\decor", "$work\patch" | Out-Null
+& "$jdk\javac.exe" --release 25 -nowarn -cp "$ox;$ox\META-INF\jars\imgui-java-binding-1.90.0.jar" -d "$work\decor" "$tools\dogui\src\net\spectre\client\gui\DogDecor.java"; if ($LASTEXITCODE) { throw 'javac DogDecor failed' }
+& "$jdk\javac.exe" --release 25 -cp $asm -d "$work\patch" "$tools\dogui\Patch.java" "$tools\dogui\Verify.java"; if ($LASTEXITCODE) { throw 'javac Patch failed' }
+Remove-Item -Recurse -Force "$na\classes" -ErrorAction SilentlyContinue
+& "$jdk\java.exe" -cp "$asm;$work\patch" Patch $ox "$na\classes"; if ($LASTEXITCODE) { throw 'Patch failed' }
+Copy-Item "$work\decor\net" "$na\classes" -Recurse -Force
+& $py -I "$tools\dogui\gen_gui.py" $na | Out-Null
+& $py -I "$tools\dogui\gen_menu.py" $na | Out-Null; if ($LASTEXITCODE) { throw 'gen_menu failed' }
+$out = Join-Path (Split-Path (Split-Path $tools)) 'build\tmp.jar'
+& $py -I "$tools\patch.py" $Orig $out | Out-Null
+& "$jdk\java.exe" -cp "$asm;$work\patch" Verify $out net/spectre/client/gui/WorkspaceMascot.class net/spectre/client/gui/ClickGuiRenderer.class net/spectre/client/gui/SurfaceBackground.class net/spectre/client/gui/DogDecor.class net/spectre/client/gui/mainmenu/DuskScene.class net/spectre/client/gui/HudChrome.class
+if ($LASTEXITCODE) { throw 'Verify failed' }
+"built $out ($((Get-Item $out).Length) bytes)"
+</script>
+<script type="text/plain" id="src12">
+// Checks every method of the given classes with ASM's BasicVerifier (stack/locals consistency).
+// Usage: java -cp asm*.jar;. Verify <jar> <class-entry>...
+import org.objectweb.asm.*;
+import org.objectweb.asm.tree.*;
+import org.objectweb.asm.tree.analysis.*;
+import java.util.zip.*;
+
+public class Verify {
+    public static void main(String[] a) throws Exception {
+        int bad = 0;
+        try (ZipFile z = new ZipFile(a[0])) {
+            for (int i = 1; i < a.length; i++) {
+                ClassNode cn = new ClassNode();
+                new ClassReader(z.getInputStream(z.getEntry(a[i])).readAllBytes()).accept(cn, 0);
+                for (MethodNode m : cn.methods) {
+                    try { new Analyzer<>(new BasicVerifier()).analyze(cn.name, m); }
+                    catch (AnalyzerException e) { bad++; System.out.println("FAIL " + cn.name + "." + m.name + ": " + e.getMessage()); }
+                }
+                System.out.println("ok " + a[i] + " (" + cn.methods.size() + " methods, class v" + cn.version + ")");
+            }
+        }
+        System.exit(bad == 0 ? 0 : 1);
+    }
+}
+</script>
 
 <script type="text/plain" id="installerPs">
 & {
@@ -1207,5 +2730,38 @@ if __name__ == "__main__":
   window.addEventListener("resize", function () { size(); if (still) frame(); });
   window.addEventListener("pointermove", function (e) { tx = e.clientX / W - .5; ty = e.clientY / H - .5; tx *= 2; ty *= 2; });
   size(); frame();
+})();
+</script>
+
+<script>
+(function () {
+  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches the jar to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}];
+  var RAW = "https://raw.githubusercontent.com/doglover6900/doglover-client/main/";
+  var veil = document.getElementById("srcVeil"), pre = document.getElementById("srcCode"),
+      info = document.getElementById("srcInfo"), raw = document.getElementById("srcRaw"),
+      ok = document.getElementById("srcCopied"), tabs = veil.querySelectorAll(".srcfiles .tab"), cur = 0, last = null;
+  function pick(i) {
+    cur = i;
+    tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === i ? "true" : "false"); });
+    pre.textContent = document.getElementById("src" + i).textContent.replace(/^\n/, "");
+    pre.scrollTop = 0;
+    info.innerHTML = "";
+    var c = document.createElement("code"); c.textContent = META[i].path;
+    info.appendChild(c); info.appendChild(document.createTextNode(" \u2014 " + META[i].about));
+    raw.href = RAW + META[i].path; ok.hidden = true;
+  }
+  tabs.forEach(function (t, j) { t.addEventListener("click", function () { pick(j); }); });
+  function open() { last = document.activeElement; veil.hidden = false; pick(cur); document.getElementById("srcClose").focus(); }
+  function close() { veil.hidden = true; if (last) last.focus(); }
+  document.getElementById("srcBtn").addEventListener("click", open);
+  document.getElementById("srcClose").addEventListener("click", close);
+  veil.addEventListener("click", function (e) { if (e.target === veil) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !veil.hidden) close(); });
+  document.getElementById("srcCopy").addEventListener("click", function () {
+    var t = pre.textContent;
+    function done() { ok.hidden = false; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+    function fallback() { var r = document.createRange(); r.selectNodeContents(pre); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand("copy"); done(); } catch (e) {} }
+  });
 })();
 </script>
