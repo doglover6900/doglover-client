@@ -1,13 +1,28 @@
-﻿& {
+& {
 $ErrorActionPreference = 'Stop'
-$McVersion = '26.2'
+# Minecraft version: '26.2' or '26.3'. Leave empty to be asked.
+$McVersion = ''
 # $true = also install Simple Voice Chat; $false = no Voice Chat (an old copy is moved to the backup folder).
 $WithVoiceChat = $true
+if (-not $McVersion) {
+  $pickVersion = Read-Host 'Which Minecraft version? Type 26.2 or 26.3'
+  $McVersion = $pickVersion.Trim()
+}
+# Each Minecraft version has its own jar in the latest GitHub release.
+# 26.2 uses the normal .minecraft folder; 26.3 gets its own game folder so both can stay installed.
+$Builds = @{
+  '26.2' = @{ Jar = 'doglover-client.jar';      FabricApi = '0.160.0'; VoiceChat = '2.6.24'; Folder = '';              Profile = 'doglover-client' }
+  '26.3' = @{ Jar = 'doglover-client-26.3.jar'; FabricApi = '0.169.0'; VoiceChat = '2.6.27'; Folder = 'doglover-26.3'; Profile = 'doglover-client-26.3' }
+}
+if (-not $Builds.ContainsKey($McVersion)) { Write-Host "Doglover Client is made for Minecraft 26.2 and 26.3, not '$McVersion'. Nothing was changed."; return }
+$Build = $Builds[$McVersion]
 # Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
-$SpectreUrl = 'https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar'
-$SpectreFile = 'doglover-client-0.9.24+mc26.2.jar'
+$SpectreUrl = "https://github.com/doglover6900/doglover-client/releases/latest/download/$($Build.Jar)"
+$SpectreFile = "doglover-client-0.9.24+mc$McVersion.jar"
 $Mc = Join-Path $env:APPDATA '.minecraft'
-$Mods = Join-Path $Mc 'mods'
+$GameDir = $Mc
+if ($Build.Folder) { $GameDir = Join-Path $Mc $Build.Folder }
+$Mods = Join-Path $GameDir 'mods'
 $Stage = Join-Path $Mods '.installer_tmp'
 $UA = 'Doglover6900Installer/1.1'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -17,7 +32,8 @@ Write-Host '== Doglover Client installer (updated by doglover6900) ==' -Foregrou
 Write-Host "Doglover Client 0.9.24 | Minecraft $McVersion | Fabric"
 Write-Host ''
 Write-Host 'This will:'
-Write-Host "  - set up Fabric for Minecraft $McVersion and add a 'Doglover Client' profile to the Minecraft Launcher"
+Write-Host "  - set up Fabric for Minecraft $McVersion and add a 'Doglover Client $McVersion' profile to the Minecraft Launcher"
+if ($Build.Folder) { Write-Host "  - use its own game folder ($GameDir), so your other installs are left alone" }
 if ($WithVoiceChat) { Write-Host "  - download Doglover Client, Fabric API and Simple Voice Chat into: $Mods" }
 else { Write-Host "  - download Doglover Client and Fabric API (no Voice Chat) into: $Mods" }
 Write-Host '  - move older copies of these mods into a backup folder'
@@ -43,8 +59,8 @@ try {
   $fabricId = ($fabricJson | ConvertFrom-Json).id
   Write-Host "  OK $fabricId" -ForegroundColor Green
 
-  $projects = @( @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = '0.160.0' } )
-  if ($WithVoiceChat) { $projects += @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = '2.6.24' } }
+  $projects = @( @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = $Build.FabricApi } )
+  if ($WithVoiceChat) { $projects += @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = $Build.VoiceChat } }
   foreach ($p in $projects) {
     Write-Host ("Downloading {0} {1}" -f $p.Label, $p.Want)
     $url = "https://api.modrinth.com/v2/project/$($p.Slug)/version?loaders=%5B%22fabric%22%5D&game_versions=%5B%22$McVersion%22%5D"
@@ -99,14 +115,15 @@ try {
       $data = [pscustomobject]@{ profiles = [pscustomobject]@{}; version = 3 }
     }
     if (-not $data.profiles) { $data | Add-Member -NotePropertyName profiles -NotePropertyValue ([pscustomobject]@{}) -Force }
-    $entry = [pscustomobject]@{ name = 'Doglover Client'; type = 'custom'; created = $now; lastUsed = $now; lastVersionId = $fabricId; icon = 'Dirt' }
-    $data.profiles | Add-Member -NotePropertyName 'doglover-client' -NotePropertyValue $entry -Force
+    $entry = [pscustomobject]@{ name = "Doglover Client $McVersion"; type = 'custom'; created = $now; lastUsed = $now; lastVersionId = $fabricId; icon = 'Dirt' }
+    if ($Build.Folder) { $entry | Add-Member -NotePropertyName gameDir -NotePropertyValue $GameDir }
+    $data.profiles | Add-Member -NotePropertyName $Build.Profile -NotePropertyValue $entry -Force
     [IO.File]::WriteAllText($pf, ($data | ConvertTo-Json -Depth 32), $utf8)
   }
 
   Write-Host ''
   Write-Host 'Done!' -ForegroundColor Cyan
-  Write-Host "Open the Minecraft Launcher, pick 'Doglover Client' in the list next to the Play button, and press Play."
+  Write-Host "Open the Minecraft Launcher, pick 'Doglover Client $McVersion' in the list next to the Play button, and press Play."
   Write-Host 'If the launcher was already open, close it and open it again so the new profile shows up.'
 } catch {
   Write-Host ''
