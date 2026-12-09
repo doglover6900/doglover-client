@@ -1,11 +1,11 @@
 <title>Doglover Client</title>
-<meta name="claude:search" content="Website for Doglover Client, a dog-themed Minecraft 26.2 Fabric client. Visitors browse a filterable module list with preview windows, read what is new, and follow step-by-step instructions to install it by pasting one command into Windows PowerShell. Dark dusk scene with drifting paw prints and amber accents.">
+<meta name="claude:search" content="Website for Doglover Client, a dog-themed Minecraft 26.2 Fabric client. Visitors try modules in an explorer that shows an animated dog-park scene for each one and lets them switch it on, read what is new, and follow step-by-step instructions to install it with or without Voice Chat. Sunset dog-park look with a big animated dog mascot, drifting paw prints and amber accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* Single dark look by choice: an after-dark haunted-forest scene behind everything.
-   Layout: sticky slim nav, left-aligned hero with a spectral mist and a version panel,
-   new-module cards, filterable module index, 3-file install section. */
+/* Single dark look by choice: a sunset dog park with drifting paw prints behind everything.
+   Layout: sticky slim nav, hero with text left and a big animated dog right,
+   what's-new cards, a module explorer (list + live scene, like the in-game menu), install section. */
 :root {
   --bg: #0d0a14;
   --surface: rgba(26, 18, 30, .76);
@@ -83,8 +83,71 @@ section:last-of-type { padding-bottom: 88px; }
 .servers div { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .servers span:first-child { font-family: var(--font-mono); }
 
-/* module index */
-.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 28px; }
+/* hero mascot */
+.mascot { margin: 0; display: grid; justify-items: center; gap: 18px; }
+.mascot svg { width: min(100%, 340px); height: auto; overflow: visible; }
+.mascot .bob { animation: bob 3s ease-in-out infinite; transform-origin: 0 60px; }
+.mascot .tongue { animation: pant .9s ease-in-out infinite; transform-origin: 0 40px; transform-box: view-box; }
+.mascot .earL { animation: earL 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 10%; }
+.mascot .earR { animation: earR 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 10%; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+@keyframes pant { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.12); } }
+@keyframes earL { 0%,80%,100% { rotate: 0deg; } 88% { rotate: 10deg; } }
+@keyframes earR { 0%,80%,100% { rotate: 0deg; } 88% { rotate: -10deg; } }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.facts span { font-size: 13px; padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); white-space: nowrap; }
+.dogcard { background: linear-gradient(160deg, rgba(255,179,71,.18), var(--surface) 60%); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+/* module explorer */
+.explorer { background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 18px; padding: 16px; backdrop-filter: blur(6px); }
+.ex-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.ex-top .search { flex: 0 1 260px; }
+.ex-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.ex-list { height: 590px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 6px; align-content: start; padding-right: 6px; scrollbar-color: var(--line) transparent; }
+.ex-group { grid-column: 1 / -1; font-size: 13px; font-weight: 600; color: var(--muted); margin: 10px 2px 2px; display: flex; gap: 10px; align-items: center; }
+.ex-group:first-child { margin-top: 0; }
+.ex-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.mrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: rgba(20,13,24,.62); color: inherit; font: 500 14px var(--font-body); text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.mrow:hover, .mrow.cur { border-color: var(--accent); background: rgba(58,36,30,.7); }
+.mrow .nm { overflow-wrap: anywhere; }
+.mrow .nw { color: var(--new); font-size: 11px; font-weight: 600; margin-left: 6px; }
+.sw { flex: none; width: 30px; height: 18px; border-radius: 9px; background: #3a2c3c; position: relative; transition: background .18s; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: #a08a90; transition: transform .18s, background .18s; }
+.mrow[aria-pressed="true"] .sw { background: var(--accent); }
+.mrow[aria-pressed="true"] .sw::after { transform: translateX(12px); background: var(--accent-ink); }
+.stage { position: sticky; top: 76px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #140e1a; }
+.st-art svg { display: block; width: 100%; height: auto; }
+.st-body { padding: 16px 18px 18px; display: grid; gap: 10px; }
+.st-body h3 { font-family: var(--font-display); font-size: 26px; letter-spacing: -.02em; margin: 0; line-height: 1.1; }
+.st-body p { margin: 0; color: var(--muted); }
+.st-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.loadout { font-size: 14px; color: var(--muted); }
+.st-art .fx { opacity: .28; transition: opacity .3s; }
+.st-art .on .fx { opacity: 1; }
+.st-art .an { animation-play-state: paused; }
+.st-art .on .an { animation-play-state: running; }
+.st-art .spin { animation: spin 6s linear infinite; transform-box: fill-box; transform-origin: center; }
+.st-art .rise { animation: rise 2.4s ease-in infinite; }
+.st-art .blink { animation: blink 1s steps(2) infinite; }
+.st-art .run { animation: run 1.6s ease-in-out infinite alternate; }
+.st-art .pulse { animation: pulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.st-art .dash { stroke-dasharray: 6 6; animation: dash 1.2s linear infinite; }
+.st-art .wag { animation: pant .5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-70px); opacity: 0; } }
+@keyframes blink { 50% { opacity: .2; } }
+@keyframes run { from { transform: translateX(-10px); } to { transform: translateX(40px); } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+@media (max-width: 820px) {
+  .ex-body { grid-template-columns: minmax(0, 1fr); }
+  .stage { position: static; order: -1; }
+  .ex-list { height: 420px; }
+  .ex-top .search { flex: 1 1 200px; }
+}
+@media (prefers-reduced-motion: reduce) { .mascot *, .st-art * { animation: none !important; } }
+
 .search { flex: 1 1 240px; min-width: 0; font: 400 15px var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; }
 .search::placeholder { color: var(--muted); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -95,9 +158,6 @@ section:last-of-type { padding-bottom: 88px; }
 .group { margin-bottom: 30px; }
 .group h3 { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; display: flex; align-items: center; gap: 12px; }
 .group h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 8px; }
-.mod { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
-.mod .tag { flex: none; }
 .empty { color: var(--muted); padding: 24px 0; }
 
 /* install */
@@ -130,20 +190,10 @@ code { font-family: var(--font-mono); font-size: .88em; background: var(--surfac
 .veil { position: fixed; inset: 0; z-index: 40; background: rgba(3, 5, 12, .78); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
 .modal { width: min(720px, 100%); max-height: 100%; overflow-y: auto; background: #1d1424; border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: grid; gap: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(255,179,71,.16); }
 
-.mod { cursor: pointer; width: 100%; text-align: left; color: inherit; font-family: var(--font-body); transition: border-color .15s, transform .15s; }
-.mod:hover { border-color: var(--accent); transform: translateY(-1px); }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 .tab { font: 500 14px var(--font-body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
 .tab[aria-selected="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .steps[hidden], #dl[hidden] { display: none; }
-.pv { width: min(460px, 100%); }
-.pvart { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #120d18; }
-.pvart svg { display: block; width: 100%; height: auto; }
-.pvart .fl { animation: floaty 3.2s ease-in-out infinite; }
-@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes dash { to { stroke-dashoffset: -24; } }
-.pvart .dash { stroke-dasharray: 6 6; animation: dash 1.4s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .pvart .fl, .pvart .dash { animation: none; } }
 .veil[hidden] { display: none; }
 .modal h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0; letter-spacing: -.02em; }
 .modal .x { justify-self: end; margin-bottom: -10px; }
@@ -189,24 +239,38 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <a class="btn" href="#modules">Browse <span id="modCount">0</span> modules</a>
         </div>
       </div>
-      <aside class="panel" aria-label="Release details">
-        <dl>
-          <div class="row"><dt>Client</dt><dd>Doglover 0.9.24</dd></div>
-          <div class="row"><dt>Minecraft</dt><dd>26.2</dd></div>
-          <div class="row"><dt>Fabric Loader</dt><dd>0.19.3 or newer</dd></div>
-          <div class="row"><dt>Fabric API</dt><dd>0.160.0</dd></div>
-          <div class="row"><dt>Java</dt><dd>25 or newer</dd></div>
-          <div class="row"><dt>Runs on</dt><dd>Client only</dd></div>
-        </dl>
-      </aside>
+      <figure class="mascot" aria-label="The Doglover mascot">
+        <svg viewBox="-110 -100 220 210" id="heroDog" role="img" aria-hidden="true">
+          <ellipse cx="0" cy="96" rx="62" ry="9" fill="#000" opacity=".28"/>
+          <g class="bob">
+            <ellipse class="earL" cx="-58" cy="-6" rx="21" ry="44" transform="rotate(18 -58 -6)" fill="#8b5228" stroke="#2b1810" stroke-width="5"/>
+            <ellipse class="earR" cx="58" cy="-6" rx="21" ry="44" transform="rotate(-18 58 -6)" fill="#8b5228" stroke="#2b1810" stroke-width="5"/>
+            <circle r="62" fill="#e8a855" stroke="#2b1810" stroke-width="5"/>
+            <ellipse cx="0" cy="28" rx="37" ry="29" fill="#fdebd0" stroke="#2b1810" stroke-width="5"/>
+            <circle cx="-23" cy="-12" r="11" fill="#fff"/><circle cx="23" cy="-12" r="11" fill="#fff"/>
+            <g id="pupils"><circle cx="-23" cy="-12" r="8" fill="#2b1810"/><circle cx="23" cy="-12" r="8" fill="#2b1810"/><circle cx="-20" cy="-15" r="2.6" fill="#fff"/><circle cx="26" cy="-15" r="2.6" fill="#fff"/></g>
+            <ellipse cx="0" cy="12" rx="14" ry="10" fill="#2b1810"/>
+            <path d="M0 22v14M-16 36q16 12 32 0" fill="none" stroke="#2b1810" stroke-width="4" stroke-linecap="round"/>
+            <ellipse class="tongue" cx="0" cy="52" rx="11" ry="14" fill="#ff8fa3" stroke="#2b1810" stroke-width="4"/>
+          </g>
+        </svg>
+        <figcaption class="facts">
+          <span>Minecraft 26.2</span><span>Fabric 0.19.3+</span><span>Java 25+</span><span>Client only</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 
   <section id="new">
     <div class="wrap">
       <h2 class="h2">New in 0.9.24</h2>
-      <p class="sub">Two modules added in this release.</p>
+      <p class="sub">A full dog makeover and two new modules.</p>
       <div class="new-grid">
+        <article class="card dogcard">
+          <div class="tags"><span class="tag new">New</span><span class="tag">Look</span></div>
+          <h3>The dog update</h3>
+          <p>A bouncing dog mascot keeps you company in the menus, HUD bar, map and loading screen. The module menu sits in a sunset dog park with paw prints on every panel.</p>
+        </article>
         <article class="card">
           <div class="tags"><span class="tag new">New</span><span class="tag">Misc</span></div>
           <h3>Spawner Drop</h3>
@@ -227,13 +291,30 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
   <section id="modules">
     <div class="wrap">
-      <h2 class="h2">Modules</h2>
-      <p class="sub">Everything that ships in the jar, grouped by category. Search or filter to find one.</p>
-      <div class="tools">
-        <input id="q" class="search" type="search" placeholder="Search modules" aria-label="Search modules" autocomplete="off">
-        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      <h2 class="h2">Try the modules</h2>
+      <p class="sub">Hover a module to see what it does. Click it to switch it on, just like in game.</p>
+      <div class="explorer">
+        <div class="ex-top">
+          <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+          <input id="q" class="search" type="search" placeholder="Search modules" aria-label="Search modules" autocomplete="off">
+        </div>
+        <div class="ex-body">
+          <div class="ex-list" id="list" aria-label="Modules"></div>
+          <aside class="stage" aria-live="polite">
+            <div class="st-art" id="stArt"></div>
+            <div class="st-body">
+              <div class="tags" id="stTags"></div>
+              <h3 id="stName"></h3>
+              <p id="stDesc"></p>
+              <div class="st-row">
+                <button class="btn" type="button" id="stToggle"></button>
+                <span class="loadout" id="loadout"></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <p class="small" style="color:var(--muted);margin:12px 2px 0">Scenes are illustrations of each module's effect, not screenshots.</p>
       </div>
-      <div id="list"></div>
     </div>
   </section>
 
@@ -280,7 +361,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap credits">
     <p class="credit-big">Doglover Client, updated by <em>doglover6900</em></p>
     <p class="credit-line">Credits to <b>doglover6900</b> for the updates, the website and the installer.</p>
-    <p class="small" style="color:var(--muted)">Built on Spectre. Made for Minecraft 26.2 on Fabric. Not affiliated with Mojang or Microsoft.</p>
+    <p class="small" style="color:var(--muted)">Built on Spectre by cody-raves, licensed GPL-3.0. Source, license and the list of changes are on <a href="https://github.com/doglover6900/doglover-client" target="_blank" rel="noopener" style="color:var(--accent)">GitHub</a>. Made for Minecraft 26.2 on Fabric. Not affiliated with Mojang or Microsoft.</p>
   </div>
 </footer>
 
@@ -331,16 +412,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   </div>
 </div>
 
-<div class="veil" id="mveil" hidden>
-  <div class="modal pv" role="dialog" aria-modal="true" aria-labelledby="pvName">
-    <button class="btn x" type="button" id="pvClose" aria-label="Close">Close</button>
-    <div class="pvart" id="pvArt"></div>
-    <div class="tags" id="pvTags"></div>
-    <h2 id="pvName"></h2>
-    <p id="pvDesc" style="margin:0;color:var(--muted)"></p>
-    <p class="small" style="color:var(--muted);margin:0">The picture is an illustration of the module's effect, not a screenshot.</p>
-  </div>
-</div>
 
 <script type="text/plain" id="installerPs">
 & {
@@ -848,53 +919,104 @@ if __name__ == "__main__":
     "Netherite Finder":"Scans for likely netherite locations.","Chunk Scanner":"Scans loaded chunks for what you pick.","Sus Chunk Finder":"Flags chunks that look unnatural.","Prime Chunk Finder":"Finds chunks that match a pattern you set.","Region Map":"Shows a map of nearby regions.","Hive Map":"Shows a map view of the area around you.","Radar":"Shows nearby players on a small radar.","Builder":"Helps place blocks in patterns.","Coord Snapper":"Snaps your position to block coordinates.",
     "Spawner Drop":"Handles spawner drops on supported servers. Works on shoresmp.net, coming soon for DonutSMP.","Larp Blocks":"Block-focused module new in 0.9.24.","Spawner Notifier":"Alerts you when a spawner is nearby.","Spawner Nametags":"Labels spawners with nametags.","Spawner Protect":"Protects your spawners.","Auto Eat":"Eats when you get hungry.","Auto Reconnect":"Reconnects after a disconnect.","Auto Relog":"Logs you back in automatically.","Auto Replenish":"Refills your hotbar from your inventory.","Chat Macro":"Sends saved chat messages from a keybind.","Spam":"Sends repeated chat messages.","Name Protect":"Hides your name on screen.","Staff List":"Shows which staff are online.","Anti Vanish":"Reveals vanished players.","Anti Trap":"Helps you avoid traps.","Friend Guard":"Stops you from hitting friends.","Player Detection":"Alerts you when a player comes close.","Weather Notifier":"Tells you when the weather changes.","Low Health Warning":"Warns you when your health is low.","Fast XP":"Speeds up experience use.","Speed Mine":"Mines blocks faster.","Legit Auto Tool":"Picks the best tool for the block.","Skin Change":"Changes your skin on your own screen.","Spotify HUD":"Shows your current song on screen.","Hotkeys":"Binds keys to modules.","Performance":"Options to keep your frame rate up."
   };
-  var KIND = { "Tracers":"lines","Fullbright":"sun","Time Changer":"sun","Atmosphere":"sun","Zoom":"zoom","Custom FOV":"zoom","Xray":"xray","Spawner Drop":"cube","Larp Blocks":"cube","Spawner Notifier":"cube","Spawner Nametags":"cube","Spawner Protect":"cube","Radar":"grid","Region Map":"grid","Hive Map":"grid","Chunk Scanner":"grid","Sus Chunk Finder":"grid","Prime Chunk Finder":"grid","Netherite Finder":"grid" };
-  var CATKIND = { "Combat":"target","Movement":"arrow","Render":"esp","World":"grid","Misc":"panel" };
-  function art(kind) {
-    var c1 = "#8f7bff", c2 = "#4fd8e8", bg = '<rect width="320" height="170" fill="#120d18"/><rect y="118" width="320" height="52" fill="#0d1330"/>';
-    var steve = '<g class="fl"><rect x="146" y="64" width="28" height="28" rx="3" fill="#2a3566"/><rect x="152" y="73" width="5" height="5" fill="#cfe9ff"/><rect x="163" y="73" width="5" height="5" fill="#cfe9ff"/><rect x="142" y="92" width="36" height="34" rx="3" fill="#33407a"/></g>';
-    var b = {
-      esp: '<g class="fl"><rect x="124" y="42" width="72" height="94" rx="4" fill="none" stroke="'+c2+'" stroke-width="2.5"/><rect x="148" y="58" width="24" height="24" fill="#2a3566"/><rect x="142" y="82" width="36" height="42" fill="#33407a"/></g><rect x="40" y="70" width="46" height="54" fill="none" stroke="'+c1+'" stroke-width="2" class="dash"/><rect x="236" y="80" width="42" height="44" fill="none" stroke="'+c1+'" stroke-width="2" class="dash"/>',
-      lines: '<g stroke="'+c2+'" stroke-width="2" class="dash"><line x1="160" y1="166" x2="70" y2="86"/><line x1="160" y1="166" x2="160" y2="52"/><line x1="160" y1="166" x2="262" y2="98"/></g><rect x="48" y="66" width="44" height="40" fill="#2a3566"/><rect x="138" y="36" width="44" height="40" fill="#2a3566"/><rect x="240" y="78" width="44" height="40" fill="#2a3566"/>',
-      target: steve+'<g stroke="'+c1+'" stroke-width="2.5" fill="none"><circle cx="160" cy="80" r="46"/><circle cx="160" cy="80" r="26"/><path d="M160 20v22M160 118v22M100 80h22M198 80h22"/></g>',
-      arrow: '<g class="fl"><rect x="60" y="86" width="26" height="26" fill="#2a3566"/><rect x="56" y="112" width="34" height="14" fill="#33407a"/></g><g stroke="'+c2+'" stroke-width="3" fill="none" class="dash"><path d="M110 99H250"/></g><path d="M250 86l22 13-22 13z" fill="'+c2+'"/>',
-      sun: '<circle cx="160" cy="76" r="26" fill="'+c2+'" opacity=".9"/><g stroke="'+c2+'" stroke-width="3" class="dash"><path d="M160 24v14M160 114v14M108 76H94M226 76h14M123 39l-10-10M207 39l10-10M123 113l-10 10M207 113l10 10"/></g>',
-      zoom: '<circle cx="150" cy="76" r="38" fill="none" stroke="'+c1+'" stroke-width="5"/><path d="M178 104l40 40" stroke="'+c1+'" stroke-width="7" stroke-linecap="round"/><path d="M134 76h32M150 60v32" stroke="'+c2+'" stroke-width="3"/>',
-      xray: '<g fill="#161d40"><rect x="40" y="30" width="240" height="100" rx="4"/></g><g class="fl"><rect x="86" y="58" width="22" height="22" fill="#4fd8e8"/><rect x="170" y="84" width="22" height="22" fill="#8f7bff"/><rect x="226" y="48" width="22" height="22" fill="#f0b25a"/></g>',
-      cube: '<g class="fl"><path d="M160 36l50 26v52l-50 26-50-26V62z" fill="#2a3566" stroke="'+c1+'" stroke-width="2.5"/><path d="M110 62l50 26 50-26M160 88v52" stroke="'+c1+'" stroke-width="2.5" fill="none"/></g><g fill="'+c2+'"><circle cx="70" cy="50" r="3"/><circle cx="262" cy="70" r="3"/><circle cx="240" cy="136" r="3"/></g>',
-      grid: '<g stroke="#28325a" stroke-width="1.5"><path d="M40 40h240M40 70h240M40 100h240M40 130h240M70 20v130M120 20v130M170 20v130M220 20v130M270 20v130"/></g><rect x="170" y="70" width="50" height="30" fill="'+c2+'" opacity=".45"/><circle cx="150" cy="85" r="6" fill="'+c1+'"/><circle cx="96" cy="55" r="4" fill="#f0b25a"/>',
-      panel: '<g><rect x="70" y="30" width="180" height="110" rx="8" fill="#101736" stroke="#28325a"/><g><rect x="88" y="48" width="90" height="10" rx="5" fill="#28325a"/><rect x="204" y="44" width="30" height="18" rx="9" fill="'+c2+'"/><circle cx="225" cy="53" r="6" fill="#120d18"/><rect x="88" y="78" width="70" height="10" rx="5" fill="#28325a"/><rect x="204" y="74" width="30" height="18" rx="9" fill="#28325a"/><circle cx="213" cy="83" r="6" fill="#7a86aa"/><rect x="88" y="108" width="100" height="10" rx="5" fill="#28325a"/><rect x="204" y="104" width="30" height="18" rx="9" fill="'+c2+'"/><circle cx="225" cy="113" r="6" fill="#120d18"/></g></g>'
+  var KIND = {
+    "Tracers":"lines","Radar":"radar","Region Map":"map","Hive Map":"map","Chunk Scanner":"radar","Sus Chunk Finder":"radar","Prime Chunk Finder":"radar","Netherite Finder":"xray","Xray":"xray",
+    "Fullbright":"sun","Time Changer":"sun","Atmosphere":"sun","Color Grading":"sun","Zoom":"zoom","Custom FOV":"zoom","Freecam":"zoom","Freelook":"zoom",
+    "Spawner Drop":"cube","Larp Blocks":"cube","Spawner Notifier":"cube","Spawner Nametags":"cube","Spawner Protect":"shield","Builder":"cube","Coord Snapper":"map","Block ESP":"xray","Storage ESP":"xray",
+    "Chat Macro":"chat","Spam":"chat","Staff List":"chat","Weather Notifier":"chat","Auto Reconnect":"chat","Auto Relog":"chat",
+    "Auto Eat":"heart","Low Health Warning":"heart","Auto Inv Totem":"heart","Hover Totem":"heart","Auto Replenish":"heart",
+    "Friend Guard":"shield","Anti Trap":"shield","Name Protect":"shield","Anti Vanish":"esp","Player Detection":"radar",
+    "Spotify HUD":"music","Fly":"fly","Elytra Fly":"fly","Boat Fly":"fly","Spider":"fly","Air Stuck":"fly","Jesus":"fly","Click TP":"fly","Riptide":"fly","Trident Boost":"fly",
+    "Hit Particles":"spark","Jump Circles":"spark","Custom Glint":"spark","Motion Blur":"spark","Swing Animation":"spark","Slow Swing":"spark","Hands":"spark",
+    "Trajectories":"arc","Pearl Trajectory":"arc"
+  };
+  var CATKIND = { "Combat":"target","Movement":"run","Render":"esp","World":"radar","Misc":"panel" };
+  var INK = "#2b1810", AMB = "#ffb347", MINT = "#8be28f", ROSE = "#ff8fa3";
+  function dog(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+      '<ellipse cx="-38" cy="-4" rx="14" ry="30" transform="rotate(18 -38 -4)" fill="#8b5228" stroke="' + INK + '" stroke-width="5"/>' +
+      '<ellipse cx="38" cy="-4" rx="14" ry="30" transform="rotate(-18 38 -4)" fill="#8b5228" stroke="' + INK + '" stroke-width="5"/>' +
+      '<circle r="42" fill="#e8a855" stroke="' + INK + '" stroke-width="5"/>' +
+      '<ellipse cy="19" rx="25" ry="19" fill="#fdebd0" stroke="' + INK + '" stroke-width="5"/>' +
+      '<circle cx="-15" cy="-8" r="6.5" fill="' + INK + '"/><circle cx="15" cy="-8" r="6.5" fill="' + INK + '"/>' +
+      '<circle cx="-13" cy="-10" r="2" fill="#fff"/><circle cx="17" cy="-10" r="2" fill="#fff"/>' +
+      '<ellipse cy="8" rx="9" ry="7" fill="' + INK + '"/>' +
+      '<g class="wag an"><ellipse cy="36" rx="7.5" ry="9.5" fill="' + ROSE + '" stroke="' + INK + '" stroke-width="4"/></g></g>';
+  }
+  function mob(x, y, c) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-11" y="-46" width="22" height="22" fill="' + (c || "#4d7a4a") + '"/><rect x="-6" y="-38" width="4" height="4" fill="#111"/><rect x="2" y="-38" width="4" height="4" fill="#111"/><rect x="-11" y="-24" width="22" height="24" fill="#3b5f8a"/></g>';
+  }
+  function ground() {
+    var g = "";
+    for (var i = 0; i < 12; i++) g += '<rect x="' + i * 30 + '" y="178" width="30" height="10" fill="' + (i % 2 ? "#4f8a3c" : "#5a9a44") + '"/><rect x="' + i * 30 + '" y="188" width="30" height="32" fill="' + (i % 3 ? "#6b4a2b" : "#5e4126") + '"/>';
+    return g;
+  }
+  function scene(kind) {
+    var fx = {
+      esp: mob(240, 178) + mob(305, 178, "#7a6a4a") + '<g class="fx"><rect x="223" y="126" width="34" height="56" fill="none" stroke="' + AMB + '" stroke-width="2.5" class="dash an"/><rect x="288" y="126" width="34" height="56" fill="none" stroke="' + MINT + '" stroke-width="2.5" class="dash an"/></g>',
+      lines: mob(225, 178) + mob(290, 178) + '<g class="fx"><rect x="318" y="60" width="22" height="22" fill="#5a5a5a"/></g><g class="fx" stroke="' + AMB + '" stroke-width="2"><line x1="110" y1="140" x2="225" y2="150" class="dash an"/><line x1="110" y1="140" x2="290" y2="150" class="dash an"/><line x1="110" y1="140" x2="329" y2="72" class="dash an"/></g>',
+      target: mob(260, 178) + '<g class="fx" fill="none" stroke="' + ROSE + '" stroke-width="2.5"><g class="spin an"><circle cx="260" cy="150" r="34" stroke-dasharray="14 8"/></g><circle cx="260" cy="150" r="14"/><path d="M260 106v18M260 176v12M216 150h18M286 150h18"/></g>',
+      run: '<g class="fx" stroke="' + AMB + '" stroke-width="3" stroke-linecap="round"><path d="M40 120h40M30 140h50M44 160h36"/></g>',
+      fly: '<g class="fx"><path d="M170 60q30-30 60 0q-30-12-60 0z" fill="#fff" opacity=".7"/><path d="M250 80q24-22 48 0q-24-10-48 0z" fill="#fff" opacity=".6"/><g class="rise an"><circle cx="120" cy="170" r="4" fill="' + MINT + '"/><circle cx="140" cy="175" r="3" fill="' + MINT + '"/></g></g>',
+      sun: '<g class="fx"><g class="pulse an"><circle cx="270" cy="70" r="30" fill="' + AMB + '"/></g><g class="spin an" stroke="' + AMB + '" stroke-width="4" stroke-linecap="round"><path d="M270 22v12M270 106v12M222 70h12M306 70h12M236 36l8 8M296 96l8 8M236 104l8-8M296 44l8-8"/></g></g>',
+      zoom: '<rect x="290" y="150" width="22" height="22" fill="#5a9a44"/><g class="fx"><g class="pulse an"><circle cx="250" cy="110" r="40" fill="rgba(255,233,207,.12)" stroke="' + AMB + '" stroke-width="6"/></g><path d="M278 138l30 30" stroke="' + AMB + '" stroke-width="9" stroke-linecap="round"/><rect x="236" y="96" width="28" height="28" fill="#5a9a44"/></g>',
+      xray: (function () { var s = ""; for (var r = 0; r < 4; r++) for (var c = 0; c < 5; c++) s += '<rect x="' + (190 + c * 30) + '" y="' + (58 + r * 30) + '" width="30" height="30" fill="#6f6f78" stroke="#55555e"/>'; return s; })() + '<g class="fx"><rect x="190" y="58" width="150" height="120" fill="#140e1a" opacity=".75"/><g class="pulse an"><rect x="220" y="88" width="30" height="30" fill="#7fe7f0"/><rect x="280" y="118" width="30" height="30" fill="' + AMB + '"/><rect x="310" y="58" width="30" height="30" fill="#6b4a40"/></g></g>',
+      cube: '<g transform="translate(270 128)"><rect x="-30" y="-30" width="60" height="60" fill="#1d2430" stroke="#3a4a5e" stroke-width="3"/><path d="M-30 -10h60M-30 10h60M-10 -30v60M10 -30v60" stroke="#3a4a5e" stroke-width="3"/>' + '<g class="fx"><g class="rise an"><rect x="-6" y="-8" width="10" height="10" fill="' + AMB + '"/><rect x="12" y="4" width="7" height="7" fill="' + ROSE + '"/><rect x="-20" y="8" width="8" height="8" fill="' + MINT + '"/></g></g></g>',
+      radar: '<g transform="translate(270 112)"><circle r="56" fill="#16231a" stroke="#2f5a3a" stroke-width="2"/><circle r="36" fill="none" stroke="#2f5a3a"/><circle r="16" fill="none" stroke="#2f5a3a"/><g class="fx"><g class="spin an"><path d="M0 0L0 -56A56 56 0 0 1 48 -29z" fill="' + MINT + '" opacity=".35"/></g><circle cx="22" cy="-18" r="5" fill="' + ROSE + '" class="blink an"/><circle cx="-26" cy="24" r="4" fill="' + AMB + '"/></g></g>',
+      map: (function () { var s = '<g transform="translate(200 52)">'; var cols = ["#5a9a44", "#4f8a3c", "#3d6fb0", "#c9b26a"]; for (var r = 0; r < 4; r++) for (var c = 0; c < 5; c++) s += '<rect x="' + c * 28 + '" y="' + r * 28 + '" width="28" height="28" fill="' + cols[(r * 7 + c * 3) % 4] + '"/>'; return s + '<g class="fx"><circle cx="70" cy="56" r="7" fill="' + ROSE + '" stroke="#fff" stroke-width="2" class="pulse an"/></g></g>'; })(),
+      panel: '<g transform="translate(205 60)"><rect width="130" height="100" rx="10" fill="#1d1424" stroke="' + AMB + '" stroke-opacity=".4"/><g class="fx"><rect x="14" y="18" width="64" height="9" rx="4" fill="#5b4652"/><rect x="88" y="14" width="28" height="17" rx="8.5" fill="' + AMB + '"/><circle cx="107" cy="22.5" r="5.5" fill="#20130a"/><rect x="14" y="46" width="50" height="9" rx="4" fill="#5b4652"/><rect x="88" y="42" width="28" height="17" rx="8.5" fill="' + AMB + '"/><circle cx="107" cy="50.5" r="5.5" fill="#20130a"/><rect x="14" y="74" width="70" height="9" rx="4" fill="#5b4652"/><rect x="88" y="70" width="28" height="17" rx="8.5" fill="#3a2c3c"/><circle cx="97" cy="78.5" r="5.5" fill="#a08a90"/></g></g>',
+      chat: '<g class="fx"><g class="rise an"><rect x="190" y="120" width="120" height="26" rx="13" fill="#fdebd0"/><rect x="204" y="130" width="70" height="6" rx="3" fill="' + INK + '" opacity=".5"/></g><rect x="220" y="70" width="110" height="26" rx="13" fill="' + AMB + '"/><rect x="234" y="80" width="60" height="6" rx="3" fill="' + INK + '" opacity=".55"/></g>',
+      heart: '<g class="fx">' + [0, 1, 2, 3, 4].map(function (i) { return '<path transform="translate(' + (200 + i * 28) + ' 100) scale(1.2)" d="M0 4C0-4 10-4 10 3C10-4 20-4 20 4C20 11 10 16 10 18C10 16 0 11 0 4z" fill="' + (i < 2 ? ROSE : "#4a2b36") + '" class="' + (i < 2 ? "pulse an" : "") + '"/>'; }).join("") + '<rect x="250" y="140" width="22" height="22" fill="#c9733a"/><rect x="254" y="144" width="14" height="6" fill="#e89a5a"/></g>',
+      shield: '<g class="fx"><g class="pulse an"><path d="M110 70l46 16v34c0 30-22 46-46 54-24-8-46-24-46-54V86z" fill="rgba(139,226,143,.18)" stroke="' + MINT + '" stroke-width="4"/></g></g>' + mob(280, 178),
+      music: '<g class="fx"><g class="rise an"><path d="M230 120v-34l26-6v34" fill="none" stroke="' + AMB + '" stroke-width="4"/><circle cx="226" cy="122" r="7" fill="' + AMB + '"/><circle cx="252" cy="116" r="7" fill="' + AMB + '"/></g>' + [0, 1, 2, 3, 4].map(function (i) { var h = [30, 54, 40, 64, 24][i]; return '<rect x="' + (272 + i * 14) + '" y="' + (170 - h) + '" width="10" height="' + h + '" rx="3" fill="' + MINT + '" class="pulse an"/>'; }).join("") + '</g>',
+      spark: mob(260, 178) + '<g class="fx"><g class="rise an">' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<path transform="translate(' + (236 + i * 10) + ' ' + (140 - (i % 3) * 12) + ')" d="M0-6L2-2 6 0 2 2 0 6-2 2-6 0-2-2z" fill="' + [AMB, ROSE, MINT][i % 3] + '"/>'; }).join("") + '</g><ellipse cx="110" cy="182" rx="40" ry="6" fill="none" stroke="' + AMB + '" stroke-width="3" class="pulse an"/></g>',
+      arc: '<g class="fx"><path d="M120 120Q210 10 300 160" fill="none" stroke="' + AMB + '" stroke-width="3" class="dash an"/><circle cx="300" cy="160" r="8" fill="none" stroke="' + ROSE + '" stroke-width="3" class="pulse an"/></g><circle cx="300" cy="160" r="3" fill="' + ROSE + '"/>'
     };
-    return '<svg viewBox="0 0 320 170" role="img" aria-hidden="true">'+bg+(b[kind]||b.panel)+'</svg>';
+    var dogX = kind === "shield" ? 110 : kind === "run" ? 140 : 100;
+    var dogCls = kind === "run" ? ' class="run an"' : kind === "fly" ? ' class="pulse an"' : "";
+    var dogY = kind === "fly" ? 110 : 140;
+    return '<svg viewBox="0 0 360 220" role="img" aria-hidden="true">' +
+      '<defs><linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1028"/><stop offset=".7" stop-color="#5a2a3a"/><stop offset="1" stop-color="#b8583a"/></linearGradient></defs>' +
+      '<rect width="360" height="220" fill="url(#stSky)"/><circle cx="60" cy="40" r="1.5" fill="#ffe9cf"/><circle cx="160" cy="24" r="1.2" fill="#ffe9cf"/><circle cx="330" cy="30" r="1.4" fill="#ffe9cf"/>' +
+      ground() + (fx[kind] || fx.panel) + '<g' + dogCls + '>' + dog(dogX, dogY, .62) + '</g></svg>';
   }
-  var mveil = document.getElementById("mveil"), lastMod = null;
-  function openMod(name, cat, btn) {
-    lastMod = btn;
-    document.getElementById("pvArt").innerHTML = art(KIND[name] || CATKIND[cat]);
-    document.getElementById("pvName").textContent = name;
-    document.getElementById("pvDesc").textContent = D[name] || "";
-    var tg = document.getElementById("pvTags"); tg.innerHTML = "";
-    var t1 = document.createElement("span"); t1.className = "tag"; t1.textContent = cat; tg.appendChild(t1);
-    if (NEW[name]) { var t2 = document.createElement("span"); t2.className = "tag new"; t2.textContent = "New in 0.9.24"; tg.appendChild(t2); }
-    mveil.hidden = false; document.getElementById("pvClose").focus();
-  }
-  function closeMod() { mveil.hidden = true; if (lastMod) lastMod.focus(); }
-  document.getElementById("pvClose").addEventListener("click", closeMod);
-  mveil.addEventListener("click", function (e) { if (e.target === mveil) closeMod(); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    if (!mveil.hidden) closeMod(); else if (window.__closeInstaller) window.__closeInstaller();
-  });
-  var cats = Object.keys(DATA), active = "All", query = "";
+
+  var cats = Object.keys(DATA), active = "All", query = "", cur = null;
+  var on = { "ESP": 1, "Fullbright": 1, "Auto Eat": 1, "Spawner Drop": 1 };
+  var CAT = {}; cats.forEach(function (c) { DATA[c].forEach(function (m) { CAT[m] = c; }); });
   var total = cats.reduce(function (n, c) { return n + DATA[c].length; }, 0);
   document.getElementById("modCount").textContent = total;
-
   var filters = document.getElementById("filters"), list = document.getElementById("list"), q = document.getElementById("q");
+  var stArt = document.getElementById("stArt"), stToggle = document.getElementById("stToggle");
 
-  function chip(label, count) {
+  function count() { return Object.keys(on).length; }
+  function show(name) {
+    cur = name;
+    var c = CAT[name];
+    stArt.innerHTML = scene(KIND[name] || CATKIND[c]);
+    var svg = stArt.firstChild; if (on[name]) svg.classList.add("on");
+    document.getElementById("stName").textContent = name;
+    document.getElementById("stDesc").textContent = D[name] || "";
+    var tg = document.getElementById("stTags"); tg.innerHTML = "";
+    var t1 = document.createElement("span"); t1.className = "tag"; t1.textContent = c; tg.appendChild(t1);
+    if (NEW[name]) { var t2 = document.createElement("span"); t2.className = "tag new"; t2.textContent = "New in 0.9.24"; tg.appendChild(t2); }
+    stToggle.textContent = on[name] ? "On. Click to turn off" : "Turn it on";
+    stToggle.classList.toggle("on", !!on[name]);
+    document.getElementById("loadout").textContent = count() === 1 ? "1 module on" : count() + " modules on";
+    Array.prototype.forEach.call(list.querySelectorAll(".mrow"), function (b) { b.classList.toggle("cur", b.getAttribute("data-m") === name); });
+  }
+  function toggle(name) {
+    if (on[name]) delete on[name]; else on[name] = 1;
+    var b = list.querySelector('.mrow[data-m="' + name.replace(/"/g, '\\"') + '"]');
+    if (b) b.setAttribute("aria-pressed", String(!!on[name]));
+    show(name);
+  }
+  stToggle.addEventListener("click", function () { if (cur) toggle(cur); });
+
+  function chip(label, n) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "chip"; b.setAttribute("data-c", label);
-    b.innerHTML = label + '<span class="n">' + count + "</span>";
+    b.innerHTML = label + '<span class="n">' + n + "</span>";
     b.addEventListener("click", function () { active = label; render(); });
     return b;
   }
@@ -902,31 +1024,43 @@ if __name__ == "__main__":
   cats.forEach(function (c) { filters.appendChild(chip(c, DATA[c].length)); });
 
   function render() {
-    Array.prototype.forEach.call(filters.children, function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-c") === active));
-    });
+    Array.prototype.forEach.call(filters.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-c") === active)); });
     list.innerHTML = "";
-    var shown = 0, term = query.trim().toLowerCase();
+    var shown = 0, first = null, term = query.trim().toLowerCase();
     cats.forEach(function (c) {
       if (active !== "All" && active !== c) return;
       var items = DATA[c].filter(function (m) { return !term || m.toLowerCase().indexOf(term) !== -1; });
       if (!items.length) return;
       shown += items.length;
-      var g = document.createElement("div"); g.className = "group";
-      var h = document.createElement("h3"); h.textContent = c + " · " + items.length; g.appendChild(h);
-      var grid = document.createElement("div"); grid.className = "mods";
+      var h = document.createElement("div"); h.className = "ex-group"; h.textContent = c + " (" + items.length + ")"; list.appendChild(h);
       items.forEach(function (m) {
-        var d = document.createElement("button"); d.type = "button"; d.className = "mod"; d.setAttribute("aria-label", m + " preview"); (function (m, c, d) { d.addEventListener("click", function () { openMod(m, c, d); }); })(m, c, d);
-        var s = document.createElement("span"); s.textContent = m; d.appendChild(s);
-        if (NEW[m]) { var t = document.createElement("span"); t.className = "tag new"; t.textContent = "New"; d.appendChild(t); }
-        grid.appendChild(d);
+        if (!first) first = m;
+        var b = document.createElement("button"); b.type = "button"; b.className = "mrow"; b.setAttribute("data-m", m); b.setAttribute("aria-pressed", String(!!on[m]));
+        var s = document.createElement("span"); s.className = "nm"; s.textContent = m;
+        if (NEW[m]) { var t = document.createElement("span"); t.className = "nw"; t.textContent = "New"; s.appendChild(t); }
+        var sw = document.createElement("span"); sw.className = "sw"; sw.setAttribute("aria-hidden", "true");
+        b.appendChild(s); b.appendChild(sw);
+        b.addEventListener("mouseenter", function () { show(m); });
+        b.addEventListener("focus", function () { show(m); });
+        b.addEventListener("click", function () { toggle(m); });
+        list.appendChild(b);
       });
-      g.appendChild(grid); list.appendChild(g);
     });
-    if (!shown) { var e = document.createElement("p"); e.className = "empty"; e.textContent = "No modules match that search."; list.appendChild(e); }
+    if (!shown) { var e = document.createElement("p"); e.className = "empty"; e.textContent = "No modules match that search."; e.style.gridColumn = "1 / -1"; list.appendChild(e); }
+    else if (!cur || (term && CAT[cur] && (cur.toLowerCase().indexOf(term) === -1)) || (active !== "All" && CAT[cur] !== active)) show(first);
+    else show(cur);
   }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && window.__closeInstaller) window.__closeInstaller(); });
   q.addEventListener("input", function () { query = q.value; render(); });
+  cur = "Spawner Drop";
   render();
+
+  var pupils = document.getElementById("pupils"), hero = document.getElementById("heroDog");
+  window.addEventListener("pointermove", function (e) {
+    var r = hero.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .42;
+    var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.max(1, Math.hypot(dx, dy)), k = Math.min(1, d / 300) * 4.5;
+    pupils.setAttribute("transform", "translate(" + (dx / d * k).toFixed(2) + " " + (dy / d * k).toFixed(2) + ")");
+  });
 })();
 </script>
 <script>(function () {
