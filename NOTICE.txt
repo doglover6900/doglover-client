@@ -23,9 +23,11 @@ Modified by doglover6900 on 2026-12-08. Changes:
   a collar-and-tag name tag, a dog-ear iron helmet and a brown dog bed
 - New Visuals module "Paw Trail" (PawTrailModule, added to BuiltinModuleProvider.createModules) leaves fading paw prints
   where you walk (client-side particles; texture assets/spectre/textures/particle/paw_print.png, painted by dogui/gen_dogpack.py)
-- Sus Chunk Finder (SusChunkFinderModule; calls added with ASM by dogui/Patch.java into the new class DogSusChunk) gets two
+- Sus Chunk Finder (SusChunkFinderModule; calls added with ASM by dogui/Patch.java into the new class DogSusChunk) gets
   optional settings: "Dark Bark" plays a deep dog bark (vanilla big-wolf bark and growl, pitched down) when a new sus chunk is
-  found, and "Highlight Chunks" fills every flagged chunk completely, bottom of the world to build limit (colour adjustable)
+  found, and "Chunk Squares" draws each flagged chunk as a flat, see-through 16x16 square shown through the ground, a few blocks
+  below you (or at your feet, or at sea level), red for the strongest finds through purple to blue for the weakest (alpha and
+  colour adjustable); new defaults: Simulation Distance 4, Sensitivity 1, kelp / vine / bee-nest clues off
 - Doglover Sky (ASM edits by dogui/Patch.java): new "Galaxy" sky palette (deep indigo sky, violet and pink nebulae);
   SkyMesh.draw passes a copy of the model-view matrix to DynamicUniforms.writeTransform (it passed the live stack, which
   made the first-person hand and held item disappear while the sky was on); stars re-twinkle every 100 ms instead of 50 ms

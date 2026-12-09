@@ -1,7 +1,7 @@
 # Doglover Client
 
 A dog-themed build of [Spectre](https://github.com/cody-raves/Spectre) for Minecraft 26.2 and 26.3 (Fabric), by doglover6900.
-Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, adds two modules, **Dog Pack** and **Paw Trail** (Visuals), gives Spectre's **Sus Chunk Finder** a dog bark and a chunk highlight, adds a **Galaxy** sky, and gives **Anti Vanish** a screen alert. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
+Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, adds two modules, **Dog Pack** and **Paw Trail** (Visuals), gives Spectre's **Sus Chunk Finder** a dog bark and a new chunk-square look, adds a **Galaxy** sky, and gives **Anti Vanish** a screen alert. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
 
 ## Install
 
@@ -14,7 +14,7 @@ Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "
 
 **Paw Trail** leaves fading paw prints on the ground where you walk (color, how long they last, size, and whether other players leave them too).
 
-**Sus Chunk Finder** (Base Raid) has two new optional settings: **Dark Bark** plays a deep dog bark when a new sus chunk is found, and **Highlight Chunks** fills the whole chunk, from the bottom of the world to the build limit, in a color you pick.
+**Sus Chunk Finder** (Base Raid) has a new look: every sus chunk shows as a flat, see-through square that you can see through the ground, a few blocks below you. Strong finds are red, weaker ones purple to blue. You can change the alpha, the height (below you, at your feet or at sea level) or pick one colour. New defaults: Simulation Distance 4, Sensitivity 1, and kelp, vine and bee-nest clues off. **Dark Bark** plays a deep dog bark when a new sus chunk is found.
 
 **Doglover Sky** (Visuals) has a new **Galaxy** sky palette: a deep indigo night with violet and pink nebula clouds. Your hand and held item now stay visible with any sky turned on, and the sky works in 26.3 too.
 
