@@ -294,12 +294,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <button class="tab" role="tab" type="button" id="tabPy" aria-selected="false">Python (any system)</button>
       <button class="tab" role="tab" type="button" id="tabApp" aria-selected="false">App with buttons</button>
     </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span class="small" style="color:var(--muted)">Voice Chat (proximity voice on servers that support it):</span>
+      <div class="tabs" role="radiogroup" aria-label="Voice Chat">
+        <button class="tab" role="radio" type="button" id="vcOn" aria-checked="true" aria-selected="true">With Voice Chat</button>
+        <button class="tab" role="radio" type="button" id="vcOff" aria-checked="false" aria-selected="false">Without Voice Chat</button>
+      </div>
+    </div>
     <ol class="steps" id="stepsPs">
       <li><div><b>Copy the install command</b><span>Press the orange <b style="display:inline">Copy install command</b> button below. You'll see "Copied."</span></div></li>
       <li><div><b>Open Windows PowerShell</b><span>Press the <code>Windows</code> key, type <code>powershell</code>, and click <b style="display:inline">Windows PowerShell</b>. A blue or black window opens. You don't need "Run as administrator".</span></div></li>
       <li><div><b>Paste the command</b><span>Right-click inside the window (or press <code>Ctrl + V</code>). If a box says the text has several lines, click <b style="display:inline">Paste anyway</b>. Then press <code>Enter</code>.</span></div></li>
       <li><div><b>Type y and press Enter</b><span>It asks "Allow this installer to make changes to your Minecraft folder?" Type <code>y</code> and press <code>Enter</code>.</span></div></li>
-      <li><div><b>Wait for "Done!"</b><span>It sets up Fabric, then downloads Doglover Client, Fabric API and Voice Chat. That takes about a minute. Then you can close the window.</span></div></li>
+      <li><div><b>Wait for "Done!"</b><span>It sets up Fabric, then downloads Doglover Client, Fabric API and (if you picked it) Voice Chat. That takes about a minute. Then you can close the window.</span></div></li>
       <li><div><b>Play</b><span>Open the Minecraft Launcher. In the list next to the green <b style="display:inline">Play</b> button, pick <b style="display:inline">Doglover Client</b>, then press Play. If the launcher was already open, close it and open it again first.</span></div></li>
     </ol>
     <ol class="steps" id="stepsPy" hidden>
@@ -339,6 +346,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 & {
 $ErrorActionPreference = 'Stop'
 $McVersion = '26.2'
+# $true = also install Simple Voice Chat; $false = no Voice Chat (an old copy is moved to the backup folder).
+$WithVoiceChat = $true
 # Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
 $SpectreUrl = 'https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar'
 $SpectreFile = 'doglover-client-0.9.24+mc26.2.jar'
@@ -354,7 +363,8 @@ Write-Host "Doglover Client 0.9.24 | Minecraft $McVersion | Fabric"
 Write-Host ''
 Write-Host 'This will:'
 Write-Host "  - set up Fabric for Minecraft $McVersion and add a 'Doglover Client' profile to the Minecraft Launcher"
-Write-Host "  - download Doglover Client, Fabric API and Simple Voice Chat into: $Mods"
+if ($WithVoiceChat) { Write-Host "  - download Doglover Client, Fabric API and Simple Voice Chat into: $Mods" }
+else { Write-Host "  - download Doglover Client and Fabric API (no Voice Chat) into: $Mods" }
 Write-Host '  - move older copies of these mods into a backup folder'
 $ans = Read-Host 'Allow this installer to make changes to your Minecraft folder? (y/n)'
 if ($ans -notmatch '^(y|yes)$') { Write-Host 'Cancelled. Nothing was changed.'; return }
@@ -378,10 +388,8 @@ try {
   $fabricId = ($fabricJson | ConvertFrom-Json).id
   Write-Host "  OK $fabricId" -ForegroundColor Green
 
-  $projects = @(
-    @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = '0.160.0' },
-    @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = '2.6.24' }
-  )
+  $projects = @( @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = '0.160.0' } )
+  if ($WithVoiceChat) { $projects += @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = '2.6.24' } }
   foreach ($p in $projects) {
     Write-Host ("Downloading {0} {1}" -f $p.Label, $p.Want)
     $url = "https://api.modrinth.com/v2/project/$($p.Slug)/version?loaders=%5B%22fabric%22%5D&game_versions=%5B%22$McVersion%22%5D"
@@ -473,7 +481,11 @@ PROFILE_NAME = "Doglover Client"
 # Direct link to the Doglover Client jar (latest GitHub release). Empty = pick a local jar.
 DOGLOVER_URL = "https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar"
 DOGLOVER_FILE = "doglover-client-0.9.24+mc26.2.jar"
-MODRINTH = [("Fabric API", "fabric-api", "0.160.0"), ("Simple Voice Chat", "simple-voice-chat", "2.6.24")]
+# True = also install Simple Voice Chat; False = no Voice Chat (an old copy is moved to the backup folder).
+WITH_VOICE_CHAT = True
+MODRINTH = [("Fabric API", "fabric-api", "0.160.0")]
+if WITH_VOICE_CHAT:
+    MODRINTH.append(("Simple Voice Chat", "simple-voice-chat", "2.6.24"))
 OLD_PREFIXES = ("fabric-api-", "voicechat-fabric-", "spectre-", "doglover-client-")
 UA = "DogloverLauncher/1.0"
 
@@ -665,10 +677,11 @@ MC_VERSION = "26.2"
 # Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
 SPECTRE_URL = "https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar"
 SPECTRE_FILE = "doglover-client-0.9.24+mc26.2.jar"
-MODRINTH = [
-    ("Fabric API", "fabric-api", "0.160.0", "fabric-api-"),
-    ("Simple Voice Chat", "simple-voice-chat", "2.6.24", "voicechat-fabric-"),
-]
+# True = also install Simple Voice Chat; False = no Voice Chat (an old copy is moved to the backup folder).
+WITH_VOICE_CHAT = True
+MODRINTH = [("Fabric API", "fabric-api", "0.160.0", "fabric-api-")]
+if WITH_VOICE_CHAT:
+    MODRINTH.append(("Simple Voice Chat", "simple-voice-chat", "2.6.24", "voicechat-fabric-"))
 UA = "Doglover6900Installer/1.0"
 
 
@@ -748,7 +761,7 @@ def main():
     print(" Doglover Client 0.9.24 | Minecraft %s | Fabric" % MC_VERSION)
     print("=" * 56)
     print("\nThis will:")
-    print("  - download Fabric API and Simple Voice Chat from Modrinth")
+    print("  - download " + " and ".join(m[0] for m in MODRINTH) + " from Modrinth")
     print("  - add Doglover Client 0.9.24")
     print("  - copy all three jars into: " + mods)
     print("  - move older copies of these mods into a backup folder\n")
@@ -790,7 +803,7 @@ def main():
         staged.append(SPECTRE_FILE)
         print("  OK " + SPECTRE_FILE)
 
-        prefixes = [p for *_x, p in MODRINTH] + ["spectre-", "doglover-client-"]
+        prefixes = ["fabric-api-", "voicechat-fabric-", "spectre-", "doglover-client-"]
         backup = os.path.join(mods, "_old_" + time.strftime("%Y%m%d-%H%M%S"))
         for jar in glob.glob(os.path.join(mods, "*.jar")):
             if os.path.basename(jar).startswith(tuple(prefixes)):
@@ -922,7 +935,22 @@ if __name__ == "__main__":
   var PY = document.getElementById("installerPy").textContent.replace(/^\n/, "");
   var APP = document.getElementById("installerApp").textContent.replace(/^\n/, "");
   /* Set this to the link of the Windows installer (.exe) once it is hosted, e.g. a GitHub release. */
-  var mode = "ps", last = null;
+  var mode = "ps", last = null, vc = true;
+  function current() {
+    var t = mode === "ps" ? PS : mode === "py" ? PY : APP;
+    if (vc) return t;
+    return t.replace("$WithVoiceChat = $true", function () { return "$WithVoiceChat = $false"; })
+            .replace("WITH_VOICE_CHAT = True", function () { return "WITH_VOICE_CHAT = False"; });
+  }
+  function setVc(on) {
+    vc = on;
+    ["vcOn", "vcOff"].forEach(function (id) {
+      var sel = String((id === "vcOn") === on);
+      var b = document.getElementById(id); b.setAttribute("aria-checked", sel); b.setAttribute("aria-selected", sel);
+    });
+    code.textContent = current();
+    document.getElementById("copied").hidden = true;
+  }
   function setMode(m) {
     mode = m;
     document.getElementById("tabPs").setAttribute("aria-selected", String(m === "ps"));
@@ -931,7 +959,7 @@ if __name__ == "__main__":
     document.getElementById("stepsPs").hidden = m !== "ps";
     document.getElementById("stepsPy").hidden = m !== "py";
     document.getElementById("stepsApp").hidden = m !== "app";
-    code.textContent = m === "ps" ? PS : m === "py" ? PY : APP;
+    code.textContent = current();
     document.getElementById("copy").textContent = m === "app" ? "Copy the app" : m === "ps" ? "Copy install command" : "Copy installer";
     document.getElementById("needs").hidden = m !== "ps";
     document.getElementById("copied").hidden = true;
@@ -942,12 +970,14 @@ if __name__ == "__main__":
   document.getElementById("tabPs").addEventListener("click", function () { setMode("ps"); });
   document.getElementById("tabPy").addEventListener("click", function () { setMode("py"); });
   document.getElementById("tabApp").addEventListener("click", function () { setMode("app"); });
+  document.getElementById("vcOn").addEventListener("click", function () { setVc(true); });
+  document.getElementById("vcOff").addEventListener("click", function () { setVc(false); });
   document.getElementById("installBtn").addEventListener("click", open);
   document.getElementById("installBtn2").addEventListener("click", open);
   document.getElementById("close").addEventListener("click", close);
   veil.addEventListener("click", function (e) { if (e.target === veil) close(); });
   document.getElementById("copy").addEventListener("click", function () {
-    var text = mode === "ps" ? PS : mode === "py" ? PY : APP;
+    var text = current();
     var done = function () { document.getElementById("copied").hidden = false; };
     var fallback = function () {
       var r = document.createRange(); r.selectNodeContents(code);
