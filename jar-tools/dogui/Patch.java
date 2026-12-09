@@ -78,6 +78,35 @@ public class Patch {
         p.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "paws", "(" + DL + "FFFFF)V", false));
         draw.instructions.insert(p);
         write(s, out.resolve(sb));
-        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw");
+        // Main menu: keep the backdrop, then draw floating paw prints.
+        String ds = "net/spectre/client/gui/mainmenu/DuskScene.class";
+        ClassNode dn = read(in.resolve(ds));
+        MethodNode scene = method(dn, "draw", "(" + DL + "FFFFFFFFFF)V");
+        InsnList q = new InsnList();
+        q.add(new VarInsnNode(Opcodes.ALOAD, 0)); q.add(new VarInsnNode(Opcodes.FLOAD, 1)); q.add(new VarInsnNode(Opcodes.FLOAD, 2));
+        q.add(new VarInsnNode(Opcodes.FLOAD, 4)); q.add(new InsnNode(Opcodes.FCONST_1));
+        q.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/gui/SpectreBrand", "backdrop", "(" + DL + "FFFF)V", false));
+        q.add(new VarInsnNode(Opcodes.ALOAD, 0)); q.add(new VarInsnNode(Opcodes.FLOAD, 1)); q.add(new VarInsnNode(Opcodes.FLOAD, 2));
+        q.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "menu", "(" + DL + "FF)V", false));
+        q.add(new InsnNode(Opcodes.RETURN));
+        scene.instructions = q; scene.tryCatchBlocks.clear();
+        if (scene.localVariables != null) scene.localVariables.clear();
+        write(dn, out.resolve(ds));
+
+        // HUD cards: after the border in HudChrome.card(dl, surface, x, y, w, h, rounding, alpha, ...), add the dog trim.
+        String hc = "net/spectre/client/gui/HudChrome.class";
+        ClassNode hn = read(in.resolve(hc));
+        MethodNode card = method(hn, "card", "(" + DL + "Lnet/spectre/client/config/Surface;FFFFFFZF)V");
+        AbstractInsnNode border = null;
+        for (AbstractInsnNode n : card.instructions)
+            if (n instanceof MethodInsnNode mi && mi.owner.equals("imgui/ImDrawList") && mi.name.equals("addRect")) border = n;
+        if (border == null) throw new IllegalStateException("HudChrome.card addRect not found");
+        InsnList r = new InsnList();
+        r.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        for (int i : new int[]{2, 3, 4, 5, 6, 7}) r.add(new VarInsnNode(Opcodes.FLOAD, i));
+        r.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "hudCard", "(" + DL + "FFFFFF)V", false));
+        card.instructions.insert(border, r);
+        write(hn, out.resolve(hc));
+        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card");
     }
 }
