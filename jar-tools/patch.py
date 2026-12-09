@@ -1,0 +1,152 @@
+import struct, zipfile, io, json, sys, os
+NEW = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'newassets') + '/'
+from PIL import Image, ImageDraw
+import numpy as np
+
+SRC = sys.argv[1]; OUT = sys.argv[2]
+
+def parse(b):
+    n = struct.unpack('>H', b[8:10])[0]; i = 10; cp = [None]*n; k = 1
+    while k < n:
+        t = b[i]
+        if t == 1:
+            l = struct.unpack('>H', b[i+1:i+3])[0]; cp[k] = (1, i, l); i += 3+l
+        elif t in (3, 4): cp[k] = (t, i); i += 5
+        elif t in (5, 6): cp[k] = (t,); i += 9; k += 1
+        elif t in (7, 8, 16, 19, 20): cp[k] = (t, struct.unpack('>H', b[i+1:i+3])[0]); i += 3
+        elif t in (9, 10, 11, 12, 17, 18): cp[k] = (t, struct.unpack('>H', b[i+1:i+3])[0], struct.unpack('>H', b[i+3:i+5])[0]); i += 5
+        elif t == 15: cp[k] = (t,); i += 4
+        else: raise Exception(t)
+        k += 1
+    return cp
+
+# exact display strings to change; only utf8s referenced solely by String constants
+EXACT = {"Spectre Client": "Doglover Client", "Spectre Hive Map": "Doglover Hive Map"}
+SUB = {"Minecraft \x01 - Spectre Client": "Minecraft \x01 - Doglover Client"}
+CLASS_EXACT = {
+    "net/spectre/client/ClientBrand.class": {"Spectre": "Doglover"},
+    "net/spectre/client/module/impl/render/AtmosphereModule.class": {"Spectre": "Dog Park", "Spectre Sky": "Doglover Sky"},
+}
+def sgn(v): return v - (1 << 32) if v >= (1 << 31) else v
+INT_PATCH = {
+    "net/spectre/client/config/ThemeStore.class": {-11084597: sgn(0xFFFFB347), -15195600: sgn(0xFF1C1420), -15722461: sgn(0xFF140E1A)},
+    "net/spectre/client/module/impl/render/AtmosphereModule.class": {657157: 0x0B0A1C, 2890512: 0x2A1630, 15239498: 0xC2603A, 16757306: 0xFFB347, 16730670: 0x8BE28F, 16769200: 0xFFE9CF},
+}
+
+def rewrite(s):
+    if 'Spectre' not in s: return s
+    if s == 'Spectre' or s == 'SpectreClient': return s
+    if 'SpectreProfile' in s or 'SpectreModule' in s: return s
+    if not (' ' in s or s.startswith('[')): return s
+    s = s.replace('[SpectreEventBus]', '[Doglover Client EventBus]')
+    s = s.replace('an Spectre', 'a Doglover Client').replace('An Spectre', 'A Doglover Client')
+    s = s.replace('[Spectre+]', '[Doglover Client]').replace('[Spectre]', '[Doglover Client]')
+    return s.replace('Spectre', 'Doglover Client')
+
+def patch_ints(name, b):
+    tbl = INT_PATCH.get(name)
+    if not tbl: return b, 0
+    cp = parse(b); b = bytearray(b); n = 0
+    for e in cp:
+        if e and e[0] == 3:
+            v = sgn(struct.unpack('>I', bytes(b[e[1]+1:e[1]+5]))[0])
+            if v in tbl:
+                b[e[1]+1:e[1]+5] = struct.pack('>i', tbl[v]) if tbl[v] < 0 else struct.pack('>I', tbl[v]); n += 1
+    return bytes(b), n
+
+def patch_class(name, b):
+    b, ni = patch_ints(name, b)
+    try:
+        cp = parse(b)
+    except Exception:
+        return b, 0
+    n = len(cp)
+    string_refs = {}; other_refs = set()
+    for e in cp:
+        if not e: continue
+        if e[0] == 8: string_refs.setdefault(e[1], 0)
+        elif e[0] in (7, 16, 19, 20): other_refs.add(e[1])
+        elif e[0] in (9, 10, 11, 12): other_refs.update(e[1:])
+        elif e[0] in (17, 18): other_refs.add(e[2])
+    repl = {}
+    table = dict(EXACT); table.update(CLASS_EXACT.get(name, {}))
+    for idx in string_refs:
+        e = cp[idx]
+        if not e or e[0] != 1 or idx in other_refs: continue
+        s = b[e[1]+3:e[1]+3+e[2]]
+        try: s = s.decode('utf8')
+        except Exception: continue
+        if s in table: repl[idx] = table[s]
+        elif s in SUB: repl[idx] = SUB[s]
+        else:
+            r = rewrite(s)
+            if r != s: repl[idx] = r
+    if not repl: return b, ni
+    out = bytearray(); pos = 0
+    for idx in sorted(repl, key=lambda x: cp[x][1]):
+        off = cp[idx][1]; l = cp[idx][2]
+        out += b[pos:off]
+        nb = repl[idx].encode('utf8')
+        out += b'\x01' + struct.pack('>H', len(nb)) + nb
+        pos = off + 3 + l
+    out += b[pos:]
+    return bytes(out), len(repl) + ni
+
+def paw(size, bg=None):
+    S = 4; W = size*S
+    im = Image.new('RGBA', (W, W), bg or (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    amber = (255, 179, 71, 255); dark = (120, 62, 18, 255)
+    def e(cx, cy, rx, ry, col):
+        d.ellipse([(cx-rx)*W, (cy-ry)*W, (cx+rx)*W, (cy+ry)*W], fill=col)
+    for col, dx, dy in ((dark, .012, .016), (amber, 0, 0)):
+        e(.5+dx, .64+dy, .24, .19, col)
+        e(.21+dx, .47+dy, .09, .125, col); e(.37+dx, .27+dy, .10, .14, col)
+        e(.63+dx, .27+dy, .10, .14, col); e(.79+dx, .47+dy, .09, .125, col)
+    return im.resize((size, size), Image.LANCZOS)
+
+def png(im):
+    buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True); return buf.getvalue()
+
+def backdrop(data):
+    im = Image.open(io.BytesIO(data)).convert('RGB')
+    hsv = np.array(im.convert('HSV'), dtype=np.int16)
+    hsv[..., 0] = (hsv[..., 0] + 130) % 256   # rotate purple/blue dusk to amber
+    out = Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGB')
+    return png(out)
+
+zin = zipfile.ZipFile(SRC)
+zout = zipfile.ZipFile(OUT, 'w')
+changed = {}
+for info in zin.infolist():
+    data = zin.read(info.filename); fn = info.filename
+    if fn.endswith('.class'):
+        data, n = patch_class(fn, data)
+        if n: changed[fn] = n
+    elif fn == 'fabric.mod.json':
+        j = json.loads(data)
+        j['name'] = 'Doglover Client'
+        j['description'] = 'Doglover Client is a dog-themed build of Spectre (GPL-3.0), modified by doglover6900. Original client by cody-raves.'
+        j['contributors'] = j.get('contributors', []) + ['doglover6900 (dog theme, modifications)']
+        data = json.dumps(j, separators=(',', ':')).encode()
+        changed[fn] = 1
+    elif fn == 'assets/spectre/textures/gui/logo.png' or (fn.startswith('assets/spectre/icons/icon_') and fn.endswith('.png')):
+        w, h = Image.open(io.BytesIO(data)).size
+        data = png(paw(w)); changed[fn] = 1
+    elif fn.startswith('assets/spectre/textures/gui/') and os.path.isfile(NEW + fn[len('assets/spectre/textures/gui/'):]):
+        data = open(NEW + fn[len('assets/spectre/textures/gui/'):], 'rb').read(); changed[fn] = 1
+    ni = zipfile.ZipInfo(fn, date_time=info.date_time); ni.compress_type = info.compress_type; ni.external_attr = info.external_attr
+    zout.writestr(ni, data)
+zout.writestr('NOTICE_doglover.txt', (
+    'Doglover Client is a modified build of Spectre 0.9.24 by cody-raves, licensed GPL-3.0-only (see LICENSE_spectre).\n'
+    'Original source: https://github.com/cody-raves/Spectre\n\n'
+    'Modified by doglover6900 on 2026-12-08. Changes:\n'
+    '- Display name "Spectre Client" changed to "Doglover Client" (window title, logs, UI text)\n'
+    '- "Spectre Hive Map" renamed "Doglover Hive Map"\n'
+    '- Atmosphere module renamed "Doglover Sky"; its "Spectre" palette renamed "Dog Park" with amber/plum dusk colors\n'
+    '- Default theme changed to an amber accent with warm dark panels\n'
+    '- Logo and window icons replaced with a paw; menu backdrop, menu scene layers and ghost mascots replaced with dog art\n'
+    '- fabric.mod.json name, description and contributors updated\n'
+    'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
+    'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
+zout.close()
+for k, v in sorted(changed.items()): print(v, k)
