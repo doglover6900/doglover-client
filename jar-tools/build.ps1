@@ -1,4 +1,4 @@
-# Builds build\tmp.jar from the original Spectre jar. Usage: .\handoff\jar-tools\build.ps1 <original.jar>
+﻿# Builds build\tmp.jar from the original Spectre jar. Usage: .\handoff\jar-tools\build.ps1 <original.jar>
 param([Parameter(Mandatory)] [string] $Orig)
 $ErrorActionPreference = 'Stop'
 $jdk = "$env:USERPROFILE\.jdks\temurin-26.0.2.1\bin"
@@ -11,6 +11,14 @@ $asm = "$lib\asm\9.10.1\asm-9.10.1.jar;$lib\asm-tree\9.10.1\asm-tree-9.10.1.jar;
 Remove-Item -Recurse -Force "$work\decor", "$work\patch" -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$work\decor", "$work\patch" | Out-Null
 & "$jdk\javac.exe" --release 25 -nowarn -cp "$ox;$ox\META-INF\jars\imgui-java-binding-1.90.0.jar" -d "$work\decor" "$tools\dogui\src\net\spectre\client\gui\DogDecor.java"; if ($LASTEXITCODE) { throw 'javac DogDecor failed' }
+# Dog Pack module: compiled against Minecraft 26.2, Fabric Loader and the Fabric resource loader (taken from fabric-api)
+$mc = "$env:APPDATA\.minecraft\versions\26.2\26.2.jar"
+$fl = (Get-ChildItem "$env:APPDATA\.minecraft\libraries\net\fabricmc\fabric-loader" -Recurse -Filter 'fabric-loader-*.jar' | Sort-Object Name | Select-Object -Last 1).FullName
+$fapi = (Get-ChildItem "$env:APPDATA\.minecraft\instances\Spectre-26.2\mods\fabric-api-*.jar" | Select-Object -First 1).FullName
+$rl = "$work\fabric-resource-loader-v1.jar"; $brig = (Get-ChildItem "$env:APPDATA\.minecraft\libraries\com\mojang\brigadier" -Recurse -Filter 'brigadier-*.jar' | Sort-Object FullName | Select-Object -Last 1).FullName; Add-Type -AssemblyName System.IO.Compression.FileSystem
+$fz = [IO.Compression.ZipFile]::OpenRead($fapi); [IO.Compression.ZipFileExtensions]::ExtractToFile(($fz.Entries | Where-Object FullName -match 'fabric-resource-loader-v1-.*\.jar$'), $rl, $true); $fz.Dispose()
+& "$jdk\javac.exe" --release 25 -nowarn -cp "$ox;$mc;$fl;$rl;$brig" -d "$work\decor" "$tools\dogui\src\net\spectre\client\module\impl\render\DogPackModule.java"; if ($LASTEXITCODE) { throw 'javac DogPackModule failed' }
+& $py -I "$tools\dogui\gen_dogpack.py" $mc "$na\dogpack"; if ($LASTEXITCODE) { throw 'gen_dogpack failed' }
 & "$jdk\javac.exe" --release 25 -cp $asm -d "$work\patch" "$tools\dogui\Patch.java" "$tools\dogui\Verify.java"; if ($LASTEXITCODE) { throw 'javac Patch failed' }
 Remove-Item -Recurse -Force "$na\classes" -ErrorAction SilentlyContinue
 & "$jdk\java.exe" -cp "$asm;$work\patch" Patch $ox "$na\classes"; if ($LASTEXITCODE) { throw 'Patch failed' }
@@ -19,6 +27,6 @@ Copy-Item "$work\decor\net" "$na\classes" -Recurse -Force
 & $py -I "$tools\dogui\gen_menu.py" $na | Out-Null; if ($LASTEXITCODE) { throw 'gen_menu failed' }
 $out = Join-Path (Split-Path (Split-Path $tools)) 'build\tmp.jar'
 & $py -I "$tools\patch.py" $Orig $out | Out-Null
-& "$jdk\java.exe" -cp "$asm;$work\patch" Verify $out net/spectre/client/gui/WorkspaceMascot.class net/spectre/client/gui/ClickGuiRenderer.class net/spectre/client/gui/SurfaceBackground.class net/spectre/client/gui/DogDecor.class net/spectre/client/gui/mainmenu/DuskScene.class net/spectre/client/gui/HudChrome.class
+& "$jdk\java.exe" -cp "$asm;$work\patch" Verify $out net/spectre/client/gui/WorkspaceMascot.class net/spectre/client/gui/ClickGuiRenderer.class net/spectre/client/gui/SurfaceBackground.class net/spectre/client/gui/DogDecor.class net/spectre/client/gui/mainmenu/DuskScene.class net/spectre/client/gui/HudChrome.class net/spectre/client/module/BuiltinModuleProvider.class net/spectre/client/module/impl/render/DogPackModule.class
 if ($LASTEXITCODE) { throw 'Verify failed' }
 "built $out ($((Get-Item $out).Length) bytes)"

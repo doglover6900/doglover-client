@@ -39,7 +39,13 @@ CLASS_EXACT = {
 CLASS_DIR = NEW + 'classes/'
 EXTRA = {'assets/spectre/textures/gui/dog_mascot.png': NEW + 'dog_mascot.png',
          'assets/spectre/textures/gui/dog_workspace_bg.png': NEW + 'dog_workspace_bg.png',
-         'net/spectre/client/gui/DogDecor.class': CLASS_DIR + 'net/spectre/client/gui/DogDecor.class'}
+         'net/spectre/client/gui/DogDecor.class': CLASS_DIR + 'net/spectre/client/gui/DogDecor.class',
+         'net/spectre/client/module/impl/render/DogPackModule.class': CLASS_DIR + 'net/spectre/client/module/impl/render/DogPackModule.class'}
+# the Dog Pack resource pack (dogui/gen_dogpack.py) goes in as resourcepacks/dogpack/
+for _d, _, _fs in os.walk(NEW + 'dogpack'):
+    for _f in _fs:
+        _src = os.path.join(_d, _f)
+        EXTRA['resourcepacks/dogpack/' + os.path.relpath(_src, NEW + 'dogpack').replace(os.sep, '/')] = _src
 # applied to the final text of every String constant (after the rules above)
 POST = {
     "Spectral Hood": "Glow Hood", "Spectral Halo": "Glow Halo", "Spectral Pendant": "Glow Pendant",
@@ -186,6 +192,9 @@ zout.writestr('NOTICE_doglover.txt', (
     '- Main menu and screen backdrop repainted as a sunset dog park (dogui/gen_menu.py); DuskScene.draw adds slowly floating paw prints\n'
     '- HUD cards (HudChrome.card) get a warm amber trim and a paw badge\n'
     '  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)\n'
+    '- New Visuals module "Dog Pack" (DogPackModule, added to BuiltinModuleProvider.createModules) turns on a bundled resource pack\n'
+    '  (resourcepacks/dogpack, painted by dogui/gen_dogpack.py): paw hearts, a bone hunger bar, a paw crosshair, tennis-ball\n'
+    '  snowballs and ender pearls, a dog totem, bone sticks, dog biscuits, a paw heart particle, paw prints on dirt paths and a dog sun\n'
     '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
