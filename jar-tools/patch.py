@@ -44,6 +44,7 @@ EXTRA = {'assets/spectre/textures/gui/dog_mascot.png': NEW + 'dog_mascot.png',
          'net/spectre/client/module/impl/render/PawTrailModule.class': CLASS_DIR + 'net/spectre/client/module/impl/render/PawTrailModule.class',
          'net/spectre/client/module/impl/render/PawTrailModule$PawPrint.class': CLASS_DIR + 'net/spectre/client/module/impl/render/PawTrailModule$PawPrint.class',
          'net/spectre/client/module/DogSusChunk.class': CLASS_DIR + 'net/spectre/client/module/DogSusChunk.class',
+    'net/spectre/client/module/DogVanishFx.class': CLASS_DIR + 'net/spectre/client/module/DogVanishFx.class',
          'assets/spectre/textures/particle/paw_print.png': NEW + 'paw_print.png'}
 # the Dog Pack parts (dogui/gen_dogpack.py) go in as resourcepacks/dogpack_<part>/
 for _d, _, _fs in os.walk(NEW + 'dogpack'):
@@ -193,7 +194,7 @@ zout.writestr('NOTICE_doglover.txt', (
     '- The module workspace (ClickGuiRenderer.renderWorkspaceFrame) draws a dog-park backdrop via DogDecor\n'
     '- Themed surfaces (SurfaceBackground.draw: panels, cards, tab bar) get a faint paw-print pattern via DogDecor\n'
     '- GUI decorations are static (nothing follows the mouse) so panels stay easy to drag\n'
-    '- Main menu and screen backdrop repainted as a sunset dog park (dogui/gen_menu.py); DuskScene.draw adds slowly floating paw prints\n'
+    '- Main menu and loading-screen backdrop repainted as the night scene from the Doglover website: moon, stars, pines, faint paws (dogui/gen_night.py); DuskScene.draw adds slowly floating paw prints\n'
     '- HUD cards (HudChrome.card) get a warm amber trim and a paw badge\n'
     '  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)\n'
     '- New Visuals module "Dog Pack" (DogPackModule, added to BuiltinModuleProvider.createModules) turns on bundled resource packs,\n'
@@ -206,6 +207,13 @@ zout.writestr('NOTICE_doglover.txt', (
     '- Sus Chunk Finder (SusChunkFinderModule; calls added with ASM by dogui/Patch.java into the new class DogSusChunk) gets two\n'
     '  optional settings: "Dark Bark" plays a deep dog bark (vanilla big-wolf bark and growl, pitched down) when a new sus chunk is\n'
     '  found, and "Highlight Chunks" fills every flagged chunk completely, bottom of the world to build limit (colour adjustable)\n'
+    '- Doglover Sky (ASM edits by dogui/Patch.java): new "Galaxy" sky palette (deep indigo sky, violet and pink nebulae);\n'
+    '  SkyMesh.draw passes a copy of the model-view matrix to DynamicUniforms.writeTransform (it passed the live stack, which\n'
+    '  made the first-person hand and held item disappear while the sky was on); stars re-twinkle every 100 ms instead of 50 ms\n'
+    '- Anti Vanish (AntiVanishModule; calls added with ASM into the new class DogVanishFx) gets an optional "Screen Alert":\n'
+    '  the vanished player\'s character, drawn from their skin, runs across the screen with their name, and a dog barks\n'
+    '- Dog Pack: the dog idol totem is drawn at half size; part changes are applied together after 1.5 s (one resource reload)\n'
+    '- Menu backdrop veil lightened so the connecting / loading screens are not almost black\n'
     '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
