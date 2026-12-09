@@ -10,16 +10,19 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      # The jar is stored in two parts (browser uploads are limited in size); join them and check the hash.
-      - name: Join jar
+      # Each jar is stored in two parts (browser uploads are limited in size); join them and check the hash.
+      # doglover-client.jar is the Minecraft 26.2 build, doglover-client-26.3.jar the 26.3 build.
+      - name: Join jars
         shell: pwsh
         run: |
-          $a = [IO.File]::ReadAllBytes("release/doglover-client.jar.part1")
-          $b = [IO.File]::ReadAllBytes("release/doglover-client.jar.part2")
-          [IO.File]::WriteAllBytes("release/doglover-client.jar", $a + $b)
-          $want = (Get-Content release/doglover-client.jar.sha256 -Raw).Trim()
-          $got = (Get-FileHash release/doglover-client.jar -Algorithm SHA256).Hash.ToLower()
-          if ($got -ne $want) { throw "Joined jar hash $got does not match $want" }
+          foreach ($jar in 'doglover-client.jar', 'doglover-client-26.3.jar') {
+            $a = [IO.File]::ReadAllBytes("release/$jar.part1")
+            $b = [IO.File]::ReadAllBytes("release/$jar.part2")
+            [IO.File]::WriteAllBytes("release/$jar", $a + $b)
+            $want = (Get-Content "release/$jar.sha256" -Raw).Trim()
+            $got = (Get-FileHash "release/$jar" -Algorithm SHA256).Hash.ToLower()
+            if ($got -ne $want) { throw "Joined $jar hash $got does not match $want" }
+          }
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,3 +38,4 @@ jobs:
             dist/Doglover-Launcher.exe
             dist/Doglover-Installer.exe
             release/doglover-client.jar
+            release/doglover-client-26.3.jar
