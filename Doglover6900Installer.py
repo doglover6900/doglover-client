@@ -20,10 +20,11 @@ MC_VERSION = "26.2"
 # Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
 SPECTRE_URL = "https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar"
 SPECTRE_FILE = "doglover-client-0.9.24+mc26.2.jar"
-MODRINTH = [
-    ("Fabric API", "fabric-api", "0.160.0", "fabric-api-"),
-    ("Simple Voice Chat", "simple-voice-chat", "2.6.24", "voicechat-fabric-"),
-]
+# True = also install Simple Voice Chat; False = no Voice Chat (an old copy is moved to the backup folder).
+WITH_VOICE_CHAT = True
+MODRINTH = [("Fabric API", "fabric-api", "0.160.0", "fabric-api-")]
+if WITH_VOICE_CHAT:
+    MODRINTH.append(("Simple Voice Chat", "simple-voice-chat", "2.6.24", "voicechat-fabric-"))
 UA = "Doglover6900Installer/1.0"
 
 
@@ -103,7 +104,7 @@ def main():
     print(" Doglover Client 0.9.24 | Minecraft %s | Fabric" % MC_VERSION)
     print("=" * 56)
     print("\nThis will:")
-    print("  - download Fabric API and Simple Voice Chat from Modrinth")
+    print("  - download " + " and ".join(m[0] for m in MODRINTH) + " from Modrinth")
     print("  - add Doglover Client 0.9.24")
     print("  - copy all three jars into: " + mods)
     print("  - move older copies of these mods into a backup folder\n")
@@ -145,7 +146,7 @@ def main():
         staged.append(SPECTRE_FILE)
         print("  OK " + SPECTRE_FILE)
 
-        prefixes = [p for *_x, p in MODRINTH] + ["spectre-", "doglover-client-"]
+        prefixes = ["fabric-api-", "voicechat-fabric-", "spectre-", "doglover-client-"]
         backup = os.path.join(mods, "_old_" + time.strftime("%Y%m%d-%H%M%S"))
         for jar in glob.glob(os.path.join(mods, "*.jar")):
             if os.path.basename(jar).startswith(tuple(prefixes)):

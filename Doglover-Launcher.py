@@ -16,7 +16,11 @@ PROFILE_NAME = "Doglover Client"
 # Direct link to the Doglover Client jar (latest GitHub release). Empty = pick a local jar.
 DOGLOVER_URL = "https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar"
 DOGLOVER_FILE = "doglover-client-0.9.24+mc26.2.jar"
-MODRINTH = [("Fabric API", "fabric-api", "0.160.0"), ("Simple Voice Chat", "simple-voice-chat", "2.6.24")]
+# True = also install Simple Voice Chat; False = no Voice Chat (an old copy is moved to the backup folder).
+WITH_VOICE_CHAT = True
+MODRINTH = [("Fabric API", "fabric-api", "0.160.0")]
+if WITH_VOICE_CHAT:
+    MODRINTH.append(("Simple Voice Chat", "simple-voice-chat", "2.6.24"))
 OLD_PREFIXES = ("fabric-api-", "voicechat-fabric-", "spectre-", "doglover-client-")
 UA = "DogloverLauncher/1.0"
 

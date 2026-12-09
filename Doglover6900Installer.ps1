@@ -1,6 +1,8 @@
 ﻿& {
 $ErrorActionPreference = 'Stop'
 $McVersion = '26.2'
+# $true = also install Simple Voice Chat; $false = no Voice Chat (an old copy is moved to the backup folder).
+$WithVoiceChat = $true
 # Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
 $SpectreUrl = 'https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar'
 $SpectreFile = 'doglover-client-0.9.24+mc26.2.jar'
@@ -16,7 +18,8 @@ Write-Host "Doglover Client 0.9.24 | Minecraft $McVersion | Fabric"
 Write-Host ''
 Write-Host 'This will:'
 Write-Host "  - set up Fabric for Minecraft $McVersion and add a 'Doglover Client' profile to the Minecraft Launcher"
-Write-Host "  - download Doglover Client, Fabric API and Simple Voice Chat into: $Mods"
+if ($WithVoiceChat) { Write-Host "  - download Doglover Client, Fabric API and Simple Voice Chat into: $Mods" }
+else { Write-Host "  - download Doglover Client and Fabric API (no Voice Chat) into: $Mods" }
 Write-Host '  - move older copies of these mods into a backup folder'
 $ans = Read-Host 'Allow this installer to make changes to your Minecraft folder? (y/n)'
 if ($ans -notmatch '^(y|yes)$') { Write-Host 'Cancelled. Nothing was changed.'; return }
@@ -40,10 +43,8 @@ try {
   $fabricId = ($fabricJson | ConvertFrom-Json).id
   Write-Host "  OK $fabricId" -ForegroundColor Green
 
-  $projects = @(
-    @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = '0.160.0' },
-    @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = '2.6.24' }
-  )
+  $projects = @( @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = '0.160.0' } )
+  if ($WithVoiceChat) { $projects += @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = '2.6.24' } }
   foreach ($p in $projects) {
     Write-Host ("Downloading {0} {1}" -f $p.Label, $p.Want)
     $url = "https://api.modrinth.com/v2/project/$($p.Slug)/version?loaders=%5B%22fabric%22%5D&game_versions=%5B%22$McVersion%22%5D"
