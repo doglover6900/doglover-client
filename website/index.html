@@ -301,8 +301,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         </article>
         <article class="card dogcard">
           <div class="tags"><span class="tag new">New</span><span class="tag">World</span></div>
-          <h3>Sus Chunk bark</h3>
-          <p>Spectre's Sus Chunk Finder gets two new settings you can turn off. <b>Dark Bark</b> plays a deep dog bark when a new sus chunk is found. <b>Highlight Chunks</b> fills the whole chunk, from the bottom of the world to the build limit, in a color you pick. It works in 26.2 and 26.3.</p>
+          <h3>Sus Chunk squares</h3>
+          <p>Spectre's Sus Chunk Finder has a new look: every sus chunk shows as a flat, see-through square you can see through the ground, a few blocks below you. Strong finds are red, weaker ones purple to blue. Change the alpha, the height or pick one colour. It comes set up with Simulation Distance 4, Sensitivity 1 and the kelp, vine and bee-nest clues off, and <b>Dark Bark</b> plays a deep dog bark when a new sus chunk is found. It works in 26.2 and 26.3.</p>
         </article>
         <article class="card dogcard">
           <div class="tags"><span class="tag new">New</span><span class="tag">Render</span></div>
@@ -419,9 +419,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="hash">
         <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog11):</span>
         <span>Minecraft 26.2, <b>doglover-client.jar</b>:</span>
-        <code>e3dec28ac124b49f787add0434c6df856fb69a9b7f2a73192fdc7f52b430dc7e</code>
+        <code>a52cce2987c6d07aba5c94418e7a3315a153e234079533bce4ad642f0fd87f30</code>
         <span>Minecraft 26.3, <b>doglover-client-26.3.jar</b>:</span>
-        <code>84af7f0a780ab9a8918bdd60047da58d5125f30dfa0ccf2ca67e9f4f810bd14d</code>
+        <code>203d4f6413c7d4c78b05d96268b549fe43de3f953de7fa08c907bad9bb12743a</code>
         <span>To check one, open PowerShell in the folder with the jar and run <code>(Get-FileHash .\doglover-client.jar).Hash</code> (use the file's own name). The letters should match (capitals don't matter). The current fingerprints are always in <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client.jar.sha256</a> and <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client-26.3.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client-26.3.jar.sha256</a>. The installers put the jar in your mods folder as <code>doglover-client-0.9.24+mc26.2.jar</code> or <code>doglover-client-0.9.24+mc26.3.jar</code>; the fingerprint is the same.</span>
       </div>
     </div>
@@ -1153,9 +1153,11 @@ Modified by doglover6900 on 2026-12-08. Changes:
   a collar-and-tag name tag, a dog-ear iron helmet and a brown dog bed
 - New Visuals module "Paw Trail" (PawTrailModule, added to BuiltinModuleProvider.createModules) leaves fading paw prints
   where you walk (client-side particles; texture assets/spectre/textures/particle/paw_print.png, painted by dogui/gen_dogpack.py)
-- Sus Chunk Finder (SusChunkFinderModule; calls added with ASM by dogui/Patch.java into the new class DogSusChunk) gets two
+- Sus Chunk Finder (SusChunkFinderModule; calls added with ASM by dogui/Patch.java into the new class DogSusChunk) gets
   optional settings: "Dark Bark" plays a deep dog bark (vanilla big-wolf bark and growl, pitched down) when a new sus chunk is
-  found, and "Highlight Chunks" fills every flagged chunk completely, bottom of the world to build limit (colour adjustable)
+  found, and "Chunk Squares" draws each flagged chunk as a flat, see-through 16x16 square shown through the ground, a few blocks
+  below you (or at your feet, or at sea level), red for the strongest finds through purple to blue for the weakest (alpha and
+  colour adjustable); new defaults: Simulation Distance 4, Sensitivity 1, kelp / vine / bee-nest clues off
 - Doglover Sky (ASM edits by dogui/Patch.java): new "Galaxy" sky palette (deep indigo sky, violet and pink nebulae);
   SkyMesh.draw passes a copy of the model-view matrix to DynamicUniforms.writeTransform (it passed the live stack, which
   made the first-person hand and held item disappear while the sky was on); stars re-twinkle every 100 ms instead of 50 ms
@@ -1445,7 +1447,7 @@ public class Patch {
         create.instructions.insertBefore(listOf, d);
         write(bn, out.resolve(bp));
 
-        // Sus Chunk Finder: Doglover's Dark Bark and Highlight Chunks options (net/spectre/client/module/DogSusChunk).
+        // Sus Chunk Finder: Doglover's Dark Bark, chunk squares and default settings (net/spectre/client/module/DogSusChunk).
         // init(this) at the end of the constructor adds the settings; tick(this, visible) and render(this, visible, event)
         // run first in onTick and onRender3D. "visible" is the module's map of flagged chunks.
         String sc = "net/spectre/client/module/impl/render/SusChunkFinderModule";
@@ -1581,7 +1583,7 @@ public class Patch {
         method(avn, "reportHidden", "(Ljava/util/UUID;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;I)V").instructions.insert(rh);
         write(avn, out.resolve(avm + ".class"));
         write(mn, out.resolve(skm + ".class"));
-        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card, SusChunkFinderModule (bark + chunk highlight), BuiltinModuleProvider.createModules (" + count + " -> " + (count + added.length) + " modules)");
+        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card, SusChunkFinderModule (bark + chunk squares), BuiltinModuleProvider.createModules (" + count + " -> " + (count + added.length) + " modules)");
     }
 }
 </script>
@@ -1792,9 +1794,11 @@ zout.writestr('NOTICE_doglover.txt', (
     '  a collar-and-tag name tag, a dog-ear iron helmet and a brown dog bed\n'
     '- New Visuals module "Paw Trail" (PawTrailModule, added to BuiltinModuleProvider.createModules) leaves fading paw prints\n'
     '  where you walk (client-side particles; texture assets/spectre/textures/particle/paw_print.png, painted by dogui/gen_dogpack.py)\n'
-    '- Sus Chunk Finder (SusChunkFinderModule; calls added with ASM by dogui/Patch.java into the new class DogSusChunk) gets two\n'
+    '- Sus Chunk Finder (SusChunkFinderModule; calls added with ASM by dogui/Patch.java into the new class DogSusChunk) gets\n'
     '  optional settings: "Dark Bark" plays a deep dog bark (vanilla big-wolf bark and growl, pitched down) when a new sus chunk is\n'
-    '  found, and "Highlight Chunks" fills every flagged chunk completely, bottom of the world to build limit (colour adjustable)\n'
+    '  found, and "Chunk Squares" draws each flagged chunk as a flat, see-through 16x16 square shown through the ground, a few blocks\n'
+    '  below you (or at your feet, or at sea level), red for the strongest finds through purple to blue for the weakest (alpha and\n'
+    '  colour adjustable); new defaults: Simulation Distance 4, Sensitivity 1, kelp / vine / bee-nest clues off\n'
     '- Doglover Sky (ASM edits by dogui/Patch.java): new "Galaxy" sky palette (deep indigo sky, violet and pink nebulae);\n'
     '  SkyMesh.draw passes a copy of the model-view matrix to DynamicUniforms.writeTransform (it passed the live stack, which\n'
     '  made the first-person hand and held item disappear while the sky was on); stars re-twinkle every 100 ms instead of 50 ms\n'
@@ -4616,8 +4620,10 @@ public final class PawTrailModule extends ClientModule {
 // dogui/Patch.java makes SusChunkFinderModule call init() at the end of its constructor, tick() at the start of
 // onTick and render() at the start of onRender3D, passing its map of flagged chunks ("visible").
 //  - "Dark Bark": plays a deep dog bark when a newly flagged chunk shows up (optional).
-//  - "Highlight Chunks": fills every flagged chunk completely, the whole 16x16 column from the bottom of the
-//    world to the build limit, with outlined edges (optional, colour adjustable).
+//  - "Chunk Squares": draws every flagged chunk as a flat, see-through 16x16 square, red for the strongest
+//    finds shading through purple to blue for the weakest (or one colour you pick), drawn through the ground.
+//    The square follows you a few blocks below your feet (or sits at your feet, or at sea level).
+//  - Default settings: Simulation Distance 4, Sensitivity 1; kelp, vine and bee-nest clues off.
 // This class lives in net.spectre.client.module so it can use ClientModule's protected addSetting.
 package net.spectre.client.module;
 
@@ -4633,21 +4639,29 @@ import net.minecraft.gizmos.Gizmos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.spectre.client.event.impl.Render3DEvent;
 import net.spectre.client.module.setting.BooleanSetting;
 import net.spectre.client.module.setting.ColorSetting;
+import net.spectre.client.module.setting.ModeSetting;
+import net.spectre.client.module.setting.NumberSetting;
+import net.spectre.client.module.setting.Setting;
 
 public final class DogSusChunk {
     private static final SoundEvent BARK = SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("entity.wolf_big.ambient"));
     private static final SoundEvent GROWL = SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("entity.wolf_big.growl"));
     private static final long BARK_GAP_MS = 1500;
+    private static final int STRONG = 0xFF2A2A, MID = 0xB34DFF, WEAK = 0x2E6BFF;
 
     private static BooleanSetting bark;
-    private static BooleanSetting highlight;
+    private static BooleanSetting squares;
+    private static ModeSetting height;
+    private static BooleanSetting byStrength;
     private static ColorSetting color;
+    private static NumberSetting alpha;
 
     private static final LongOpenHashSet known = new LongOpenHashSet();
     private static ClientLevel lastLevel;
@@ -4656,10 +4670,28 @@ public final class DogSusChunk {
     private DogSusChunk() {}
 
     public static void init(ClientModule module) {
+        // default settings (before the module's defaults are captured, so a saved config still wins)
+        for (Setting s : module.settings()) {
+            String id = s.id();
+            if (id == null) continue;
+            if (s instanceof NumberSetting n) {
+                if (id.equals("spread-radius")) n.set(4.0F);
+                else if (id.equals("packet-sensitivity")) n.set(1.0F);
+            } else if (s instanceof BooleanSetting b) {
+                if (id.equals("clue-kelp") || id.equals("clue-vines") || id.equals("clue-bees")) b.set(false);
+            }
+        }
         bark = module.addSetting("dog-bark", new BooleanSetting("Dark Bark", true));
-        highlight = module.addSetting("dog-highlight", new BooleanSetting("Highlight Chunks", true));
-        color = module.addSetting("dog-highlight-color", new ColorSetting("Chunk Color", 0x55FF7A2E));
-        color.visibleWhen(() -> highlight.get());
+        squares = module.addSetting("dog-squares", new BooleanSetting("Chunk Squares", true));
+        height = module.addSetting("dog-square-height", new ModeSetting("Square Height", "Below Me", "Below Me", "At My Feet", "Sea Level"));
+        alpha = module.addSetting("dog-square-alpha", new NumberSetting("Alpha", 80.0F, 10.0F, 255.0F));
+        alpha.step(1.0F);
+        byStrength = module.addSetting("dog-square-strength", new BooleanSetting("Color By Strength", true));
+        color = module.addSetting("dog-square-color", new ColorSetting("Square Color", 0xFFFF2A2A));
+        height.visibleWhen(() -> squares.get());
+        alpha.visibleWhen(() -> squares.get());
+        byStrength.visibleWhen(() -> squares.get());
+        color.visibleWhen(() -> squares.get() && !byStrength.get());
     }
 
     public static void tick(ClientModule module, Long2IntOpenHashMap visible) {
@@ -4683,29 +4715,47 @@ public final class DogSusChunk {
         }
     }
 
+    private static int mix(int a, int b, float t) {
+        return ARGB.color(0, Mth.lerpInt(t, (a >> 16) & 255, (b >> 16) & 255),
+                Mth.lerpInt(t, (a >> 8) & 255, (b >> 8) & 255), Mth.lerpInt(t, a & 255, b & 255));
+    }
+
     public static void render(ClientModule module, Long2IntOpenHashMap visible, Render3DEvent event) {
-        if (highlight == null || !highlight.get() || visible == null || visible.isEmpty()) return;
+        if (squares == null || !squares.get() || visible == null || visible.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
         if (level == null || mc.player == null) return;
-        int argb = color.argb();
-        int fill = ARGB.color(Math.max(24, Math.min(160, ARGB.alpha(argb))), argb);
-        int stroke = ARGB.color(230, argb);
-        GizmoStyle style = GizmoStyle.strokeAndFill(stroke, 2.0F, fill);
         Vec3 eye = mc.gameRenderer.mainCamera().position();
         double range = (mc.options.getEffectiveRenderDistance() + 1) * 16.0;
-        int minY = level.getMinY();
-        int maxY = level.getMaxY() + 1;
+        double feet = Math.floor(mc.player.getY());
+        double y = height.is("Sea Level") ? level.getSeaLevel() - 0.98 : height.is("At My Feet") ? feet - 0.98 : feet - 6.0;
+        int a = Mth.clamp(Math.round(alpha.get()), 10, 255);
+        int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
+        if (byStrength.get()) {
+            for (Long2IntMap.Entry e : visible.long2IntEntrySet()) {
+                min = Math.min(min, e.getIntValue());
+                max = Math.max(max, e.getIntValue());
+            }
+        }
+        int pick = color.argb();
         for (Long2IntMap.Entry e : visible.long2IntEntrySet()) {
             long key = e.getLongKey();
             int x0 = ChunkPos.getX(key) << 4;
             int z0 = ChunkPos.getZ(key) << 4;
             double dx = x0 + 8 - eye.x, dz = z0 + 8 - eye.z;
             if (dx * dx + dz * dz > range * range) continue;
-            // the whole chunk: bottom of the world to the build limit
-            AABB box = new AABB(x0, minY, z0, x0 + 16, maxY, z0 + 16);
+            // a flat square over the whole chunk, a few pixels thick
+            AABB box = new AABB(x0, y, z0, x0 + 16, y + 0.06, z0 + 16);
             if (event.frustum != null && !event.frustum.isVisible(box)) continue;
-            Gizmos.cuboid(box, style);
+            int rgb;
+            if (byStrength.get()) {
+                float t = max > min ? (e.getIntValue() - min) / (float) (max - min) : 1.0F;
+                rgb = t < 0.5F ? mix(WEAK, MID, t * 2.0F) : mix(MID, STRONG, (t - 0.5F) * 2.0F);
+            } else {
+                rgb = pick & 0xFFFFFF;
+            }
+            // drawn on top of the world, so the squares show through the ground like a map overlay
+            Gizmos.cuboid(box, GizmoStyle.strokeAndFill(ARGB.color(Math.min(255, a + 120), rgb), 1.5F, ARGB.color(a, rgb))).setAlwaysOnTop();
         }
     }
 }
@@ -5706,7 +5756,7 @@ if __name__ == "__main__":
     "Aim Assist":"Smoothly nudges your aim toward nearby targets.","Kill Aura":"Attacks targets around you automatically.","Triggerbot":"Attacks the moment your crosshair is on a target.","Auto Clicker":"Clicks for you at a rate you set.","Hand Aura":"Hits targets that come within reach.","Crystal Aura":"Places and breaks end crystals around a target.","Crystal Optimizer":"Tightens end crystal break timing.","Crystal Macro":"Runs a crystal combat sequence from one keybind.","Single Anchor Macro":"Runs a respawn anchor sequence from one keybind.","Shield Breaker":"Swaps to an axe to knock down shields.","Mace":"Helps time and swap for mace attacks.","W-Tap Recode":"Resets your sprint between hits for extra knockback.","Spear Lunge":"Assists spear lunge attacks.","Trident Boost":"Boosts riptide trident launches.","Trident Util":"Small helpers for using tridents.","Riptide":"Helps with riptide movement and item swaps.","Auto Inv Totem":"Moves a totem into your offhand from your inventory.","Hover Totem":"Refills totems while your cursor hovers the inventory.","Elytra Swap":"Swaps between your chestplate and elytra.",
     "Fly":"Lets you fly freely.","Elytra Fly":"Controls elytra flight with several modes.","Speed":"Raises how fast you move.","Entity Speed":"Raises the speed of the mount you ride.","Sprint":"Keeps you sprinting.","Sneak":"Controls when you sneak.","Spider":"Climb walls like a spider.","Jesus":"Walk across water and lava.","Air Stuck":"Hold your position in mid-air.","Boat Fly":"Lets a boat fly.","Boat Noclip":"Lets a boat pass through blocks.","Click TP":"Teleports you to the block you click.","Auto Walk":"Walks forward for you.","Auto Jump":"Jumps for you.","No Jump Delay":"Removes the pause between jumps.","Freecam":"Detaches the camera from your body.","Freelook":"Look around without turning your player.","Entity Control":"Steer rideable mounts.","Donut No Fall":"Cancels fall damage on DonutSMP.",
     "ESP":"Outlines entities through walls.","Dog Pack":"Switches on dog textures part by part: paw hearts, bone hunger, an optional paw crosshair, tennis balls, a dog totem and more.","Paw Trail":"Leaves fading paw prints where you walk.","Block ESP":"Highlights chosen blocks through walls.","Storage ESP":"Highlights chests and other containers.","Item ESP":"Highlights dropped items.","Hole ESP":"Shows safe holes in the ground.","Light ESP":"Shows light levels on the ground.","Target ESP":"Marks the target you are fighting.","Shader ESP":"Outlines with a shader for a soft glow.","Tracers":"Draws lines from you to entities.","Nametags":"Bigger, clearer nametags with extra info.","Xray":"Hides common blocks so ore stands out.","Fullbright":"Makes dark places fully visible.","Zoom":"Zooms your view in.","Time Changer":"Sets the time of day you see.","Atmosphere":"Doglover Sky: custom skies with stars, nebulae and auroras, including the new Galaxy palette.","Motion Blur":"Adds motion blur when you turn or move.","Color Grading":"Adjusts the colors of the whole screen.","Custom Crosshair":"Draws a crosshair in your own style.","Custom FOV":"Sets your field of view.","Custom Glint":"Recolors the enchantment glint.","Hit Particles":"Adds particles when you land a hit.","Jump Circles":"Draws rings where you jump.","Trajectories":"Shows where thrown items will land.","Pearl Trajectory":"Shows where an ender pearl will land.","Swing Animation":"Changes how your swing looks.","Slow Swing":"Slows down your swing animation.","Block Overlay":"Restyles the outline on the block you look at.","No Render":"Turns off effects that clutter the screen.","Hands":"Restyles your hands in first person.","HUD":"On-screen display for modules and info.",
-    "Netherite Finder":"Scans for likely netherite locations.","Chunk Scanner":"Scans loaded chunks for what you pick.","Sus Chunk Finder":"Flags chunks that look unnatural, with an optional dark bark and a full-chunk highlight.","Prime Chunk Finder":"Finds chunks that match a pattern you set.","Region Map":"Shows a map of nearby regions.","Hive Map":"Shows a map view of the area around you.","Radar":"Shows nearby players on a small radar.","Builder":"Helps place blocks in patterns.","Coord Snapper":"Snaps your position to block coordinates.",
+    "Netherite Finder":"Scans for likely netherite locations.","Chunk Scanner":"Scans loaded chunks for what you pick.","Sus Chunk Finder":"Flags chunks that look unnatural and shows them as see-through squares, with an optional dark bark.","Prime Chunk Finder":"Finds chunks that match a pattern you set.","Region Map":"Shows a map of nearby regions.","Hive Map":"Shows a map view of the area around you.","Radar":"Shows nearby players on a small radar.","Builder":"Helps place blocks in patterns.","Coord Snapper":"Snaps your position to block coordinates.",
     "Spawner Drop":"Handles spawner drops on supported servers. Works on shoresmp.net, coming soon for DonutSMP.","Larp Blocks":"Block-focused module new in 0.9.24.","Spawner Notifier":"Alerts you when a spawner is nearby.","Spawner Nametags":"Labels spawners with nametags.","Spawner Protect":"Protects your spawners.","Auto Eat":"Eats when you get hungry.","Auto Reconnect":"Reconnects after a disconnect.","Auto Relog":"Logs you back in automatically.","Auto Replenish":"Refills your hotbar from your inventory.","Chat Macro":"Sends saved chat messages from a keybind.","Spam":"Sends repeated chat messages.","Name Protect":"Hides your name on screen.","Staff List":"Shows which staff are online.","Anti Vanish":"Reveals vanished players, and runs their character across your screen when it catches one.","Anti Trap":"Helps you avoid traps.","Friend Guard":"Stops you from hitting friends.","Player Detection":"Alerts you when a player comes close.","Weather Notifier":"Tells you when the weather changes.","Low Health Warning":"Warns you when your health is low.","Fast XP":"Speeds up experience use.","Speed Mine":"Mines blocks faster.","Legit Auto Tool":"Picks the best tool for the block.","Skin Change":"Changes your skin on your own screen.","Spotify HUD":"Shows your current song on screen.","Hotkeys":"Binds keys to modules.","Performance":"Options to keep your frame rate up."
   };
   var KIND = {
@@ -6015,7 +6065,7 @@ if __name__ == "__main__":
 
 <script>
 (function () {
-  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches both jars to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line, including the 26.3 port."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}, {"path": "jar-tools/port/port.ps1", "about": "Turns the 26.2 jar into the 26.3 jar: renames, fixes, then checks every Minecraft reference."}, {"path": "jar-tools/port/mc26.3.map", "about": "Classes Minecraft 26.3 moved or renamed, and the fabric.mod.json version changes."}, {"path": "jar-tools/port/mc26.3.fixes", "about": "Every code change for 26.3, one rule per line, including the features turned off."}, {"path": "jar-tools/port/Fix.java", "about": "Applies the 26.3 fixes to the compiled classes."}, {"path": "jar-tools/port/Remap.java", "about": "Applies the 26.3 renames."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/ImGuiImplSdl.java", "about": "New for 26.3: feeds keyboard, mouse and screen size to the client's menus (26.3 dropped GLFW for SDL3)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Compat.java", "about": "New for 26.3: small helpers for methods Minecraft 26.3 changed (input, swing, rendering)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/GlfwShim.java", "about": "New for 26.3: answers the client's old GLFW calls (key and mouse state) using 26.3's input."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Keys.java", "about": "New for 26.3: key code tables between GLFW, SDL and the menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatKeyboardMixin.java", "about": "New for 26.3: passes key presses and typing to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatMouseMixin.java", "about": "New for 26.3: passes clicks, scrolling and the cursor to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatWindowMixin.java", "about": "New for 26.3: puts the paw icon on the game window (26.3 sets icons through SDL)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatShotMixin.java", "about": "Test builds only: saves a screenshot for automated checks. Does nothing in normal play."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogPackModule.java", "about": "New code added to the client: the Dog Pack module, which switches each bundled dog texture pack part on and off."}, {"path": "jar-tools/dogui/gen_dogpack.py", "about": "Paints the Dog Pack textures, one small pack per part (paws, bones, paw crosshair, tennis balls, dog totem, bone bow, dog bed, dog sun...)."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/PawTrailModule.java", "about": "New code added to the client: the Paw Trail module, which leaves fading paw prints where you walk."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogSusChunk.java", "about": "New code added to the client: the Dark Bark and Highlight Chunks settings for Spectre's Sus Chunk Finder."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogVanishFx.java", "about": "New code added to the client: the Anti Vanish screen alert that runs the vanished player's character across your screen."}, {"path": "jar-tools/dogui/gen_night.py", "about": "Paints the main menu and loading-screen backdrop: the night scene from this website (moon, stars, pines and paws)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/SkyPass.java", "about": "26.3 only: lets Doglover Sky draw inside Minecraft 26.3's single sky render pass."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatSkyMixin.java", "about": "26.3 only: hooks SkyPass into the sky renderer and Doglover Sky's meshes."}];
+  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches both jars to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line, including the 26.3 port."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}, {"path": "jar-tools/port/port.ps1", "about": "Turns the 26.2 jar into the 26.3 jar: renames, fixes, then checks every Minecraft reference."}, {"path": "jar-tools/port/mc26.3.map", "about": "Classes Minecraft 26.3 moved or renamed, and the fabric.mod.json version changes."}, {"path": "jar-tools/port/mc26.3.fixes", "about": "Every code change for 26.3, one rule per line, including the features turned off."}, {"path": "jar-tools/port/Fix.java", "about": "Applies the 26.3 fixes to the compiled classes."}, {"path": "jar-tools/port/Remap.java", "about": "Applies the 26.3 renames."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/ImGuiImplSdl.java", "about": "New for 26.3: feeds keyboard, mouse and screen size to the client's menus (26.3 dropped GLFW for SDL3)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Compat.java", "about": "New for 26.3: small helpers for methods Minecraft 26.3 changed (input, swing, rendering)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/GlfwShim.java", "about": "New for 26.3: answers the client's old GLFW calls (key and mouse state) using 26.3's input."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Keys.java", "about": "New for 26.3: key code tables between GLFW, SDL and the menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatKeyboardMixin.java", "about": "New for 26.3: passes key presses and typing to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatMouseMixin.java", "about": "New for 26.3: passes clicks, scrolling and the cursor to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatWindowMixin.java", "about": "New for 26.3: puts the paw icon on the game window (26.3 sets icons through SDL)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatShotMixin.java", "about": "Test builds only: saves a screenshot for automated checks. Does nothing in normal play."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogPackModule.java", "about": "New code added to the client: the Dog Pack module, which switches each bundled dog texture pack part on and off."}, {"path": "jar-tools/dogui/gen_dogpack.py", "about": "Paints the Dog Pack textures, one small pack per part (paws, bones, paw crosshair, tennis balls, dog totem, bone bow, dog bed, dog sun...)."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/PawTrailModule.java", "about": "New code added to the client: the Paw Trail module, which leaves fading paw prints where you walk."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogSusChunk.java", "about": "New code added to the client: the Sus Chunk Finder squares look, its default settings and the Dark Bark."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogVanishFx.java", "about": "New code added to the client: the Anti Vanish screen alert that runs the vanished player's character across your screen."}, {"path": "jar-tools/dogui/gen_night.py", "about": "Paints the main menu and loading-screen backdrop: the night scene from this website (moon, stars, pines and paws)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/SkyPass.java", "about": "26.3 only: lets Doglover Sky draw inside Minecraft 26.3's single sky render pass."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatSkyMixin.java", "about": "26.3 only: hooks SkyPass into the sky renderer and Doglover Sky's meshes."}];
   var RAW = "https://raw.githubusercontent.com/doglover6900/doglover-client/main/";
   var veil = document.getElementById("srcVeil"), pre = document.getElementById("srcCode"),
       info = document.getElementById("srcInfo"), raw = document.getElementById("srcRaw"),
