@@ -16,8 +16,9 @@ Remove-Item -Recurse -Force "$na\classes" -ErrorAction SilentlyContinue
 & "$jdk\java.exe" -cp "$asm;$work\patch" Patch $ox "$na\classes"; if ($LASTEXITCODE) { throw 'Patch failed' }
 Copy-Item "$work\decor\net" "$na\classes" -Recurse -Force
 & $py -I "$tools\dogui\gen_gui.py" $na | Out-Null
+& $py -I "$tools\dogui\gen_menu.py" $na | Out-Null; if ($LASTEXITCODE) { throw 'gen_menu failed' }
 $out = Join-Path (Split-Path (Split-Path $tools)) 'build\tmp.jar'
 & $py -I "$tools\patch.py" $Orig $out | Out-Null
-& "$jdk\java.exe" -cp "$asm;$work\patch" Verify $out net/spectre/client/gui/WorkspaceMascot.class net/spectre/client/gui/ClickGuiRenderer.class net/spectre/client/gui/SurfaceBackground.class net/spectre/client/gui/DogDecor.class
+& "$jdk\java.exe" -cp "$asm;$work\patch" Verify $out net/spectre/client/gui/WorkspaceMascot.class net/spectre/client/gui/ClickGuiRenderer.class net/spectre/client/gui/SurfaceBackground.class net/spectre/client/gui/DogDecor.class net/spectre/client/gui/mainmenu/DuskScene.class net/spectre/client/gui/HudChrome.class
 if ($LASTEXITCODE) { throw 'Verify failed' }
 "built $out ($((Get-Item $out).Length) bytes)"
