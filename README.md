@@ -10,7 +10,7 @@ Windows may warn about an unrecognized app. Choose *More info*, then *Run anyway
 
 Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "Doglover Client 26.3" profile (Fabric) to the official Minecraft launcher, and downloads Fabric API, Simple Voice Chat and the matching jar from this release. 26.2 goes into `.minecraft/mods`; 26.3 gets its own game folder, `.minecraft/doglover-26.3`, so both versions can stay installed. Older copies of these mods are moved into a backup folder first.
 
-**Dog Pack** turns on a built-in dog texture pack: paw hearts, a bone hunger bar, a paw crosshair, tennis-ball snowballs and ender pearls, a golden dog totem, bone sticks, dog biscuits and a smiling dog sun. Turn the module off and the normal textures come back. It works the same in 26.2 and 26.3.
+**Dog Pack** turns on a built-in dog texture pack: paw hearts, a bone hunger bar, tennis-ball snowballs and ender pearls, a golden dog totem, bone sticks, dog biscuits and a smiling dog sun. Turn the module off and the normal textures come back. It works the same in 26.2 and 26.3.
 
 The 26.3 build is a port of the 26.2 build with every feature and the same look. Features that Minecraft 26.3 broke were rewritten for it; [NOTICE.txt](NOTICE.txt) lists them.
 
