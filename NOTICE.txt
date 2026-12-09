@@ -8,5 +8,9 @@ Modified by doglover6900 on 2026-12-08. Changes:
 - Default theme changed to an amber accent with warm dark panels
 - Logo and window icons replaced with a paw; menu backdrop, menu scene layers and ghost mascots replaced with dog art
 - fabric.mod.json name, description and contributors updated
+- "SPECTRE" headings (loading screen, module workspace, HUD bar, HUD editor, map, main-menu emblem) and keybind names changed to Doglover
+- The animated ghost mascot (WorkspaceMascot.drawRig/drawSplash) now draws a dog image via the new class DogDecor
+- The module workspace (ClickGuiRenderer.renderWorkspaceFrame) draws a dog-park backdrop via DogDecor
+  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)
 The mod id, Java packages, config folder and share-code prefixes are unchanged.
 These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.
