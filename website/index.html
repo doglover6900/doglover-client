@@ -1,5 +1,6 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Doglover Client</title>
-<meta name="claude:search" content="Website for Doglover Client, a dog-themed Minecraft 26.2 Fabric client. Has a 'Not a rat' section where visitors can read the raw source code. Visitors try modules in an explorer that shows an animated dog-park scene for each one and lets them switch it on, read what is new, and follow step-by-step instructions to install it with or without Voice Chat. Sunset dog-park look with a big animated dog mascot, drifting paw prints and amber accents.">
+<meta name="claude:search" content="Website for Doglover Client, a dog-themed Minecraft 26.2 and 26.3 Fabric client. Has a 'Not a rat' section where visitors can read the raw source code. Visitors try modules in an explorer that shows an animated dog-park scene for each one and lets them switch it on, read what is new, and follow step-by-step instructions to install it with or without Voice Chat. Sunset dog-park look with a big animated dog mascot, drifting paw prints and amber accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
@@ -247,9 +248,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="hero">
     <div class="wrap">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Updated by doglover6900 · v0.9.24 · Minecraft 26.2</div>
+        <div class="eyebrow"><span class="dot"></span> Updated by doglover6900 · v0.9.24 · Minecraft 26.2 and 26.3</div>
         <h1>Doglover <em>Client</em></h1>
-        <p class="lede">Your best friend in Minecraft 26.2. Combat, movement, render and utility modules in one jar. Fetch it, drop it in with Fabric API and go play.</p>
+        <p class="lede">Your best friend in Minecraft 26.2 and 26.3. Combat, movement, render and utility modules in one jar. Fetch it, drop it in with Fabric API and go play.</p>
         <div class="cta">
           <button class="btn primary big" type="button" id="installBtn">Install Doglover Client</button>
           <a class="btn" href="#modules">Browse <span id="modCount">0</span> modules</a>
@@ -271,7 +272,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           </g>
         </svg>
         <figcaption class="facts">
-          <span>Minecraft 26.2</span><span>Fabric 0.19.3+</span><span>Java 25+</span><span>Client only</span>
+          <span>Minecraft 26.2 · 26.3</span><span>Fabric</span><span>Java 25+</span><span>Client only</span>
         </figcaption>
       </figure>
     </div>
@@ -338,30 +339,32 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap">
       <h2 class="h2">Install</h2>
       <p class="sub">The easiest way: copy one command, paste it into Windows PowerShell, and it sets up Fabric and the mods for you. Press the button for step-by-step help. Prefer to do it by hand? The steps are below.</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin:0 0 14px"><span class="small" style="color:var(--muted)">Which Minecraft version do you play? Both stay available.</span><div class="tabs" role="radiogroup" aria-label="Minecraft version"><button class="tab ver" role="radio" type="button" data-ver="26.2" aria-checked="true" aria-selected="true">Minecraft 26.2</button><button class="tab ver" role="radio" type="button" data-ver="26.3" aria-checked="false" aria-selected="false">Minecraft 26.3</button></div><p class="small ver263" hidden style="color:var(--muted);margin:0">The 26.3 build is new. A few features are not in it yet because Minecraft 26.3 changed how they work: seed ore prediction, in-game account switching, custom borderless fullscreen (26.3 has its own), the custom window icon, Vehicle Anti-Kick, Hand Aura, hiding the totem animation and falling blocks, swing speed, first-person hand tweaks, Time Changer and cloud colour. Everything else works like on 26.2.</p></div>
       <p><button class="btn primary" type="button" id="installBtn2">Show me how to install</button></p>
       <div class="install">
         <ol class="steps">
-          <li><div><b>Install Fabric Loader 0.19.3 or newer</b><span>Use the Fabric installer for Minecraft 26.2. Make sure the launcher uses Java 25 or newer.</span></div></li>
+          <li><div><b>Install Fabric Loader <span data-v="0.19.3|0.20.1">0.19.3</span> or newer</b><span>Use the Fabric installer for Minecraft <span data-v="26.2|26.3">26.2</span>. Make sure the launcher uses Java 25 or newer.</span></div></li>
           <li><div><b>Open your mods folder</b><span>Press <code>Win + R</code>, type <code>%appdata%\.minecraft\mods</code> and press Enter. Create the folder if it's missing.</span></div></li>
-          <li><div><b>Copy in the three jars</b><span>Fabric API, the client jar and, if you want proximity chat, Simple Voice Chat.</span></div></li>
-          <li><div><b>Launch the Fabric 26.2 profile</b><span>Doglover Client loads on the client. Check the module list in game to confirm.</span></div></li>
+          <li><div><b>Copy in the three jars</b><span>Fabric API, the client jar and, if you want proximity chat, Simple Voice Chat. Keep only one Minecraft version's jars in a mods folder.</span></div></li>
+          <li><div><b>Launch the Fabric <span data-v="26.2|26.3">26.2</span> profile</b><span>Doglover Client loads on the client. Check the module list in game to confirm.</span></div></li>
         </ol>
         <div>
           <div class="files">
             <div class="file">
               <div class="top"><strong>Doglover Client</strong><span class="tag new">Required</span></div>
-              <span class="name">doglover-client-0.9.24+mc26.2.jar</span>
+              <span class="name" data-v="doglover-client-0.9.24+mc26.2.jar|doglover-client-0.9.24+mc26.3.jar">doglover-client-0.9.24+mc26.2.jar</span>
+              <a class="link" data-href="doglover-client.jar|doglover-client-26.3.jar" href="https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar">Download from GitHub</a>
               <span class="note">Client only. Don't put it on a server.</span>
             </div>
             <div class="file">
               <div class="top"><strong>Fabric API</strong><span class="tag new">Required</span></div>
-              <span class="name">fabric-api-0.160.0+26.2.jar</span>
-              <span class="note">The client needs 0.155.2 or newer.</span>
+              <span class="name" data-v="fabric-api-0.160.0+26.2.jar|fabric-api-0.169.0+26.3.jar">fabric-api-0.160.0+26.2.jar</span>
+              <span class="note">The client needs <span data-v="0.155.2|0.169.0">0.155.2</span> or newer.</span>
               <a class="link" href="https://modrinth.com/mod/fabric-api/versions" target="_blank" rel="noopener">Fabric API on Modrinth</a>
             </div>
             <div class="file">
               <div class="top"><strong>Simple Voice Chat</strong><span class="tag">Optional</span></div>
-              <span class="name">voicechat-fabric-2.6.24+26.2.jar</span>
+              <span class="name" data-v="voicechat-fabric-2.6.24+26.2.jar|voicechat-fabric-2.6.27+26.3.jar">voicechat-fabric-2.6.24+26.2.jar</span>
               <span class="note">Only works on servers that also run Voice Chat.</span>
               <a class="link" href="https://modrinth.com/plugin/simple-voice-chat/versions" target="_blank" rel="noopener">Simple Voice Chat on Modrinth</a>
             </div>
@@ -379,18 +382,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <p class="sub">A rat is a mod that secretly steals your Minecraft account or files. Doglover Client is open source, so you don't have to take our word for it: every line of the installer, the launcher and the Doglover changes is public. Press the button and read it.</p>
       <div class="trust-grid">
         <article class="card trust-card"><h3>Never asks for your password</h3><p>You sign in with the official Minecraft Launcher, like always. The installer, the launcher app and the client never ask for your Microsoft login.</p></article>
-        <article class="card trust-card"><h3>Open source, GPL-3.0</h3><p>Built on Spectre by cody-raves. The Doglover changes are the dog look: pictures, names and menu drawing. NOTICE.txt lists each one.</p></article>
+        <article class="card trust-card"><h3>Open source, GPL-3.0</h3><p>Built on Spectre by cody-raves. The Doglover changes are the dog look: pictures, names and menu drawing, plus the 26.3 port. NOTICE.txt lists each one.</p></article>
         <article class="card trust-card"><h3>Built in public</h3><p>The installer and launcher .exe files are built by GitHub Actions straight from the public code on every release, not on someone's PC.</p></article>
-        <article class="card trust-card"><h3>Check your download</h3><p>Each release publishes the jar's SHA-256 fingerprint. If your file's fingerprint matches, it's the exact file from GitHub, untouched.</p></article>
+        <article class="card trust-card"><h3>Check your download</h3><p>Each release publishes each jar's SHA-256 fingerprint. If your file's fingerprint matches, it's the exact file from GitHub, untouched.</p></article>
       </div>
       <div class="trust-actions">
         <button class="btn primary" type="button" id="srcBtn">Check the code</button>
         <a class="btn" href="https://github.com/doglover6900/doglover-client" target="_blank" rel="noopener">Open on GitHub</a>
       </div>
       <div class="hash">
-        <span>SHA-256 of <b>doglover-client.jar</b> in the latest release (v0.9.24-dog4):</span>
+        <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog5):</span>
+        <span>Minecraft 26.2, <b>doglover-client.jar</b>:</span>
         <code>ee5163cddf1890c5e5ad6334ac4ef3014fd70c6c7bd3444f0a9f151f0866ea89</code>
-        <span>To check it, open PowerShell in the folder with the jar and run <code>(Get-FileHash .\doglover-client.jar).Hash</code>. The letters should match (capitals don't matter). The current fingerprint is always in <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client.jar.sha256</a>.</span>
+        <span>Minecraft 26.3, <b>doglover-client-26.3.jar</b>:</span>
+        <code>ddc56a649500136d98dcb62b810c0e1061ca6365f3fec4a21501deafb80de244</code>
+        <span>To check one, open PowerShell in the folder with the jar and run <code>(Get-FileHash .\doglover-client.jar).Hash</code> (use the file's own name). The letters should match (capitals don't matter). The current fingerprints are always in <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client.jar.sha256</a> and <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client-26.3.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client-26.3.jar.sha256</a>. The installers put the jar in your mods folder as <code>doglover-client-0.9.24+mc26.2.jar</code> or <code>doglover-client-0.9.24+mc26.3.jar</code>; the fingerprint is the same.</span>
       </div>
     </div>
   </section>
@@ -400,7 +406,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap credits">
     <p class="credit-big">Doglover Client, updated by <em>doglover6900</em></p>
     <p class="credit-line">Credits to <b>doglover6900</b> for the updates, the website and the installer.</p>
-    <p class="small" style="color:var(--muted)">Built on Spectre by cody-raves, licensed GPL-3.0. Source, license and the list of changes are on <a href="https://github.com/doglover6900/doglover-client" target="_blank" rel="noopener" style="color:var(--accent)">GitHub</a>. Made for Minecraft 26.2 on Fabric. Not affiliated with Mojang or Microsoft.</p>
+    <p class="small" style="color:var(--muted)">Built on Spectre by cody-raves, licensed GPL-3.0. Source, license and the list of changes are on <a href="https://github.com/doglover6900/doglover-client" target="_blank" rel="noopener" style="color:var(--accent)">GitHub</a>. Made for Minecraft 26.2 and 26.3 on Fabric. Not affiliated with Mojang or Microsoft.</p>
   </div>
 </footer>
 
@@ -415,6 +421,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <button class="tab" role="tab" type="button" id="tabApp" aria-selected="false">App with buttons</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:6px">
+      <span class="small" style="color:var(--muted)">Minecraft version:</span>
+      <div class="tabs" role="radiogroup" aria-label="Minecraft version"><button class="tab ver" role="radio" type="button" data-ver="26.2" aria-checked="true" aria-selected="true">Minecraft 26.2</button><button class="tab ver" role="radio" type="button" data-ver="26.3" aria-checked="false" aria-selected="false">Minecraft 26.3</button></div>
+      <p class="small ver263" hidden style="color:var(--muted);margin:0">The 26.3 build is new. A few features are not in it yet because Minecraft 26.3 changed how they work: seed ore prediction, in-game account switching, custom borderless fullscreen (26.3 has its own), the custom window icon, Vehicle Anti-Kick, Hand Aura, hiding the totem animation and falling blocks, swing speed, first-person hand tweaks, Time Changer and cloud colour. Everything else works like on 26.2.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
       <span class="small" style="color:var(--muted)">Voice Chat (proximity voice on servers that support it):</span>
       <div class="tabs" role="radiogroup" aria-label="Voice Chat">
         <button class="tab" role="radio" type="button" id="vcOn" aria-checked="true" aria-selected="true">With Voice Chat</button>
@@ -427,7 +438,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <li><div><b>Paste the command</b><span>Right-click inside the window (or press <code>Ctrl + V</code>). If a box says the text has several lines, click <b style="display:inline">Paste anyway</b>. Then press <code>Enter</code>.</span></div></li>
       <li><div><b>Type y and press Enter</b><span>It asks "Allow this installer to make changes to your Minecraft folder?" Type <code>y</code> and press <code>Enter</code>.</span></div></li>
       <li><div><b>Wait for "Done!"</b><span>It sets up Fabric, then downloads Doglover Client, Fabric API and (if you picked it) Voice Chat. That takes about a minute. Then you can close the window.</span></div></li>
-      <li><div><b>Play</b><span>Open the Minecraft Launcher. In the list next to the green <b style="display:inline">Play</b> button, pick <b style="display:inline">Doglover Client</b>, then press Play. If the launcher was already open, close it and open it again first.</span></div></li>
+      <li><div><b>Play</b><span>Open the Minecraft Launcher. In the list next to the green <b style="display:inline">Play</b> button, pick <b style="display:inline">Doglover Client <span data-v="26.2|26.3">26.2</span></b>, then press Play. If the launcher was already open, close it and open it again first.</span></div></li>
     </ol>
     <ol class="steps" id="stepsPy" hidden>
       <li><div><b>Copy the installer</b><span>Press the button below.</span></div></li>
@@ -437,7 +448,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <ol class="steps" id="stepsApp" hidden>
       <li><div><b>Copy the app</b><span>Press the button below. It copies <code>Doglover-Launcher.py</code>, a small window with Install and Play buttons.</span></div></li>
       <li><div><b>Save it as a file</b><span>Paste into Notepad and save as <code>Doglover-Launcher.py</code> (Save as type: All files). Needs <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="color:var(--accent)">Python 3.8 or newer</a>.</span></div></li>
-      <li><div><b>Open it and press Install</b><span>Double-click the file. Install adds a "Doglover Client" profile to the Minecraft launcher and downloads the mods. Press Play to open the launcher.</span></div></li>
+      <li><div><b>Open it and press Install</b><span>Double-click the file. Pick your Minecraft version, then press Install. It adds a "Doglover Client" profile for that version to the Minecraft launcher and downloads the mods. Press Play to open the launcher.</span></div></li>
     </ol>
     <div class="actions">
       <button class="btn primary" type="button" id="copy">Copy installer</button>
@@ -458,7 +469,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <button class="btn x" type="button" id="srcClose" aria-label="Close">Close</button>
     <h2 id="srcTitle">Check the code</h2>
     <p class="small" style="color:var(--muted);margin:0">This is the raw code, exactly as it is on GitHub. Pick a file to read it, copy it, or open the raw file.</p>
-    <div class="srcfiles" role="tablist"><button class="tab" type="button" data-i="0" aria-selected="true">Installer (PowerShell)</button><button class="tab" type="button" data-i="1" aria-selected="false">Installer (Python)</button><button class="tab" type="button" data-i="2" aria-selected="false">Launcher app</button><button class="tab" type="button" data-i="3" aria-selected="false">Release build</button><button class="tab" type="button" data-i="4" aria-selected="false">Change list</button><button class="tab" type="button" data-i="5" aria-selected="false">DogDecor.java</button><button class="tab" type="button" data-i="6" aria-selected="false">Patch.java</button><button class="tab" type="button" data-i="7" aria-selected="false">patch.py</button><button class="tab" type="button" data-i="8" aria-selected="false">gen_menu.py</button><button class="tab" type="button" data-i="9" aria-selected="false">gen_gui.py</button><button class="tab" type="button" data-i="10" aria-selected="false">gen.py</button><button class="tab" type="button" data-i="11" aria-selected="false">build.ps1</button><button class="tab" type="button" data-i="12" aria-selected="false">Verify.java</button></div>
+    <div class="srcfiles" role="tablist"><button class="tab" type="button" data-i="0" aria-selected="true">Installer (PowerShell)</button><button class="tab" type="button" data-i="1" aria-selected="false">Installer (Python)</button><button class="tab" type="button" data-i="2" aria-selected="false">Launcher app</button><button class="tab" type="button" data-i="3" aria-selected="false">Release build</button><button class="tab" type="button" data-i="4" aria-selected="false">Change list</button><button class="tab" type="button" data-i="5" aria-selected="false">DogDecor.java</button><button class="tab" type="button" data-i="6" aria-selected="false">Patch.java</button><button class="tab" type="button" data-i="7" aria-selected="false">patch.py</button><button class="tab" type="button" data-i="8" aria-selected="false">gen_menu.py</button><button class="tab" type="button" data-i="9" aria-selected="false">gen_gui.py</button><button class="tab" type="button" data-i="10" aria-selected="false">gen.py</button><button class="tab" type="button" data-i="11" aria-selected="false">build.ps1</button><button class="tab" type="button" data-i="12" aria-selected="false">Verify.java</button><button class="tab" type="button" data-i="13" aria-selected="false">26.3 port script</button><button class="tab" type="button" data-i="14" aria-selected="false">26.3 renames</button><button class="tab" type="button" data-i="15" aria-selected="false">26.3 fixes</button><button class="tab" type="button" data-i="16" aria-selected="false">Fix.java</button><button class="tab" type="button" data-i="17" aria-selected="false">Remap.java</button><button class="tab" type="button" data-i="18" aria-selected="false">ImGuiImplSdl.java</button><button class="tab" type="button" data-i="19" aria-selected="false">Compat.java</button><button class="tab" type="button" data-i="20" aria-selected="false">GlfwShim.java</button><button class="tab" type="button" data-i="21" aria-selected="false">Keys.java</button><button class="tab" type="button" data-i="22" aria-selected="false">Keyboard mixin</button><button class="tab" type="button" data-i="23" aria-selected="false">Mouse mixin</button></div>
     <p class="srcinfo" id="srcInfo"></p>
     <pre id="srcCode" tabindex="0"></pre>
     <div class="actions">
@@ -469,16 +480,31 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   </div>
 </div>
 <script type="text/plain" id="src0">
-﻿& {
+& {
 $ErrorActionPreference = 'Stop'
-$McVersion = '26.2'
+# Minecraft version: '26.2' or '26.3'. Leave empty to be asked.
+$McVersion = ''
 # $true = also install Simple Voice Chat; $false = no Voice Chat (an old copy is moved to the backup folder).
 $WithVoiceChat = $true
+if (-not $McVersion) {
+  $pickVersion = Read-Host 'Which Minecraft version? Type 26.2 or 26.3'
+  $McVersion = $pickVersion.Trim()
+}
+# Each Minecraft version has its own jar in the latest GitHub release.
+# 26.2 uses the normal .minecraft folder; 26.3 gets its own game folder so both can stay installed.
+$Builds = @{
+  '26.2' = @{ Jar = 'doglover-client.jar';      FabricApi = '0.160.0'; VoiceChat = '2.6.24'; Folder = '';              Profile = 'doglover-client' }
+  '26.3' = @{ Jar = 'doglover-client-26.3.jar'; FabricApi = '0.169.0'; VoiceChat = '2.6.27'; Folder = 'doglover-26.3'; Profile = 'doglover-client-26.3' }
+}
+if (-not $Builds.ContainsKey($McVersion)) { Write-Host "Doglover Client is made for Minecraft 26.2 and 26.3, not '$McVersion'. Nothing was changed."; return }
+$Build = $Builds[$McVersion]
 # Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
-$SpectreUrl = 'https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar'
-$SpectreFile = 'doglover-client-0.9.24+mc26.2.jar'
+$SpectreUrl = "https://github.com/doglover6900/doglover-client/releases/latest/download/$($Build.Jar)"
+$SpectreFile = "doglover-client-0.9.24+mc$McVersion.jar"
 $Mc = Join-Path $env:APPDATA '.minecraft'
-$Mods = Join-Path $Mc 'mods'
+$GameDir = $Mc
+if ($Build.Folder) { $GameDir = Join-Path $Mc $Build.Folder }
+$Mods = Join-Path $GameDir 'mods'
 $Stage = Join-Path $Mods '.installer_tmp'
 $UA = 'Doglover6900Installer/1.1'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -488,7 +514,8 @@ Write-Host '== Doglover Client installer (updated by doglover6900) ==' -Foregrou
 Write-Host "Doglover Client 0.9.24 | Minecraft $McVersion | Fabric"
 Write-Host ''
 Write-Host 'This will:'
-Write-Host "  - set up Fabric for Minecraft $McVersion and add a 'Doglover Client' profile to the Minecraft Launcher"
+Write-Host "  - set up Fabric for Minecraft $McVersion and add a 'Doglover Client $McVersion' profile to the Minecraft Launcher"
+if ($Build.Folder) { Write-Host "  - use its own game folder ($GameDir), so your other installs are left alone" }
 if ($WithVoiceChat) { Write-Host "  - download Doglover Client, Fabric API and Simple Voice Chat into: $Mods" }
 else { Write-Host "  - download Doglover Client and Fabric API (no Voice Chat) into: $Mods" }
 Write-Host '  - move older copies of these mods into a backup folder'
@@ -514,8 +541,8 @@ try {
   $fabricId = ($fabricJson | ConvertFrom-Json).id
   Write-Host "  OK $fabricId" -ForegroundColor Green
 
-  $projects = @( @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = '0.160.0' } )
-  if ($WithVoiceChat) { $projects += @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = '2.6.24' } }
+  $projects = @( @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = $Build.FabricApi } )
+  if ($WithVoiceChat) { $projects += @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = $Build.VoiceChat } }
   foreach ($p in $projects) {
     Write-Host ("Downloading {0} {1}" -f $p.Label, $p.Want)
     $url = "https://api.modrinth.com/v2/project/$($p.Slug)/version?loaders=%5B%22fabric%22%5D&game_versions=%5B%22$McVersion%22%5D"
@@ -570,14 +597,15 @@ try {
       $data = [pscustomobject]@{ profiles = [pscustomobject]@{}; version = 3 }
     }
     if (-not $data.profiles) { $data | Add-Member -NotePropertyName profiles -NotePropertyValue ([pscustomobject]@{}) -Force }
-    $entry = [pscustomobject]@{ name = 'Doglover Client'; type = 'custom'; created = $now; lastUsed = $now; lastVersionId = $fabricId; icon = 'Dirt' }
-    $data.profiles | Add-Member -NotePropertyName 'doglover-client' -NotePropertyValue $entry -Force
+    $entry = [pscustomobject]@{ name = "Doglover Client $McVersion"; type = 'custom'; created = $now; lastUsed = $now; lastVersionId = $fabricId; icon = 'Dirt' }
+    if ($Build.Folder) { $entry | Add-Member -NotePropertyName gameDir -NotePropertyValue $GameDir }
+    $data.profiles | Add-Member -NotePropertyName $Build.Profile -NotePropertyValue $entry -Force
     [IO.File]::WriteAllText($pf, ($data | ConvertTo-Json -Depth 32), $utf8)
   }
 
   Write-Host ''
   Write-Host 'Done!' -ForegroundColor Cyan
-  Write-Host "Open the Minecraft Launcher, pick 'Doglover Client' in the list next to the Play button, and press Play."
+  Write-Host "Open the Minecraft Launcher, pick 'Doglover Client $McVersion' in the list next to the Play button, and press Play."
   Write-Host 'If the launcher was already open, close it and open it again so the new profile shows up.'
 } catch {
   Write-Host ''
@@ -590,9 +618,10 @@ try {
 </script>
 <script type="text/plain" id="src1">
 #!/usr/bin/env python3
-"""Doglover6900 Installer - Doglover Client 0.9.24 for Minecraft 26.2 (Fabric).
+"""Doglover6900 Installer - Doglover Client 0.9.24 for Minecraft 26.2 or 26.3 (Fabric).
 
-Puts Spectre, Fabric API and Simple Voice Chat into your Minecraft mods folder.
+Puts Doglover Client, Fabric API and Simple Voice Chat into your Minecraft mods folder.
+26.3 gets its own game folder (.minecraft/doglover-26.3) and launcher profile, so both versions can stay installed.
 Needs Python 3.8+ and an internet connection. Standard library only.
 """
 import glob
@@ -607,16 +636,20 @@ import time
 import urllib.parse
 import urllib.request
 
-MC_VERSION = "26.2"
-# Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
-SPECTRE_URL = "https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar"
-SPECTRE_FILE = "doglover-client-0.9.24+mc26.2.jar"
+# Each Minecraft version has its own jar in the latest GitHub release.
+# folder: "" = the normal .minecraft folder; otherwise a separate game folder inside .minecraft.
+BUILDS = {
+    "26.2": {"jar": "doglover-client.jar", "fabric_api": "0.160.0", "voice_chat": "2.6.24", "folder": "", "profile": "doglover-client"},
+    "26.3": {"jar": "doglover-client-26.3.jar", "fabric_api": "0.169.0", "voice_chat": "2.6.27", "folder": "doglover-26.3", "profile": "doglover-client-26.3"},
+}
+RELEASE = "https://github.com/doglover6900/doglover-client/releases/latest/download/"
+# Set to False to use a jar you already have instead of downloading it.
+USE_RELEASE = True
 # True = also install Simple Voice Chat; False = no Voice Chat (an old copy is moved to the backup folder).
 WITH_VOICE_CHAT = True
-MODRINTH = [("Fabric API", "fabric-api", "0.160.0", "fabric-api-")]
-if WITH_VOICE_CHAT:
-    MODRINTH.append(("Simple Voice Chat", "simple-voice-chat", "2.6.24", "voicechat-fabric-"))
-UA = "Doglover6900Installer/1.0"
+UA = "Doglover6900Installer/1.1"
+# Minecraft version: "26.2" or "26.3". Leave empty to be asked.
+MC_VERSION = ""
 
 
 def minecraft_dir():
@@ -675,29 +708,64 @@ def check_java():
         print("  which bundles Java 25. The client needs Java 25 or newer.")
 
 
-def check_fabric(mc):
-    versions = os.path.join(mc, "versions")
-    found = os.path.isdir(versions) and any(
-        n.startswith("fabric-loader") and n.endswith(MC_VERSION) for n in os.listdir(versions)
-    )
-    if found:
-        print("  Fabric Loader profile for %s found." % MC_VERSION)
-    else:
-        print("  No Fabric Loader profile for %s found." % MC_VERSION)
-        print("  Install Fabric Loader 0.19.3 or newer from https://fabricmc.net/use/installer/")
+def setup_fabric(mc, game_dir, profile_key):
+    """Saves the Fabric profile for MC_VERSION and adds a launcher profile for it."""
+    loaders = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s" % MC_VERSION))
+    if not loaders:
+        raise RuntimeError("Fabric has no loader for Minecraft %s yet." % MC_VERSION)
+    loader = next((l for l in loaders if l["loader"].get("stable")), loaders[0])["loader"]["version"]
+    prof = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s/%s/profile/json" % (MC_VERSION, loader)))
+    vid = prof["id"]
+    vdir = os.path.join(mc, "versions", vid)
+    os.makedirs(vdir, exist_ok=True)
+    with open(os.path.join(vdir, vid + ".json"), "w", encoding="utf-8") as f:
+        json.dump(prof, f)
+    now = time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime())
+    files = [os.path.join(mc, n) for n in ("launcher_profiles.json", "launcher_profiles_microsoft_store.json")]
+    files = [p for p in files if os.path.exists(p)] or files[:1]
+    for lp in files:
+        if os.path.exists(lp):
+            with open(lp, encoding="utf-8") as f:
+                data = json.load(f)
+            shutil.copyfile(lp, lp + ".before-doglover.bak")
+        else:
+            data = {"profiles": {}, "version": 3}
+        entry = {"name": "Doglover Client " + MC_VERSION, "type": "custom", "created": now, "lastUsed": now, "lastVersionId": vid, "icon": "Dirt"}
+        if game_dir != mc:
+            entry["gameDir"] = game_dir
+        data.setdefault("profiles", {})[profile_key] = entry
+        with open(lp, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+    return vid
 
 
 def main():
+    global MC_VERSION
+    if not MC_VERSION:
+        MC_VERSION = input("Which Minecraft version? Type 26.2 or 26.3: ").strip()
+    if MC_VERSION not in BUILDS:
+        print("Doglover Client is made for Minecraft 26.2 and 26.3, not '%s'. Nothing was changed." % MC_VERSION)
+        return
+    build = BUILDS[MC_VERSION]
+    spectre_url = RELEASE + build["jar"] if USE_RELEASE else ""
+    spectre_file = "doglover-client-0.9.24+mc%s.jar" % MC_VERSION
+    modrinth = [("Fabric API", "fabric-api", build["fabric_api"])]
+    if WITH_VOICE_CHAT:
+        modrinth.append(("Simple Voice Chat", "simple-voice-chat", build["voice_chat"]))
     mc = minecraft_dir()
-    mods = os.path.join(mc, "mods")
+    game_dir = os.path.join(mc, build["folder"]) if build["folder"] else mc
+    mods = os.path.join(game_dir, "mods")
     print("=" * 56)
     print(" Doglover Client installer  (updated by doglover6900)")
     print(" Doglover Client 0.9.24 | Minecraft %s | Fabric" % MC_VERSION)
     print("=" * 56)
     print("\nThis will:")
-    print("  - download " + " and ".join(m[0] for m in MODRINTH) + " from Modrinth")
+    print("  - set up Fabric for Minecraft %s and add a 'Doglover Client %s' launcher profile" % (MC_VERSION, MC_VERSION))
+    if build["folder"]:
+        print("  - use its own game folder (%s), so your other installs are left alone" % game_dir)
+    print("  - download " + " and ".join(m[0] for m in modrinth) + " from Modrinth")
     print("  - add Doglover Client 0.9.24")
-    print("  - copy all three jars into: " + mods)
+    print("  - copy the jars into: " + mods)
     print("  - move older copies of these mods into a backup folder\n")
     if input("Allow this installer to make changes to your Minecraft folder? (y/n): ").strip().lower() not in ("y", "yes"):
         print("Cancelled. Nothing was changed.")
@@ -705,7 +773,6 @@ def main():
 
     print("\nChecking your setup")
     check_java()
-    check_fabric(mc)
 
     os.makedirs(mods, exist_ok=True)
     stage = os.path.join(mods, ".installer_tmp")
@@ -713,7 +780,9 @@ def main():
     os.makedirs(stage)
     staged = []
     try:
-        for label, slug, wanted, _prefix in MODRINTH:
+        print("\nSetting up Fabric for Minecraft %s" % MC_VERSION)
+        print("  OK " + setup_fabric(mc, game_dir, build["profile"]))
+        for label, slug, wanted in modrinth:
             print("\nDownloading %s %s" % (label, wanted))
             url, name, sha = modrinth_file(slug, wanted)
             download(url, os.path.join(stage, name), sha)
@@ -721,9 +790,9 @@ def main():
             print("  OK " + name)
 
         print("\nGetting Doglover Client")
-        spectre_dest = os.path.join(stage, SPECTRE_FILE)
-        if SPECTRE_URL:
-            download(SPECTRE_URL, spectre_dest)
+        spectre_dest = os.path.join(stage, spectre_file)
+        if spectre_url:
+            download(spectre_url, spectre_dest)
         else:
             local = find_local_spectre()
             if not local:
@@ -734,8 +803,8 @@ def main():
                 shutil.copyfile(local, spectre_dest)
             else:
                 raise RuntimeError("Could not find the client jar.")
-        staged.append(SPECTRE_FILE)
-        print("  OK " + SPECTRE_FILE)
+        staged.append(spectre_file)
+        print("  OK " + spectre_file)
 
         prefixes = ["fabric-api-", "voicechat-fabric-", "spectre-", "doglover-client-"]
         backup = os.path.join(mods, "_old_" + time.strftime("%Y%m%d-%H%M%S"))
@@ -752,7 +821,7 @@ def main():
         shutil.rmtree(stage, ignore_errors=True)
 
     print("\nDone. Installed to " + mods)
-    print("Launch the Fabric %s profile in the Minecraft launcher." % MC_VERSION)
+    print("Open the Minecraft launcher, pick 'Doglover Client %s' next to Play, and press Play." % MC_VERSION)
 
 
 if __name__ == "__main__":
@@ -766,11 +835,12 @@ if __name__ == "__main__":
 </script>
 <script type="text/plain" id="src2">
 #!/usr/bin/env python3
-"""Doglover Launcher - one-click setup for Doglover Client (Minecraft 26.2, Fabric).
+"""Doglover Launcher - one-click setup for Doglover Client (Minecraft 26.2 or 26.3, Fabric).
 
-Press Install: it creates a "Doglover Client" profile in the official Minecraft launcher and
-downloads Fabric API, Simple Voice Chat and the Doglover Client jar into your mods folder.
-Press Play: it opens the Minecraft launcher with that profile selected.
+Pick a Minecraft version, then press Install: it creates a "Doglover Client <version>" profile in the
+official Minecraft launcher and downloads Fabric API, Simple Voice Chat and the Doglover Client jar.
+26.2 uses your normal mods folder; 26.3 gets its own game folder (.minecraft/doglover-26.3), so both can stay installed.
+Press Play: it opens the Minecraft launcher.
 Standard library only. Needs Python 3.8+ (or build the .exe with the GitHub workflow).
 """
 import glob, hashlib, json, os, platform, shutil, subprocess, sys, threading, time
@@ -778,18 +848,21 @@ import urllib.parse, urllib.request
 import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext
 
-MC_VERSION = "26.2"
-PROFILE_NAME = "Doglover Client"
-# Direct link to the Doglover Client jar (latest GitHub release). Empty = pick a local jar.
-DOGLOVER_URL = "https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar"
-DOGLOVER_FILE = "doglover-client-0.9.24+mc26.2.jar"
+# Each Minecraft version has its own jar in the latest GitHub release.
+# folder: "" = the normal .minecraft folder; otherwise a separate game folder inside .minecraft.
+BUILDS = {
+    "26.2": {"jar": "doglover-client.jar", "fabric_api": "0.160.0", "voice_chat": "2.6.24", "folder": "", "profile": "doglover-client"},
+    "26.3": {"jar": "doglover-client-26.3.jar", "fabric_api": "0.169.0", "voice_chat": "2.6.27", "folder": "doglover-26.3", "profile": "doglover-client-26.3"},
+}
+RELEASE = "https://github.com/doglover6900/doglover-client/releases/latest/download/"
+# The version picked when the window opens.
+DEFAULT_VERSION = "26.2"
+# True = download the jar from the latest release; False = pick a local jar.
+USE_RELEASE = True
 # True = also install Simple Voice Chat; False = no Voice Chat (an old copy is moved to the backup folder).
 WITH_VOICE_CHAT = True
-MODRINTH = [("Fabric API", "fabric-api", "0.160.0")]
-if WITH_VOICE_CHAT:
-    MODRINTH.append(("Simple Voice Chat", "simple-voice-chat", "2.6.24"))
 OLD_PREFIXES = ("fabric-api-", "voicechat-fabric-", "spectre-", "doglover-client-")
-UA = "DogloverLauncher/1.0"
+UA = "DogloverLauncher/1.1"
 
 BG, PANEL, FG, MUTED, AMBER, GREEN = "#0d0a14", "#1c1420", "#f6eee6", "#c2ab9c", "#ffb347", "#8be28f"
 
@@ -803,17 +876,22 @@ def mc_dir():
     return os.path.expanduser("~/.minecraft")
 
 
+def game_dir(version):
+    folder = BUILDS[version]["folder"]
+    return os.path.join(mc_dir(), folder) if folder else mc_dir()
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
 
-def modrinth_file(slug, wanted):
-    q = urllib.parse.urlencode({"loaders": json.dumps(["fabric"]), "game_versions": json.dumps([MC_VERSION])})
+def modrinth_file(slug, wanted, version):
+    q = urllib.parse.urlencode({"loaders": json.dumps(["fabric"]), "game_versions": json.dumps([version])})
     vs = json.loads(fetch("https://api.modrinth.com/v2/project/%s/version?%s" % (slug, q)))
     if not vs:
-        raise RuntimeError("No Fabric build for Minecraft %s found for %s" % (MC_VERSION, slug))
+        raise RuntimeError("No Fabric build for Minecraft %s found for %s" % (version, slug))
     v = next((x for x in vs if wanted in x["version_number"]), vs[0])
     f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
     return f["url"], f["filename"], f["hashes"].get("sha512")
@@ -824,10 +902,16 @@ class App(tk.Tk):
         super().__init__()
         self.title("Doglover Launcher")
         self.configure(bg=BG)
-        self.geometry("560x520")
-        self.minsize(480, 460)
+        self.geometry("560x560")
+        self.minsize(480, 500)
         tk.Label(self, text="\U0001F43E Doglover Client", bg=BG, fg=AMBER, font=("Segoe UI", 24, "bold")).pack(pady=(22, 0))
-        tk.Label(self, text="Minecraft %s \u00b7 Fabric \u00b7 updated by doglover6900" % MC_VERSION, bg=BG, fg=MUTED, font=("Segoe UI", 10)).pack()
+        tk.Label(self, text="Fabric \u00b7 updated by doglover6900", bg=BG, fg=MUTED, font=("Segoe UI", 10)).pack()
+        pick = tk.Frame(self, bg=BG); pick.pack(pady=(14, 0))
+        tk.Label(pick, text="Minecraft version:", bg=BG, fg=FG, font=("Segoe UI", 11)).pack(side="left", padx=(0, 8))
+        self.version = tk.StringVar(value=DEFAULT_VERSION if DEFAULT_VERSION in BUILDS else "26.2")
+        for v in BUILDS:
+            tk.Radiobutton(pick, text=v, value=v, variable=self.version, bg=BG, fg=FG, selectcolor=PANEL,
+                           activebackground=BG, activeforeground=AMBER, font=("Segoe UI", 11)).pack(side="left", padx=4)
         row = tk.Frame(self, bg=BG); row.pack(pady=18)
         self.btn_install = tk.Button(row, text="Install / Update", command=self.start_install, bg=AMBER, fg="#20130a", activebackground="#ffc56b", relief="flat", font=("Segoe UI", 12, "bold"), padx=22, pady=10)
         self.btn_install.grid(row=0, column=0, padx=8)
@@ -836,7 +920,7 @@ class App(tk.Tk):
         self.log = scrolledtext.ScrolledText(self, bg=PANEL, fg=FG, insertbackground=FG, relief="flat", height=14, font=("Consolas", 10), wrap="word")
         self.log.pack(fill="both", expand=True, padx=18, pady=(0, 18))
         self.log.configure(state="disabled")
-        self.say("Press Install / Update to set everything up. Your Minecraft folder: " + mc_dir())
+        self.say("Pick a Minecraft version and press Install / Update. Your Minecraft folder: " + mc_dir())
 
     def say(self, msg):
         def w():
@@ -848,57 +932,63 @@ class App(tk.Tk):
 
     # ---------- install ----------
     def start_install(self):
-        if not messagebox.askyesno("Allow changes?", "Doglover Launcher will add a profile to the Minecraft launcher and put mod files in:\n\n%s\n\nOlder copies of these mods are moved to a backup folder. Continue?" % os.path.join(mc_dir(), "mods")):
+        version = self.version.get()
+        if not messagebox.askyesno("Allow changes?", "Doglover Launcher will add a 'Doglover Client %s' profile to the Minecraft launcher and put mod files in:\n\n%s\n\nOlder copies of these mods are moved to a backup folder. Continue?" % (version, os.path.join(game_dir(version), "mods"))):
             return
         self.busy(True)
-        threading.Thread(target=self.install, daemon=True).start()
+        threading.Thread(target=self.install, args=(version,), daemon=True).start()
 
-    def install(self):
-        mc = mc_dir(); mods = os.path.join(mc, "mods"); stage = os.path.join(mods, ".installer_tmp")
+    def install(self, version):
+        build = BUILDS[version]
+        mc = mc_dir(); gdir = game_dir(version); mods = os.path.join(gdir, "mods"); stage = os.path.join(mods, ".installer_tmp")
+        jar_file = "doglover-client-0.9.24+mc%s.jar" % version
+        modrinth = [("Fabric API", "fabric-api", build["fabric_api"])]
+        if WITH_VOICE_CHAT:
+            modrinth.append(("Simple Voice Chat", "simple-voice-chat", build["voice_chat"]))
         try:
             os.makedirs(mods, exist_ok=True)
             shutil.rmtree(stage, ignore_errors=True); os.makedirs(stage)
-            self.say("Setting up Fabric for Minecraft %s ..." % MC_VERSION)
-            vid = self.fabric_profile(mc)
+            self.say("Setting up Fabric for Minecraft %s ..." % version)
+            vid = self.fabric_profile(mc, version, gdir)
             self.say("  OK Fabric version " + vid)
             staged = []
-            for label, slug, want in MODRINTH:
+            for label, slug, want in modrinth:
                 self.say("Downloading %s %s ..." % (label, want))
-                url, name, sha = modrinth_file(slug, want)
+                url, name, sha = modrinth_file(slug, want, version)
                 data = fetch(url)
                 if sha and hashlib.sha512(data).hexdigest().lower() != sha.lower():
                     raise RuntimeError("Checksum mismatch for " + name)
                 open(os.path.join(stage, name), "wb").write(data); staged.append(name)
                 self.say("  OK " + name)
             self.say("Getting Doglover Client ...")
-            dest = os.path.join(stage, DOGLOVER_FILE)
-            if DOGLOVER_URL:
-                open(dest, "wb").write(fetch(DOGLOVER_URL))
+            dest = os.path.join(stage, jar_file)
+            if USE_RELEASE:
+                open(dest, "wb").write(fetch(RELEASE + build["jar"]))
             else:
-                local = self.find_local()
+                local = self.find_local(version)
                 if not local:
                     self.say("  Pick the Doglover Client jar in the window that opened.")
                     local = self.ask_file()
                 if not local:
                     raise RuntimeError("No Doglover Client jar chosen.")
                 shutil.copyfile(local, dest)
-            staged.append(DOGLOVER_FILE); self.say("  OK " + DOGLOVER_FILE)
+            staged.append(jar_file); self.say("  OK " + jar_file)
             backup = os.path.join(mods, "_old_" + time.strftime("%Y%m%d-%H%M%S"))
             for jar in glob.glob(os.path.join(mods, "*.jar")):
                 if os.path.basename(jar).startswith(OLD_PREFIXES):
                     os.makedirs(backup, exist_ok=True); shutil.move(jar, os.path.join(backup, os.path.basename(jar)))
             for n in staged:
                 shutil.move(os.path.join(stage, n), os.path.join(mods, n))
-            self.say("\nDone. Press Play, then pick the '%s' profile if it isn't selected." % PROFILE_NAME)
+            self.say("\nDone. Press Play, then pick the 'Doglover Client %s' profile if it isn't selected." % version)
         except Exception as e:
             self.say("\nInstall failed: %s\nNothing in your mods folder was replaced." % e)
         finally:
             shutil.rmtree(stage, ignore_errors=True); self.busy(False)
 
-    def find_local(self):
+    def find_local(self, version):
         here = os.path.dirname(os.path.abspath(sys.argv[0]))
         for d in (here, os.getcwd(), os.path.expanduser("~/Downloads"), os.path.expanduser("~/Desktop")):
-            hits = sorted(glob.glob(os.path.join(d, "doglover-client-*.jar")))
+            hits = sorted(glob.glob(os.path.join(d, "doglover-client-*mc%s*.jar" % version)))
             if hits: return hits[-1]
         return None
 
@@ -908,12 +998,12 @@ class App(tk.Tk):
             box["p"] = filedialog.askopenfilename(title="Select the Doglover Client jar", filetypes=[("Jar files", "*.jar")]); ev.set()
         self.after(0, ask); ev.wait(); return box.get("p")
 
-    def fabric_profile(self, mc):
-        loaders = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s" % MC_VERSION))
+    def fabric_profile(self, mc, version, gdir):
+        loaders = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s" % version))
         if not loaders:
-            raise RuntimeError("Fabric has no loader for Minecraft %s yet." % MC_VERSION)
+            raise RuntimeError("Fabric has no loader for Minecraft %s yet." % version)
         loader = next((l for l in loaders if l["loader"].get("stable")), loaders[0])["loader"]["version"]
-        prof = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s/%s/profile/json" % (MC_VERSION, loader)))
+        prof = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s/%s/profile/json" % (version, loader)))
         vid = prof["id"]
         vdir = os.path.join(mc, "versions", vid); os.makedirs(vdir, exist_ok=True)
         with open(os.path.join(vdir, vid + ".json"), "w", encoding="utf-8") as f:
@@ -929,13 +1019,17 @@ class App(tk.Tk):
                 shutil.copyfile(lp, lp + ".before-doglover.bak")
             else:
                 data = {"profiles": {}, "version": 3}
-            data.setdefault("profiles", {})["doglover-client"] = {"name": PROFILE_NAME, "type": "custom", "created": now, "lastUsed": now, "lastVersionId": vid, "icon": "Dirt"}
+            entry = {"name": "Doglover Client " + version, "type": "custom", "created": now, "lastUsed": now, "lastVersionId": vid, "icon": "Dirt"}
+            if gdir != mc:
+                entry["gameDir"] = gdir
+            data.setdefault("profiles", {})[BUILDS[version]["profile"]] = entry
             with open(lp, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2)
         return vid
 
     # ---------- play ----------
     def play(self):
+        name = "Doglover Client " + self.version.get()
         try:
             s = platform.system()
             if s == "Windows":
@@ -948,9 +1042,9 @@ class App(tk.Tk):
                 subprocess.Popen(["open", "-a", "Minecraft"])
             else:
                 subprocess.Popen(["minecraft-launcher"])
-            self.say("Opened the Minecraft launcher. Choose the '%s' profile and press Play." % PROFILE_NAME)
+            self.say("Opened the Minecraft launcher. Choose the '%s' profile and press Play." % name)
         except Exception as e:
-            self.say("Could not open the launcher (%s). Open it yourself and pick '%s'." % (e, PROFILE_NAME))
+            self.say("Could not open the launcher (%s). Open it yourself and pick '%s'." % (e, name))
 
 
 if __name__ == "__main__":
@@ -969,16 +1063,19 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      # The jar is stored in two parts (browser uploads are limited in size); join them and check the hash.
-      - name: Join jar
+      # Each jar is stored in two parts (browser uploads are limited in size); join them and check the hash.
+      # doglover-client.jar is the Minecraft 26.2 build, doglover-client-26.3.jar the 26.3 build.
+      - name: Join jars
         shell: pwsh
         run: |
-          $a = [IO.File]::ReadAllBytes("release/doglover-client.jar.part1")
-          $b = [IO.File]::ReadAllBytes("release/doglover-client.jar.part2")
-          [IO.File]::WriteAllBytes("release/doglover-client.jar", $a + $b)
-          $want = (Get-Content release/doglover-client.jar.sha256 -Raw).Trim()
-          $got = (Get-FileHash release/doglover-client.jar -Algorithm SHA256).Hash.ToLower()
-          if ($got -ne $want) { throw "Joined jar hash $got does not match $want" }
+          foreach ($jar in 'doglover-client.jar', 'doglover-client-26.3.jar') {
+            $a = [IO.File]::ReadAllBytes("release/$jar.part1")
+            $b = [IO.File]::ReadAllBytes("release/$jar.part2")
+            [IO.File]::WriteAllBytes("release/$jar", $a + $b)
+            $want = (Get-Content "release/$jar.sha256" -Raw).Trim()
+            $got = (Get-FileHash "release/$jar" -Algorithm SHA256).Hash.ToLower()
+            if ($got -ne $want) { throw "Joined $jar hash $got does not match $want" }
+          }
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -994,6 +1091,7 @@ jobs:
             dist/Doglover-Launcher.exe
             dist/Doglover-Installer.exe
             release/doglover-client.jar
+            release/doglover-client-26.3.jar
 </script>
 <script type="text/plain" id="src4">
 Doglover Client is a modified build of Spectre 0.9.24 by cody-raves, licensed GPL-3.0-only (see LICENSE_spectre).
@@ -1017,6 +1115,20 @@ Modified by doglover6900 on 2026-12-08. Changes:
 - "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"
 The mod id, Java packages, config folder and share-code prefixes are unchanged.
 These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.
+
+Minecraft 26.3 build (doglover-client-0.9.24+mc26.3.jar), ported by doglover6900 on 2026-12-09:
+The 26.3 jar carries this whole notice; the 26.2 jar carries the part above.
+- Made from the 26.2 jar by rewriting its compiled classes with the port tools (port/port.ps1, Remap.java, Fix.java),
+  using the rules in port/mc26.3.map and port/mc26.3.fixes
+- Render code moved to Minecraft 26.3's new render API (com.mojang.renderpearl), with explicit render passes
+- 26.3 swapped GLFW for SDL3, so the GUI now uses a new input and display layer (net.spectre.client.compat:
+  ImGuiImplSdl, GlfwShim, Keys, Compat, and mixins CompatKeyboardMixin and CompatMouseMixin in doglover-compat.mixins.json)
+- Mixins retargeted where 26.3 changed methods (sky, camera, color grading, motion blur, freecam, weather, sneak, swing)
+- fabric.mod.json now requires Minecraft ~26.3 and Fabric API >= 0.169.0+26.3
+- Not available in the 26.3 build (these parts of Minecraft changed too much):
+  seed ore prediction, in-game account switching, custom borderless fullscreen (use 26.3's own borderless mode),
+  custom window icon, VehicleAntiKick, Hand Aura, totem-animation cancel, falling-block hiding, swing-duration change,
+  first-person hand/knife/skin/swing-animation tweaks, time changer, cloud colour
 </script>
 <script type="text/plain" id="src5">
 // Doglover Client addition (GPL-3.0-only, like Spectre). Draws the dog mascot, a dog-park
@@ -1936,17 +2048,1483 @@ public class Verify {
 }
 </script>
 
+<script type="text/plain" id="src13">
+# Builds the Minecraft 26.3 jar from the 26.2 Doglover jar and checks every Minecraft reference.
+# Usage: .\jar-tools\port\port.ps1 -Jar <doglover 26.2 jar> -FabricApi <fabric-api 26.3 jar> [-Check]  (writes build\doglover-client-0.9.24+mc26.3.jar)
+# Steps: Remap (renamed classes, mc26.3.map) -> compile compat/ against 26.3 -> Fix (mc26.3.fixes,
+# adds compat classes + mixin config) -> optional RefCheck against 26.3 + Fabric API.
+param([Parameter(Mandatory)][string]$Jar, [Parameter(Mandatory)][string]$FabricApi, [switch]$Check)
+$ErrorActionPreference = 'Stop'
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+# JDK 25+: JAVA_HOME if set, else the javac on PATH.
+if ($env:JAVA_HOME) { $jdk = Join-Path $env:JAVA_HOME 'bin' }
+else { $jdk = Split-Path -Parent (Get-Command javac -ErrorAction Stop).Source }
+$L = "$env:APPDATA\.minecraft\libraries"
+$asmDir = "$L\org\ow2\asm"
+$cp = (@('asm','asm-tree','asm-commons','asm-analysis','asm-util') | ForEach-Object { "$asmDir\$_\9.10.1\$_-9.10.1.jar" }) -join ';'
+$work = Join-Path $env:TEMP 'doglover-port'
+New-Item -ItemType Directory "$work\classes" -Force | Out-Null
+
+& "$jdk\javac.exe" -nowarn -cp $cp -d "$work\classes" "$here\Remap.java" "$here\RefCheck.java" "$here\Fix.java" "$here\Uses.java" "$here\AtCheck.java"
+if ($LASTEXITCODE) { throw 'javac failed' }
+
+# Minecraft 26.3 + its libraries + Fabric + the jar's nested libraries (imgui) for compiling compat/
+$j = Get-Content "$env:APPDATA\.minecraft\versions\26.3\26.3.json" -Raw | ConvertFrom-Json
+$envJars = @("$env:APPDATA\.minecraft\versions\26.3\26.3.jar")
+foreach ($x in $j.libraries) { if ($x.downloads.artifact.path -and (Test-Path "$L\$($x.downloads.artifact.path)")) { $envJars += "$L\$($x.downloads.artifact.path)" } }
+$nested = "$work\nested"; Remove-Item $nested -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory $nested | Out-Null
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$z = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $Jar).Path)
+foreach ($e in $z.Entries) { if ($e.FullName -like 'META-INF/jars/*.jar') { [IO.Compression.ZipFileExtensions]::ExtractToFile($e, "$nested\$($e.Name)", $true) } }
+$z.Dispose()
+$compileCp = ($envJars + (Get-ChildItem "$L\net\fabricmc" -Recurse -Filter *.jar | ForEach-Object FullName) + (Get-ChildItem $nested -Filter *.jar | ForEach-Object FullName) + $FabricApi) -join ';'
+Remove-Item "$work\compat" -Recurse -Force -ErrorAction SilentlyContinue
+$src = Get-ChildItem "$here\compat\src" -Recurse -Filter *.java | ForEach-Object FullName
+& "$jdk\javac.exe" -nowarn --release 25 -cp $compileCp -d "$work\compat" @src
+if ($LASTEXITCODE) { throw 'compat javac failed' }
+
+New-Item -ItemType Directory build -Force | Out-Null
+$out = Join-Path (Resolve-Path build).Path 'doglover-client-0.9.24+mc26.3.jar'
+& "$jdk\java.exe" -cp "$work\classes;$cp" Remap $Jar "$work\remapped.jar" "$here\mc26.3.map"
+if ($LASTEXITCODE) { throw 'remap failed' }
+& "$jdk\java.exe" -Xmx2g -cp "$work\classes;$cp;$compileCp" Fix "$work\remapped.jar" $out "$here\mc26.3.fixes" "$work\compat" "$here\compat\resources" @envJars $FabricApi
+if ($LASTEXITCODE) { throw 'fix failed' }
+
+if ($Check) {
+    & "$jdk\java.exe" -Xmx3g -cp "$work\classes;$cp" RefCheck $out "$work\check263.txt" @envJars "$L\net\fabricmc" $FabricApi
+    & "$jdk\java.exe" -cp "$work\classes;$cp" AtCheck $out "$env:APPDATA\.minecraft\versions\26.3\26.3.jar"
+}
+Write-Host "built $out"
+</script>
+<script type="text/plain" id="src14">
+# Minecraft 26.2 -> 26.3: render API moved from com/mojang/blaze3d to com/mojang/renderpearl
+CLASS com/mojang/blaze3d/buffers/GpuBuffer com/mojang/renderpearl/api/buffers/GpuBuffer
+CLASS com/mojang/blaze3d/buffers/GpuBufferSlice com/mojang/renderpearl/api/buffers/GpuBufferSlice
+CLASS com/mojang/blaze3d/buffers/GpuBufferSlice$MappedView com/mojang/renderpearl/api/buffers/GpuBufferSlice$MappedView
+CLASS com/mojang/blaze3d/buffers/GpuFence com/mojang/renderpearl/api/commands/GpuFence
+CLASS com/mojang/blaze3d/GpuFormat com/mojang/renderpearl/api/GpuFormat
+CLASS com/mojang/blaze3d/opengl/DirectStateAccess com/mojang/renderpearl/backend/opengl/DirectStateAccess
+CLASS com/mojang/blaze3d/opengl/GlDevice com/mojang/renderpearl/backend/opengl/GlDevice
+CLASS com/mojang/blaze3d/opengl/GlStateManager com/mojang/renderpearl/backend/opengl/GlStateManager
+CLASS com/mojang/blaze3d/opengl/GlTexture com/mojang/renderpearl/backend/opengl/GlTexture
+CLASS com/mojang/blaze3d/pipeline/BindGroupLayout com/mojang/renderpearl/api/pipeline/BindGroupLayout
+CLASS com/mojang/blaze3d/pipeline/BindGroupLayout$Builder com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder
+CLASS com/mojang/blaze3d/pipeline/BlendFunction com/mojang/renderpearl/api/pipeline/BlendFunction
+CLASS com/mojang/blaze3d/pipeline/ColorTargetState com/mojang/renderpearl/api/pipeline/ColorTargetState
+CLASS com/mojang/blaze3d/pipeline/CompiledRenderPipeline com/mojang/renderpearl/api/pipeline/CompiledRenderPipeline
+CLASS com/mojang/blaze3d/pipeline/DepthStencilState com/mojang/renderpearl/api/pipeline/DepthStencilState
+CLASS com/mojang/blaze3d/pipeline/RenderPipeline com/mojang/renderpearl/api/pipeline/RenderPipeline
+CLASS com/mojang/blaze3d/pipeline/RenderPipeline$Builder com/mojang/renderpearl/api/pipeline/RenderPipeline$Builder
+CLASS com/mojang/blaze3d/pipeline/RenderPipeline$Snippet com/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet
+CLASS com/mojang/blaze3d/platform/CompareOp com/mojang/renderpearl/api/pipeline/CompareOp
+CLASS com/mojang/blaze3d/PrimitiveTopology com/mojang/renderpearl/api/pipeline/PrimitiveTopology
+CLASS com/mojang/blaze3d/shaders/UniformType com/mojang/renderpearl/api/pipeline/UniformType
+CLASS com/mojang/blaze3d/systems/CommandEncoder com/mojang/renderpearl/api/commands/CommandEncoder
+CLASS com/mojang/blaze3d/systems/GpuDevice com/mojang/renderpearl/api/device/GpuDevice
+CLASS com/mojang/blaze3d/systems/GpuSurface com/mojang/renderpearl/api/device/GpuSurface
+CLASS com/mojang/blaze3d/systems/RenderPass com/mojang/renderpearl/api/commands/RenderPass
+CLASS com/mojang/blaze3d/textures/FilterMode com/mojang/renderpearl/api/textures/FilterMode
+CLASS com/mojang/blaze3d/textures/GpuTexture com/mojang/renderpearl/api/textures/GpuTexture
+CLASS com/mojang/blaze3d/textures/GpuTextureView com/mojang/renderpearl/api/textures/GpuTextureView
+CLASS com/mojang/blaze3d/vertex/VertexFormat com/mojang/renderpearl/api/vertex/VertexFormat
+CLASS net/minecraft/world/level/block/RedStoneWireBlock net/minecraft/world/level/block/RedstoneWireBlock
+CLASS com/mojang/blaze3d/textures/GpuSampler com/mojang/renderpearl/api/textures/GpuSampler
+CLASS com/mojang/blaze3d/IndexType com/mojang/renderpearl/api/pipeline/IndexType
+CLASS net/minecraft/client/renderer/DynamicUniforms net/minecraft/client/renderer/DynamicGpuData
+# mixins whose targets 26.3 removed (first-person hand renderer was rewritten, swing/time/window code changed)
+DROPMIXIN com/example/client/mixin/MixinHandsItemInHandRenderer
+DROPMIXIN com/example/client/mixin/MixinKnifeItemInHandRenderer
+DROPMIXIN com/example/client/mixin/MixinSkinChangeItemInHandRenderer
+DROPMIXIN com/example/client/mixin/MixinSwingAnimationItemInHandRenderer
+DROPMIXIN com/example/client/mixin/MixinSwingAnimationLivingEntity
+DROPMIXIN com/example/client/mixin/MixinTimeChangerClientLevel
+DROPMIXIN com/example/client/mixin/MixinBorderlessWindow
+DROPMIXIN com/example/client/mixin/AccessorBoatFlyServerboundMoveVehiclePacket
+# 26.3 has no GLFW (it uses SDL3): point the GUI's GLFW use at the compat layer (port/compat)
+CLASS imgui/glfw/ImGuiImplGlfw net/spectre/client/compat/ImGuiImplSdl
+CLASS org/lwjgl/glfw/GLFW net/spectre/client/compat/GlfwShim
+CLASS org/lwjgl/glfw/GLFWNativeWin32 net/spectre/client/compat/GlfwShim
+CLASS org/lwjgl/glfw/GLFWKeyCallback net/spectre/client/compat/GlfwKeyCallback
+CLASS org/lwjgl/glfw/GLFWKeyCallbackI net/spectre/client/compat/GlfwKeyCallbackI
+CLASS org/lwjgl/glfw/GLFWMonitorCallback net/spectre/client/compat/GlfwMonitorCallback
+CLASS org/lwjgl/glfw/GLFWMonitorCallbackI net/spectre/client/compat/GlfwMonitorCallbackI
+# fabric.mod.json
+STR "\"spectre.mixins.json\"," "\"spectre.mixins.json\",\"doglover-compat.mixins.json\","
+STR "0.9.24+mc26.2" "0.9.24+mc26.3"
+STR "\"minecraft\":\"~26.2\"" "\"minecraft\":\"~26.3\""
+STR "\"fabric-api\":\">=0.155.2+26.2\"" "\"fabric-api\":\">=0.169.0+26.3\""
+</script>
+<script type="text/plain" id="src15">
+# Minecraft 26.2 -> 26.3 bytecode fixes (rule format: see Fix.java). C = the compat helper class.
+# Names below are after mc26.3.map has been applied.
+
+# ---------- features 26.3 removed support for (each gets a clear message or does nothing) ----------
+THROW net/spectre/client/util/seedscan/SeedWorldgen create * => Seed ore prediction is not available in the Minecraft 26.3 build of Doglover Client
+STUBCLASS net/spectre/client/util/seedscan/SeedWorldgen
+STUBCLASS net/spectre/client/util/seedscan/OreSpec
+STUBCLASS net/spectre/client/util/seedscan/ShownChunk
+THROW net/spectre/client/account/GameSession prepare * => Switching accounts in game is not available in the Minecraft 26.3 build of Doglover Client
+STUBCLASS net/spectre/client/account/GameSession
+STUBCLASS net/spectre/client/account/GameSession$Prepared
+# 26.3 has its own borderless fullscreen
+STUBCLASS net/spectre/client/gui/BorderlessFullscreen
+# window icon: 26.3 sets it through SDL, keep Minecraft's
+STUB net/spectre/client/gui/WindowIcon apply *
+# vehicle packets changed shape
+STUB net/spectre/client/module/impl/movement/entitycontrol/VehicleAntiKick tick *
+STUB net/spectre/client/module/impl/movement/entitycontrol/VehicleAntiKick onPacketSend *
+# hand aura captured the old item-in-hand renderer
+STUB net/spectre/client/module/impl/render/HandAuraPass begin *
+STUB net/spectre/client/module/impl/render/HandAuraPass end *
+DROPMETHOD com/example/client/mixin/MixinHandAuraItemInHandRenderer spectre$handAura *
+# injectors whose targets are gone in 26.3
+DROPMETHOD com/example/client/mixin/MixinGameRendererEffects spectre$cancelTotemAnimation *
+DROPMETHOD com/example/client/mixin/MixinFallingBlockRenderer spectre$cancelFallingBlock *
+DROPMETHOD com/example/client/mixin/MixinLivingEntity spectre$modifySwingDuration *
+# 26.3 moved the input packet from LocalPlayer.tick into LocalPlayer.sendChanges
+ANNOT com/example/client/mixin/MixinSneakLocalPlayer "tick" "sendChanges"
+ANNOT com/example/client/mixin/MixinAtmosphereSkyRenderer "renderMoon(Lnet/minecraft/world/level/MoonPhase;" "renderMoon(Lcom/mojang/renderpearl/api/commands/RenderPass;Lnet/minecraft/world/level/MoonPhase;"
+# hooks whose target method changed parameters in 26.3 (render passes are now passed in explicitly)
+RETARGET com/example/client/mixin/MixinAtmosphereSkyRenderer spectre$spectralSun renderSun (Lcom/mojang/renderpearl/api/commands/RenderPass;FLcom/mojang/blaze3d/vertex/PoseStack;)V
+RETARGET com/example/client/mixin/MixinAtmosphereSkyRenderer spectre$ghostMoon renderMoon (Lcom/mojang/renderpearl/api/commands/RenderPass;Lnet/minecraft/world/level/MoonPhase;FLcom/mojang/blaze3d/vertex/PoseStack;)V
+RETARGET com/example/client/mixin/MixinAtmosphereSkyRenderer spectre$dome renderSkyDisc (Lcom/mojang/renderpearl/api/commands/RenderPass;Lorg/joml/Vector3fc;)V
+RETARGET com/example/client/mixin/MixinAtmosphereSkyRenderer spectre$noSunriseFan renderSunriseAndSunset (Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/blaze3d/vertex/PoseStack;FLorg/joml/Vector4fc;)V
+RETARGET com/example/client/mixin/MixinAtmosphereSkyRenderer spectre$stars renderStars (Lcom/mojang/renderpearl/api/commands/RenderPass;FLcom/mojang/blaze3d/vertex/PoseStack;)V
+RETARGET com/example/client/mixin/MixinAtmosphereSkyRenderer spectre$beforeMoon renderSunMoonAndStars (Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/blaze3d/vertex/PoseStack;FFFLnet/minecraft/world/level/MoonPhase;FF)V
+RETARGET com/example/client/mixin/MixinAtmosphereSkyRenderer spectre$afterMoon renderSunMoonAndStars (Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/blaze3d/vertex/PoseStack;FFFLnet/minecraft/world/level/MoonPhase;FF)V
+RETARGET com/example/client/mixin/MixinAtmosphereSkyRenderer spectre$afterCelestials renderSunMoonAndStars (Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/blaze3d/vertex/PoseStack;FFFLnet/minecraft/world/level/MoonPhase;FF)V
+RETARGET com/example/client/mixin/MixinAtmosphereSkyRenderer spectre$endSky renderEndSky (Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+RETARGET com/example/client/mixin/MixinCamera spectre$cameraState extractRenderState (Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lnet/minecraft/client/DeltaTracker;)V => F: INVOKESTATIC net/minecraft/client/Minecraft getInstance ()Lnet/minecraft/client/Minecraft; INVOKEVIRTUAL net/minecraft/client/Minecraft getDeltaTracker ()Lnet/minecraft/client/DeltaTracker; ICONST_1 INVOKEINTERFACE net/minecraft/client/DeltaTracker getGameTimeDeltaPartialTick (Z)F
+RETARGET com/example/client/mixin/MixinColorGradingGameRenderer spectre$colorGrading render ()V => Lnet/minecraft/client/DeltaTracker;: INVOKESTATIC net/minecraft/client/Minecraft getInstance ()Lnet/minecraft/client/Minecraft; INVOKEVIRTUAL net/minecraft/client/Minecraft getDeltaTracker ()Lnet/minecraft/client/DeltaTracker; | Z: ICONST_1
+RETARGET com/example/client/mixin/MixinMotionBlurGameRenderer spectre$motionBlur render ()V => Lnet/minecraft/client/DeltaTracker;: INVOKESTATIC net/minecraft/client/Minecraft getInstance ()Lnet/minecraft/client/Minecraft; INVOKEVIRTUAL net/minecraft/client/Minecraft getDeltaTracker ()Lnet/minecraft/client/DeltaTracker; | Z: ICONST_1
+RETARGET com/example/client/mixin/MixinFreecamLevelRenderer spectre$freecamEntitiesReady isSectionCompiledAndVisible (Lnet/minecraft/core/BlockPos;J)Z
+RETARGET com/example/client/mixin/MixinNoRenderWeather spectre$hideWeather render (Lnet/minecraft/client/renderer/state/level/WeatherRenderState;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
+# cloud colour argument no longer exists; window icon is set by 26.3 itself
+DROPMETHOD com/example/client/mixin/MixinAtmosphereCloudRenderer spectre$cloudColour *
+DROPMETHOD com/example/client/mixin/MixinWindow spectre$setIcon *
+# the client no longer sends its own swing packet in 26.3
+INSTANCEOF net/minecraft/network/protocol/game/ServerboundSwingPacket
+
+# ---------- packets became records ----------
+CALL net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket getX ()I => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket x ()I
+CALL net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket getZ ()I => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket z ()I
+CALL net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket getChunkData ()Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket chunkData ()Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData;
+CALL net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket getLightData ()Lnet/minecraft/network/protocol/game/ClientboundLightUpdatePacketData; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket lightData ()Lnet/minecraft/network/protocol/game/ClientboundLightUpdatePacketData;
+CALL net/minecraft/network/protocol/game/ClientboundLightUpdatePacket getX ()I => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLightUpdatePacket x ()I
+CALL net/minecraft/network/protocol/game/ClientboundLightUpdatePacket getZ ()I => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLightUpdatePacket z ()I
+CALL net/minecraft/network/protocol/game/ClientboundLightUpdatePacket getLightData ()Lnet/minecraft/network/protocol/game/ClientboundLightUpdatePacketData; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLightUpdatePacket lightData ()Lnet/minecraft/network/protocol/game/ClientboundLightUpdatePacketData;
+CALL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData getBlockUpdates ()Ljava/util/List; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData blockUpdates ()Ljava/util/List;
+CALL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData getSkyUpdates ()Ljava/util/List; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData skyUpdates ()Ljava/util/List;
+CALL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData getBlockYMask ()Ljava/util/BitSet; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData blockYMask ()Ljava/util/BitSet;
+CALL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData getSkyYMask ()Ljava/util/BitSet; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData skyYMask ()Ljava/util/BitSet;
+CALL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData getEmptyBlockYMask ()Ljava/util/BitSet; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData emptyBlockYMask ()Ljava/util/BitSet;
+CALL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData getEmptySkyYMask ()Ljava/util/BitSet; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLightUpdatePacketData emptySkyYMask ()Ljava/util/BitSet;
+CALL net/minecraft/network/protocol/game/ClientboundLevelParticlesPacket getParticle ()Lnet/minecraft/core/particles/ParticleOptions; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLevelParticlesPacket particle ()Lnet/minecraft/core/particles/ParticleOptions;
+CALL net/minecraft/network/protocol/game/ClientboundLevelParticlesPacket getX ()D => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLevelParticlesPacket x ()D
+CALL net/minecraft/network/protocol/game/ClientboundLevelParticlesPacket getY ()D => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLevelParticlesPacket y ()D
+CALL net/minecraft/network/protocol/game/ClientboundLevelParticlesPacket getZ ()D => INVOKEVIRTUAL net/minecraft/network/protocol/game/ClientboundLevelParticlesPacket z ()D
+CALL net/minecraft/network/protocol/game/ServerboundUseItemOnPacket getHand ()Lnet/minecraft/world/InteractionHand; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ServerboundUseItemOnPacket hand ()Lnet/minecraft/world/InteractionHand;
+CALL net/minecraft/network/protocol/game/ServerboundUseItemOnPacket getHitResult ()Lnet/minecraft/world/phys/BlockHitResult; => INVOKEVIRTUAL net/minecraft/network/protocol/game/ServerboundUseItemOnPacket hitResult ()Lnet/minecraft/world/phys/BlockHitResult;
+CALL net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData getBlockEntitiesTagsConsumer (II)Ljava/util/function/Consumer; => INVOKESTATIC net/spectre/client/compat/Compat blockEntityTags (Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData;II)Ljava/util/function/Consumer;
+
+# ---------- swinging ----------
+CALL net/minecraft/client/player/LocalPlayer swing (Lnet/minecraft/world/InteractionHand;)V => INVOKESTATIC net/spectre/client/compat/Compat swing (Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/InteractionHand;)V
+CALL net/minecraft/client/multiplayer/MultiPlayerGameMode piercingAttack (Lnet/minecraft/world/item/component/PiercingWeapon;)V => INVOKESTATIC net/spectre/client/compat/Compat piercingAttack (Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;Lnet/minecraft/world/item/component/PiercingWeapon;)V
+GET net/minecraft/client/player/LocalPlayer swinging Z => INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity isSwinging ()Z
+GET net/minecraft/client/renderer/entity/state/AvatarRenderState attackArm Lnet/minecraft/world/entity/HumanoidArm; => INVOKESTATIC net/spectre/client/compat/Compat attackArm (Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/world/entity/HumanoidArm;
+GET net/minecraft/client/renderer/entity/state/AvatarRenderState attackTime F => INVOKESTATIC net/spectre/client/compat/Compat attackTime (Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)F
+GET net/minecraft/client/renderer/entity/state/AvatarRenderState swingAnimationType Lnet/minecraft/world/item/SwingAnimationType; => INVOKESTATIC net/spectre/client/compat/Compat swingAnimationType (Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/world/item/SwingAnimationType;
+GET net/minecraft/client/renderer/GameRenderer itemInHandRenderer Lnet/minecraft/client/renderer/ItemInHandRenderer; => POP ACONST_NULL
+CALL net/minecraft/client/renderer/ItemInHandRenderer itemUsed (Lnet/minecraft/world/InteractionHand;)V => POP POP
+GETSTATIC net/minecraft/world/InteractionResult$SwingSource CLIENT Lnet/minecraft/world/InteractionResult$SwingSource; => GETSTATIC net/minecraft/world/InteractionResult$SwingSource PREDICTED Lnet/minecraft/world/InteractionResult$SwingSource;
+
+# ---------- input: the client keeps GLFW key numbers, 26.3 uses SDL ----------
+CALL com/mojang/blaze3d/platform/InputConstants isKeyDown (Lcom/mojang/blaze3d/platform/Window;I)Z => INVOKESTATIC net/spectre/client/compat/Compat isKeyDown (Lcom/mojang/blaze3d/platform/Window;I)Z
+CALL com/mojang/blaze3d/platform/InputConstants$Key getValue ()I => INVOKESTATIC net/spectre/client/compat/Compat keyValue (Lcom/mojang/blaze3d/platform/InputConstants$Key;)I
+GETSTATIC com/mojang/blaze3d/platform/InputConstants$Type KEYSYM Lcom/mojang/blaze3d/platform/InputConstants$Type; => GETSTATIC com/mojang/blaze3d/platform/InputConstants$Type KEYBOARD Lcom/mojang/blaze3d/platform/InputConstants$Type;
+CALL net/minecraft/client/input/KeyEvent key ()I => INVOKESTATIC net/spectre/client/compat/Compat key (Lnet/minecraft/client/input/KeyEvent;)I
+CALL net/minecraft/client/input/KeyEvent scancode ()I => INVOKESTATIC net/spectre/client/compat/Compat scancode (Lnet/minecraft/client/input/KeyEvent;)I
+CALL net/minecraft/client/input/KeyEvent modifiers ()I => INVOKESTATIC net/spectre/client/compat/Compat modifiers (Lnet/minecraft/client/input/KeyEvent;)I
+CALL net/minecraft/client/input/MouseButtonInfo button ()I => INVOKESTATIC net/spectre/client/compat/Compat button (Lnet/minecraft/client/input/MouseButtonInfo;)I
+CALL net/minecraft/client/input/MouseButtonInfo modifiers ()I => INVOKESTATIC net/spectre/client/compat/Compat modifiers (Lnet/minecraft/client/input/MouseButtonInfo;)I
+NEW net/minecraft/client/input/KeyEvent (III)V => INVOKESTATIC net/spectre/client/compat/Compat newKeyEvent (III)Lnet/minecraft/client/input/KeyEvent;
+NEW net/minecraft/client/input/MouseButtonInfo (II)V => INVOKESTATIC net/spectre/client/compat/Compat newMouseButtonInfo (II)Lnet/minecraft/client/input/MouseButtonInfo;
+NEW net/minecraft/client/KeyMapping (Ljava/lang/String;Lcom/mojang/blaze3d/platform/InputConstants$Type;ILnet/minecraft/client/KeyMapping$Category;)V => INVOKESTATIC net/spectre/client/compat/Compat newKeyMapping (Ljava/lang/String;Lcom/mojang/blaze3d/platform/InputConstants$Type;ILnet/minecraft/client/KeyMapping$Category;)Lnet/minecraft/client/KeyMapping;
+
+# ---------- rendering ----------
+CALL com/mojang/blaze3d/vertex/PoseStack mulPose (Lorg/joml/Quaternionfc;)V => INVOKEVIRTUAL com/mojang/blaze3d/vertex/PoseStack rotate (Lorg/joml/Quaternionfc;)V
+NEW com/mojang/blaze3d/pipeline/TextureTarget (Ljava/lang/String;IIZLcom/mojang/renderpearl/api/GpuFormat;)V => INVOKESTATIC net/spectre/client/compat/Compat newTextureTarget (Ljava/lang/String;IIZLcom/mojang/renderpearl/api/GpuFormat;)Lcom/mojang/blaze3d/pipeline/TextureTarget;
+CALL com/mojang/renderpearl/api/commands/RenderPass setPipeline (Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)V => INVOKESTATIC net/spectre/client/compat/Compat setPipeline (Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)V
+CALL com/mojang/renderpearl/api/commands/RenderPass bindTexture (Ljava/lang/String;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuSampler;)V => INVOKEINTERFACE com/mojang/renderpearl/api/commands/RenderPass setUniform (Ljava/lang/String;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuSampler;)V
+CALL com/mojang/renderpearl/api/device/GpuDevice precompilePipeline (Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline; => INVOKESTATIC net/spectre/client/compat/Compat precompile (Ljava/lang/Object;Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;
+CALL com/mojang/renderpearl/api/pipeline/CompiledRenderPipeline isValid ()Z => INVOKESTATIC net/spectre/client/compat/Compat isValid (Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;)Z
+CALL com/mojang/renderpearl/api/pipeline/RenderPipeline getFragmentShader ()Lnet/minecraft/resources/Identifier; => INVOKESTATIC net/spectre/client/compat/Compat fragmentShader (Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lnet/minecraft/resources/Identifier;
+CALL com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder withSampler (Ljava/lang/String;)Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder; => INVOKESTATIC net/spectre/client/compat/Compat withSampler (Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder;Ljava/lang/String;)Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder;
+GETSTATIC net/minecraft/client/renderer/BindGroupLayouts MATRICES_PROJECTION Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout; => GETSTATIC net/spectre/client/compat/Compat MATRICES_PROJECTION Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout;
+GETSTATIC com/mojang/blaze3d/systems/RenderSystem outputColorTextureOverride Lcom/mojang/renderpearl/api/textures/GpuTextureView; => GETSTATIC net/spectre/client/compat/Compat outputColorTextureOverride Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+PUTSTATIC com/mojang/blaze3d/systems/RenderSystem outputColorTextureOverride Lcom/mojang/renderpearl/api/textures/GpuTextureView; => PUTSTATIC net/spectre/client/compat/Compat outputColorTextureOverride Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+GETSTATIC com/mojang/blaze3d/systems/RenderSystem outputDepthTextureOverride Lcom/mojang/renderpearl/api/textures/GpuTextureView; => GETSTATIC net/spectre/client/compat/Compat outputDepthTextureOverride Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+PUTSTATIC com/mojang/blaze3d/systems/RenderSystem outputDepthTextureOverride Lcom/mojang/renderpearl/api/textures/GpuTextureView; => PUTSTATIC net/spectre/client/compat/Compat outputDepthTextureOverride Lcom/mojang/renderpearl/api/textures/GpuTextureView;
+CALL com/mojang/renderpearl/api/commands/CommandEncoder clearColorAndDepthTextures (Lcom/mojang/renderpearl/api/textures/GpuTexture;Lorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/textures/GpuTexture;DIIII)V => ICONST_0 INVOKEINTERFACE com/mojang/renderpearl/api/commands/CommandEncoder clearColorAndDepthTextures (Lcom/mojang/renderpearl/api/textures/GpuTexture;Lorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/textures/GpuTexture;DIIIII)V
+CALL net/minecraft/client/renderer/feature/FeatureRenderDispatcher renderAllFeatures (Lnet/minecraft/client/renderer/SubmitNodeStorage;)V => INVOKESTATIC net/spectre/client/compat/Compat renderAllFeatures (Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;Lnet/minecraft/client/renderer/SubmitNodeStorage;)V
+CALL net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame executeOutline ()V => INVOKESTATIC net/spectre/client/compat/Compat executeOutline (Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;)V
+CALL net/minecraft/client/renderer/rendertype/RenderTypes entityTranslucentCullItemTarget (Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType; => INVOKESTATIC net/minecraft/client/renderer/rendertype/RenderTypes entityTranslucentCull (Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+CALL net/minecraft/client/renderer/rendertype/RenderTypes entityTranslucentEmissive (Lnet/minecraft/resources/Identifier;Z)Lnet/minecraft/client/renderer/rendertype/RenderType; => POP INVOKESTATIC net/minecraft/client/renderer/rendertype/RenderTypes entityTranslucentEmissive (Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+CALL net/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo shade ()Z => INVOKESTATIC net/spectre/client/compat/Compat shade (Lnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;)Z
+CALL net/minecraft/client/renderer/SubmitNodeStorage submitModel (Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V => INVOKESTATIC net/spectre/client/compat/Compat submitModel (Lnet/minecraft/client/renderer/SubmitNodeStorage;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILjava/lang/Object;)V
+
+# ---------- GUI: draw into the main render target before 26.3 copies it to the window ----------
+ANNOT com/example/client/mixin/MixinGameRenderer "Lcom/mojang/renderpearl/api/device/GpuSurface;present()V" "Lcom/mojang/renderpearl/api/device/GpuSurface;blitFromTexture(Lcom/mojang/renderpearl/api/commands/CommandEncoder;Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V"
+CALL org/lwjgl/opengl/GL30 glBindFramebuffer (II)V => INVOKESTATIC net/spectre/client/compat/Compat bindGuiTarget (II)V
+CALL imgui/gl3/ImGuiImplGl3 renderDrawData (Limgui/ImDrawData;)V => INVOKESTATIC net/spectre/client/compat/Compat renderDrawData (Limgui/gl3/ImGuiImplGl3;Limgui/ImDrawData;)V
+
+# ---------- misc ----------
+CALL net/minecraft/util/Util$OS openPath (Ljava/nio/file/Path;)V => INVOKESTATIC net/spectre/client/compat/Compat openPath (Lnet/minecraft/util/Util$OS;Ljava/nio/file/Path;)V
+CALL net/minecraft/util/Util$OS openUri (Ljava/lang/String;)V => INVOKESTATIC net/spectre/client/compat/Compat openUri (Lnet/minecraft/util/Util$OS;Ljava/lang/String;)V
+CALL net/minecraft/client/gui/screens/options/OptionsScreen <init> (Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Options;Z)V => POP INVOKESPECIAL net/minecraft/client/gui/screens/options/OptionsScreen <init> (Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Options;)V
+CALL com/mojang/blaze3d/platform/Window isMinimized ()Z => INVOKEVIRTUAL com/mojang/blaze3d/platform/Window isIconified ()Z
+</script>
+<script type="text/plain" id="src16">
+// Applies bytecode fixes to a (remapped) client jar so it runs on a newer Minecraft, and adds the
+// compatibility classes and resources. Usage:
+//   java Fix <in.jar> <out.jar> <rules.txt> <compat classes dir> <compat resources dir> <env jar or dir>...
+// Rules (one per line, # comments):
+//   STUB owner name desc          method becomes a no-op returning 0/false/null (desc may be *)
+//   STUBCLASS owner               every method becomes a no-op (constructors only call super())
+//   THROW owner name desc => message   method throws UnsupportedOperationException(message)
+//   INSTANCEOF owner              "x instanceof owner" becomes false
+//   RETARGET mixin handler targetName newTargetDesc [=> Ltype;: insns | F: insns]
+//                                 @Inject handler re-shaped for a target whose parameters changed:
+//                                 kept params are matched by type in order, removed ones read as the given insns (or 0/null)
+//   STUBCLINIT owner              the static initialiser becomes empty
+//   DROPMETHOD owner name desc    remove the method (e.g. a mixin injector whose target is gone)
+//   BODY owner name desc => staticOwner staticName   body becomes "return staticOwner.staticName(args...)"
+//   CALL owner name desc => insns                      replace every call to owner.name desc
+//   GET|PUT|GETSTATIC|PUTSTATIC owner name desc => insns   replace field accesses
+//   NEW owner ctorDesc => insns   replace "new owner(args)" (the NEW/DUP pair is removed; insns get the args)
+//   ANNOT owner "old" "new"       replace text inside the annotation strings of one class
+// insns: POP POP2 SWAP DUP DUP_X1 DUP_X2 ICONST_0..5 ACONST_NULL LCONST_0 FCONST_0 DCONST_0
+//        INVOKESTATIC|INVOKEVIRTUAL|INVOKEINTERFACE|INVOKESPECIAL owner name desc
+//        GETSTATIC|PUTSTATIC|GETFIELD|PUTFIELD owner name desc   CHECKCAST type
+// Calls to classes that turned into interfaces (or back) get the right opcode automatically.
+import org.objectweb.asm.*;
+import org.objectweb.asm.tree.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import java.util.regex.*;
+import java.util.zip.*;
+
+public class Fix {
+    record Rule(String kind, String owner, String name, String desc, String[] insns, String a, String b) {}
+
+    static final Map<String, String[]> hier = new HashMap<>(); // name -> [super, iface?]
+    static final Set<String> interfaces = new HashSet<>();
+    static final List<Rule> rules = new ArrayList<>();
+    static final Map<String, Integer> used = new HashMap<>();
+
+    static void index(InputStream in) throws IOException {
+        ZipInputStream z = new ZipInputStream(in);
+        for (ZipEntry e; (e = z.getNextEntry()) != null; ) {
+            byte[] b = z.readAllBytes();
+            if (e.getName().endsWith(".class")) {
+                try {
+                    ClassReader r = new ClassReader(b);
+                    hier.putIfAbsent(r.getClassName(), new String[]{r.getSuperName()});
+                    if ((r.getAccess() & Opcodes.ACC_INTERFACE) != 0) interfaces.add(r.getClassName());
+                } catch (Exception ignored) {}
+            } else if (e.getName().startsWith("META-INF/jars/") && e.getName().endsWith(".jar")) index(new ByteArrayInputStream(b));
+        }
+    }
+
+    static String superOf(String n) {
+        String[] h = hier.get(n);
+        if (h != null) return h[0];
+        try (InputStream in = ClassLoader.getSystemResourceAsStream(n + ".class")) {
+            if (in == null) return null;
+            ClassReader r = new ClassReader(in);
+            hier.put(n, new String[]{r.getSuperName()});
+            if ((r.getAccess() & Opcodes.ACC_INTERFACE) != 0) interfaces.add(n);
+            return r.getSuperName();
+        } catch (IOException e) { return null; }
+    }
+
+    static boolean isInterface(String n) { superOf(n); return interfaces.contains(n); }
+
+    static class Writer extends ClassWriter {
+        Writer() { super(ClassWriter.COMPUTE_FRAMES); }
+        @Override protected String getCommonSuperClass(String a, String b) {
+            if (a.equals(b)) return a;
+            if (isInterface(a) || isInterface(b)) return "java/lang/Object";
+            List<String> chain = new ArrayList<>();
+            for (String s = a; s != null; s = superOf(s)) chain.add(s);
+            for (String s = b; s != null; s = superOf(s)) if (chain.contains(s)) return s;
+            return "java/lang/Object";
+        }
+    }
+
+    static InsnList parse(String[] t) {
+        InsnList l = new InsnList();
+        for (int i = 0; i < t.length; i++) {
+            String op = t[i];
+            switch (op) {
+                case "INVOKESTATIC", "INVOKEVIRTUAL", "INVOKEINTERFACE", "INVOKESPECIAL" -> {
+                    int opc = switch (op) { case "INVOKESTATIC" -> Opcodes.INVOKESTATIC; case "INVOKEVIRTUAL" -> Opcodes.INVOKEVIRTUAL; case "INVOKEINTERFACE" -> Opcodes.INVOKEINTERFACE; default -> Opcodes.INVOKESPECIAL; };
+                    l.add(new MethodInsnNode(opc, t[i + 1], t[i + 2], t[i + 3], opc == Opcodes.INVOKEINTERFACE || (opc == Opcodes.INVOKESTATIC && isInterface(t[i + 1]))));
+                    i += 3;
+                }
+                case "GETSTATIC", "PUTSTATIC", "GETFIELD", "PUTFIELD" -> {
+                    int opc = switch (op) { case "GETSTATIC" -> Opcodes.GETSTATIC; case "PUTSTATIC" -> Opcodes.PUTSTATIC; case "GETFIELD" -> Opcodes.GETFIELD; default -> Opcodes.PUTFIELD; };
+                    l.add(new FieldInsnNode(opc, t[i + 1], t[i + 2], t[i + 3]));
+                    i += 3;
+                }
+                case "CHECKCAST" -> { l.add(new TypeInsnNode(Opcodes.CHECKCAST, t[i + 1])); i++; }
+                default -> {
+                    int opc;
+                    try { opc = Opcodes.class.getField(op).getInt(null); } catch (Exception ex) { throw new IllegalArgumentException("unknown insn " + op); }
+                    l.add(new InsnNode(opc));
+                }
+            }
+        }
+        return l;
+    }
+
+    static void empty(MethodNode m) {
+        m.instructions.clear();
+        m.tryCatchBlocks.clear();
+        m.localVariables = null;
+        m.visibleLocalVariableAnnotations = null; m.invisibleLocalVariableAnnotations = null;
+        Type r = Type.getReturnType(m.desc);
+        InsnList i = m.instructions;
+        switch (r.getSort()) {
+            case Type.VOID -> i.add(new InsnNode(Opcodes.RETURN));
+            case Type.BOOLEAN, Type.CHAR, Type.BYTE, Type.SHORT, Type.INT -> { i.add(new InsnNode(Opcodes.ICONST_0)); i.add(new InsnNode(Opcodes.IRETURN)); }
+            case Type.LONG -> { i.add(new InsnNode(Opcodes.LCONST_0)); i.add(new InsnNode(Opcodes.LRETURN)); }
+            case Type.FLOAT -> { i.add(new InsnNode(Opcodes.FCONST_0)); i.add(new InsnNode(Opcodes.FRETURN)); }
+            case Type.DOUBLE -> { i.add(new InsnNode(Opcodes.DCONST_0)); i.add(new InsnNode(Opcodes.DRETURN)); }
+            default -> { i.add(new InsnNode(Opcodes.ACONST_NULL)); i.add(new InsnNode(Opcodes.ARETURN)); }
+        }
+    }
+
+    static void thrower(MethodNode m, String msg) {
+        m.instructions.clear(); m.tryCatchBlocks.clear(); m.localVariables = null;
+        m.visibleLocalVariableAnnotations = null; m.invisibleLocalVariableAnnotations = null;
+        m.instructions.add(new TypeInsnNode(Opcodes.NEW, "java/lang/UnsupportedOperationException"));
+        m.instructions.add(new InsnNode(Opcodes.DUP));
+        m.instructions.add(new LdcInsnNode(msg));
+        m.instructions.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, "java/lang/UnsupportedOperationException", "<init>", "(Ljava/lang/String;)V", false));
+        m.instructions.add(new InsnNode(Opcodes.ATHROW));
+    }
+
+    static void body(ClassNode c, MethodNode m, String sOwner, String sName) {
+        m.instructions.clear(); m.tryCatchBlocks.clear(); m.localVariables = null;
+        m.visibleLocalVariableAnnotations = null; m.invisibleLocalVariableAnnotations = null;
+        boolean st = (m.access & Opcodes.ACC_STATIC) != 0;
+        List<Type> args = new ArrayList<>();
+        if (!st) args.add(Type.getObjectType(c.name));
+        args.addAll(Arrays.asList(Type.getArgumentTypes(m.desc)));
+        int slot = 0;
+        for (Type t : args) { m.instructions.add(new VarInsnNode(t.getOpcode(Opcodes.ILOAD), slot)); slot += t.getSize(); }
+        Type ret = Type.getReturnType(m.desc);
+        m.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC, sOwner, sName, Type.getMethodDescriptor(ret, args.toArray(new Type[0])), false));
+        m.instructions.add(new InsnNode(ret.getOpcode(Opcodes.IRETURN)));
+    }
+
+    static boolean matches(Rule r, String owner, String name, String desc) {
+        return r.owner.equals(owner) && r.name.equals(name) && (r.desc.equals("*") || r.desc.equals(desc));
+    }
+
+    static Object fixAnnValue(Object v, String from, String to) {
+        if (v instanceof String s) return s.replace(from, to);
+        if (v instanceof AnnotationNode a) { fixAnn(a, from, to); return a; }
+        if (v instanceof List<?> l) { List<Object> r = new ArrayList<>(); for (Object o : l) r.add(fixAnnValue(o, from, to)); return r; }
+        return v;
+    }
+    static void fixAnn(AnnotationNode a, String from, String to) {
+        if (a.values != null) for (int i = 1; i < a.values.size(); i += 2) a.values.set(i, fixAnnValue(a.values.get(i), from, to));
+    }
+    static void fixAnns(List<AnnotationNode> l, String from, String to) { if (l != null) for (AnnotationNode a : l) fixAnn(a, from, to); }
+
+    /** Rewrites a mixin @Inject handler for a target method whose parameters changed. */
+    static void retarget(ClassNode c, MethodNode m, Rule r) {
+        Type[] params = Type.getArgumentTypes(m.desc);
+        int k = 0;
+        while (k < params.length && !params[k].getDescriptor().startsWith("Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo")) k++;
+        if (k == params.length) throw new IllegalStateException("no CallbackInfo in " + c.name + "." + m.name + m.desc);
+        Type[] newArgs = Type.getArgumentTypes(r.desc);
+        boolean st = (m.access & Opcodes.ACC_STATIC) != 0;
+        int base = st ? 0 : 1;
+        // old param i -> new param j (same type, in order)
+        int[] map = new int[k];
+        int next = 0;
+        for (int i = 0; i < k; i++) {
+            map[i] = -1;
+            for (int j = next; j < newArgs.length; j++) if (newArgs[j].equals(params[i])) { map[i] = j; next = j + 1; break; }
+        }
+        int[] oldSlot = new int[k];
+        int s = base;
+        for (int i = 0; i < k; i++) { oldSlot[i] = s; s += params[i].getSize(); }
+        int oldEnd = s;
+        int[] newSlot = new int[newArgs.length];
+        s = base;
+        for (int j = 0; j < newArgs.length; j++) { newSlot[j] = s; s += newArgs[j].getSize(); }
+        int delta = s - oldEnd;
+        Map<String, String[]> repl = new HashMap<>();
+        if (r.insns.length > 0) for (String part : String.join(" ", r.insns).split("\\|")) {
+            String[] kv = part.trim().split(":\\s*", 2);
+            repl.put(kv[0].trim(), kv[1].trim().split("\\s+"));
+        }
+        for (AbstractInsnNode in : m.instructions.toArray()) {
+            int var; boolean store = false;
+            if (in instanceof VarInsnNode v) { var = v.var; store = v.getOpcode() >= Opcodes.ISTORE && v.getOpcode() <= Opcodes.ASTORE; }
+            else if (in instanceof IincInsnNode ii) var = ii.var;
+            else continue;
+            if (var < base) continue;
+            int nv;
+            if (var >= oldEnd) nv = var + delta;
+            else {
+                int i = 0;
+                while (i < k && oldSlot[i] != var) i++;
+                if (i == k) throw new IllegalStateException("odd slot " + var + " in " + m.name);
+                if (map[i] >= 0) nv = newSlot[map[i]];
+                else {
+                    if (store || in instanceof IincInsnNode) throw new IllegalStateException("handler writes removed param " + i + " in " + m.name);
+                    String[] ins = repl.get(params[i].getDescriptor());
+                    InsnList l = ins != null ? parse(ins) : defaultValue(params[i]);
+                    m.instructions.insert(in, l);
+                    m.instructions.remove(in);
+                    continue;
+                }
+            }
+            if (in instanceof VarInsnNode v) v.var = nv; else ((IincInsnNode) in).var = nv;
+        }
+        Type[] all = new Type[newArgs.length + params.length - k];
+        System.arraycopy(newArgs, 0, all, 0, newArgs.length);
+        System.arraycopy(params, k, all, newArgs.length, params.length - k);
+        m.desc = Type.getMethodDescriptor(Type.getReturnType(m.desc), all);
+        m.signature = null; m.localVariables = null; m.parameters = null;
+        m.visibleParameterAnnotations = null; m.invisibleParameterAnnotations = null;
+        m.maxLocals = Math.max(m.maxLocals + Math.max(delta, 0), s + 4);
+        // point the injector at the exact new method
+        List<AnnotationNode> anns = new ArrayList<>();
+        if (m.visibleAnnotations != null) anns.addAll(m.visibleAnnotations);
+        if (m.invisibleAnnotations != null) anns.addAll(m.invisibleAnnotations);
+        for (AnnotationNode a : anns) if (a.values != null) for (int i = 0; i < a.values.size(); i += 2)
+            if (a.values.get(i).equals("method")) a.values.set(i + 1, new ArrayList<>(List.of(r.name + r.desc)));
+    }
+
+    static InsnList defaultValue(Type t) {
+        InsnList l = new InsnList();
+        switch (t.getSort()) {
+            case Type.BOOLEAN, Type.CHAR, Type.BYTE, Type.SHORT, Type.INT -> l.add(new InsnNode(Opcodes.ICONST_0));
+            case Type.LONG -> l.add(new InsnNode(Opcodes.LCONST_0));
+            case Type.FLOAT -> l.add(new InsnNode(Opcodes.FCONST_0));
+            case Type.DOUBLE -> l.add(new InsnNode(Opcodes.DCONST_0));
+            default -> l.add(new InsnNode(Opcodes.ACONST_NULL));
+        }
+        return l;
+    }
+
+    static boolean process(ClassNode c) {
+        boolean changed = false;
+        for (Rule r : rules) if (r.kind.equals("RETARGET") && r.owner.equals(c.name)) {
+            for (MethodNode m : c.methods) if (m.name.equals(r.a)) { retarget(c, m, r); used.merge(r.toString(), 1, Integer::sum); changed = true; }
+        }
+        // annotation text edits
+        for (Rule r : rules) if (r.kind.equals("ANNOT") && r.owner.equals(c.name)) {
+            fixAnns(c.visibleAnnotations, r.a, r.b); fixAnns(c.invisibleAnnotations, r.a, r.b);
+            for (MethodNode m : c.methods) { fixAnns(m.visibleAnnotations, r.a, r.b); fixAnns(m.invisibleAnnotations, r.a, r.b); }
+            used.merge(r.toString(), 1, Integer::sum); changed = true;
+        }
+        Iterator<MethodNode> it = c.methods.iterator();
+        while (it.hasNext()) {
+            MethodNode m = it.next();
+            boolean done = false;
+            for (Rule r : rules) {
+                if (r.kind.equals("DROPMETHOD") && matches(r, c.name, m.name, m.desc)) { it.remove(); used.merge(r.toString(), 1, Integer::sum); changed = done = true; break; }
+                if ((m.access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_NATIVE)) != 0) continue;
+                if (r.kind.equals("THROW") && matches(r, c.name, m.name, m.desc)) {
+                    thrower(m, String.join(" ", r.insns)); used.merge(r.toString(), 1, Integer::sum); changed = done = true; break;
+                }
+                if (r.kind.equals("STUBCLASS") && r.owner.equals(c.name) && m.name.equals("<init>")) {
+                    m.instructions.clear(); m.tryCatchBlocks.clear(); m.localVariables = null;
+                    m.instructions.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                    m.instructions.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, c.superName, "<init>", "()V", false));
+                    m.instructions.add(new InsnNode(Opcodes.RETURN));
+                    used.merge(r.toString(), 1, Integer::sum); changed = done = true; break;
+                }
+                if ((r.kind.equals("STUB") && matches(r, c.name, m.name, m.desc))
+                        || (r.kind.equals("STUBCLASS") && r.owner.equals(c.name) && !m.name.startsWith("<"))
+                        || (r.kind.equals("STUBCLINIT") && r.owner.equals(c.name) && m.name.equals("<clinit>"))) {
+                    empty(m); used.merge(r.toString(), 1, Integer::sum); changed = done = true; break;
+                }
+                if (r.kind.equals("BODY") && matches(r, c.name, m.name, m.desc)) {
+                    body(c, m, r.a, r.b); used.merge(r.toString(), 1, Integer::sum); changed = done = true; break;
+                }
+            }
+            if (done) continue;
+            // call-site rewrites
+            for (AbstractInsnNode in : m.instructions.toArray()) {
+                if (in instanceof MethodInsnNode mi) {
+                    Rule hit = null;
+                    for (Rule r : rules) if (r.kind.equals("CALL") && matches(r, mi.owner, mi.name, mi.desc)) { hit = r; break; }
+                    if (hit == null && mi.name.equals("<init>"))
+                        for (Rule r : rules) if (r.kind.equals("NEW") && r.owner.equals(mi.owner) && r.desc.equals(mi.desc)) { hit = r; break; }
+                    if (hit != null) {
+                        if (hit.kind.equals("NEW")) removeNewDup(m, mi);
+                        m.instructions.insert(mi, parse(hit.insns));
+                        m.instructions.remove(mi);
+                        used.merge(hit.toString(), 1, Integer::sum); changed = true;
+                        continue;
+                    }
+                    if (mi.getOpcode() != Opcodes.INVOKESPECIAL && mi.getOpcode() != Opcodes.INVOKESTATIC && !mi.owner.startsWith("[")) {
+                        boolean itf = isInterface(mi.owner);
+                        if (itf && mi.getOpcode() == Opcodes.INVOKEVIRTUAL) { mi.setOpcode(Opcodes.INVOKEINTERFACE); mi.itf = true; changed = true; used.merge("auto-interface " + mi.owner, 1, Integer::sum); }
+                        else if (!itf && mi.getOpcode() == Opcodes.INVOKEINTERFACE && hier.containsKey(mi.owner)) { mi.setOpcode(Opcodes.INVOKEVIRTUAL); mi.itf = false; changed = true; used.merge("auto-class " + mi.owner, 1, Integer::sum); }
+                    } else if (mi.getOpcode() == Opcodes.INVOKESTATIC && mi.itf != isInterface(mi.owner) && hier.containsKey(mi.owner)) {
+                        mi.itf = isInterface(mi.owner); changed = true;
+                    }
+                } else if (in instanceof TypeInsnNode ti && ti.getOpcode() == Opcodes.INSTANCEOF) {
+                    for (Rule r : rules) if (r.kind.equals("INSTANCEOF") && r.owner.equals(ti.desc)) {
+                        m.instructions.insert(ti, parse(new String[]{"POP", "ICONST_0"}));
+                        m.instructions.remove(ti);
+                        used.merge(r.toString(), 1, Integer::sum); changed = true;
+                        break;
+                    }
+                } else if (in instanceof FieldInsnNode fi) {
+                    String kind = switch (fi.getOpcode()) { case Opcodes.GETFIELD -> "GET"; case Opcodes.PUTFIELD -> "PUT"; case Opcodes.GETSTATIC -> "GETSTATIC"; default -> "PUTSTATIC"; };
+                    for (Rule r : rules) if (r.kind.equals(kind) && matches(r, fi.owner, fi.name, fi.desc)) {
+                        m.instructions.insert(fi, parse(r.insns));
+                        m.instructions.remove(fi);
+                        used.merge(r.toString(), 1, Integer::sum); changed = true;
+                        break;
+                    }
+                }
+            }
+        }
+        return changed;
+    }
+
+    /** Removes the NEW/DUP that belongs to this constructor call (javac emits NEW, DUP, args..., INVOKESPECIAL). */
+    static void removeNewDup(MethodNode m, MethodInsnNode init) {
+        int depth = 0;
+        for (AbstractInsnNode p = init.getPrevious(); p != null; p = p.getPrevious()) {
+            if (p instanceof MethodInsnNode q && q.name.equals("<init>") && q.owner.equals(init.owner)) depth++;
+            if (p instanceof TypeInsnNode t && t.getOpcode() == Opcodes.NEW && t.desc.equals(init.owner)) {
+                if (depth == 0) {
+                    AbstractInsnNode dup = t.getNext();
+                    if (dup != null && dup.getOpcode() == Opcodes.DUP) m.instructions.remove(dup);
+                    m.instructions.remove(t);
+                    return;
+                }
+                depth--;
+            }
+        }
+        throw new IllegalStateException("no NEW for " + init.owner + init.desc + " in " + m.name);
+    }
+
+    public static void main(String[] a) throws Exception {
+        for (int i = 5; i < a.length; i++) {
+            Path p = Paths.get(a[i]);
+            if (Files.isDirectory(p)) { try (var s = Files.walk(p)) { for (Path j : s.filter(x -> x.toString().endsWith(".jar")).toList()) try (InputStream in = Files.newInputStream(j)) { index(in); } } }
+            else try (InputStream in = Files.newInputStream(p)) { index(in); }
+        }
+        try (InputStream in = Files.newInputStream(Paths.get(a[0]))) { index(in); }
+        Path compatClasses = Paths.get(a[3]);
+        try (var s = Files.walk(compatClasses)) {
+            for (Path f : s.filter(x -> x.toString().endsWith(".class")).toList()) {
+                ClassReader r = new ClassReader(Files.readAllBytes(f));
+                hier.put(r.getClassName(), new String[]{r.getSuperName()});
+                if ((r.getAccess() & Opcodes.ACC_INTERFACE) != 0) interfaces.add(r.getClassName());
+            }
+        }
+        for (String line : Files.readAllLines(Paths.get(a[2]))) {
+            line = line.trim();
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            String[] halves = line.split("\\s*=>\\s*", 2);
+            String[] w = halves[0].split("\\s+");
+            String[] insns = halves.length > 1 ? halves[1].trim().split("\\s+") : new String[0];
+            switch (w[0]) {
+                // RETARGET mixinClass handlerName targetName newTargetDesc [=> Ltype;: insns | F: insns]
+                case "RETARGET" -> rules.add(new Rule(w[0], w[1], w[3], w[4], insns, w[2], null));
+                case "THROW" -> rules.add(new Rule(w[0], w[1], w[2], w[3], insns, null, null));
+                case "STUBCLASS", "STUBCLINIT", "INSTANCEOF" -> rules.add(new Rule(w[0], w[1], "", "", insns, null, null));
+                case "STUB", "DROPMETHOD", "CALL", "GET", "PUT", "GETSTATIC", "PUTSTATIC" -> rules.add(new Rule(w[0], w[1], w[2], w[3], insns, null, null));
+                case "BODY" -> rules.add(new Rule(w[0], w[1], w[2], w[3], insns, insns[0], insns[1]));
+                case "NEW" -> rules.add(new Rule(w[0], w[1], "<init>", w[2], insns, null, null));
+                case "ANNOT" -> { Matcher m = Pattern.compile("\"(.*?)\"\\s+\"(.*?)\"").matcher(line); if (!m.find()) throw new IllegalArgumentException(line); rules.add(new Rule("ANNOT", w[1], "", "", insns, m.group(1), m.group(2))); }
+                default -> throw new IllegalArgumentException(line);
+            }
+        }
+        int changedClasses = 0;
+        Set<String> written = new HashSet<>();
+        // Files in the compat resources dir replace jar entries of the same name (e.g. the NOTICE).
+        Set<String> replaced = new HashSet<>();
+        if (Files.isDirectory(Paths.get(a[4])))
+            try (var s = Files.walk(Paths.get(a[4]))) {
+                s.filter(Files::isRegularFile).forEach(f -> replaced.add(Paths.get(a[4]).relativize(f).toString().replace('\\', '/')));
+            }
+        try (ZipFile in = new ZipFile(a[0]); ZipOutputStream out = new ZipOutputStream(new FileOutputStream(a[1]))) {
+            for (ZipEntry e : Collections.list(in.entries())) {
+                String name = e.getName();
+                if (replaced.contains(name)) { System.out.println("replaced " + name); continue; }
+                byte[] b = in.getInputStream(e).readAllBytes();
+                if (name.endsWith(".class") && (name.startsWith("net/spectre/") || name.startsWith("com/example/"))) {
+                    ClassNode c = new ClassNode();
+                    new ClassReader(b).accept(c, 0);
+                    if (process(c)) {
+                        Writer w = new Writer();
+                        c.accept(w);
+                        b = w.toByteArray();
+                        changedClasses++;
+                    }
+                }
+                ZipEntry ne = new ZipEntry(name);
+                ne.setTime(e.getTime());
+                out.putNextEntry(ne); out.write(b); out.closeEntry();
+                written.add(name);
+            }
+            for (Path root : new Path[]{compatClasses, Paths.get(a[4])}) {
+                if (!Files.isDirectory(root)) continue;
+                try (var s = Files.walk(root)) {
+                    for (Path f : s.filter(Files::isRegularFile).toList()) {
+                        String name = root.relativize(f).toString().replace('\\', '/');
+                        if (!written.add(name)) throw new IllegalStateException("duplicate " + name);
+                        out.putNextEntry(new ZipEntry(name)); out.write(Files.readAllBytes(f)); out.closeEntry();
+                    }
+                }
+            }
+        }
+        for (Rule r : rules) if (!used.containsKey(r.toString())) System.out.println("WARNING unused rule: " + r.kind + " " + r.owner + " " + r.name + " " + r.desc);
+        used.keySet().stream().filter(k -> k.startsWith("auto-")).sorted().forEach(k -> System.out.println("  " + k + " x" + used.get(k)));
+        System.out.println("fixed " + changedClasses + " classes -> " + a[1]);
+    }
+}
+</script>
+<script type="text/plain" id="src17">
+// Rewrites a client jar for a newer Minecraft: renames classes/methods/fields per a mapping file
+// (also inside mixin annotation strings), and drops mixins listed as "DROPMIXIN <class>" from the
+// mixin configs. Usage: java Remap <in.jar> <out.jar> <mapping.txt>
+// Mapping lines:  CLASS old/Name new/Name
+//                 METHOD owner name desc newName
+//                 FIELD owner name newName
+//                 DROPMIXIN com/example/client/mixin/Foo
+//                 STR "old text" "new text"     (replaced in fabric.mod.json and mixin json files)
+import org.objectweb.asm.*;
+import org.objectweb.asm.commons.*;
+import org.objectweb.asm.tree.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import java.util.regex.*;
+import java.util.zip.*;
+
+public class Remap {
+    static final Map<String, String> map = new HashMap<>();
+    static final Map<String, String> classes = new HashMap<>();
+    static final Set<String> drop = new HashSet<>();
+    static final List<String[]> strs = new ArrayList<>();
+
+    static String mapDescStrings(String s) {
+        // class names inside descriptors ("Lfoo/Bar;"), plain internal names and dotted names
+        Matcher m = Pattern.compile("L([A-Za-z0-9_/$]+);").matcher(s);
+        StringBuilder sb = new StringBuilder();
+        while (m.find()) m.appendReplacement(sb, Matcher.quoteReplacement("L" + classes.getOrDefault(m.group(1), m.group(1)) + ";"));
+        m.appendTail(sb);
+        String r = sb.toString();
+        if (classes.containsKey(r)) r = classes.get(r);
+        String dotted = r.replace('.', '/');
+        if (r.contains(".") && classes.containsKey(dotted)) r = classes.get(dotted).replace('/', '.');
+        // member renames inside @At targets: Lowner;name(desc) / Lowner;name:desc
+        Matcher t = Pattern.compile("^L([A-Za-z0-9_/$]+);([A-Za-z0-9_$<>]+)(\\(.*|:.*)$").matcher(r);
+        if (t.matches()) {
+            String owner = t.group(1), name = t.group(2), rest = t.group(3);
+            String nn = rest.startsWith("(") ? map.get(owner + "." + name + rest) : map.get(owner + "." + name);
+            if (nn != null) r = "L" + owner + ";" + nn + rest;
+        }
+        return r;
+    }
+
+    static Object fixValue(Object v) {
+        if (v instanceof String s) return mapDescStrings(s);
+        if (v instanceof AnnotationNode a) { fixAnn(a); return a; }
+        if (v instanceof List<?> l) { List<Object> r = new ArrayList<>(); for (Object o : l) r.add(fixValue(o)); return r; }
+        return v;
+    }
+
+    static void fixAnn(AnnotationNode a) {
+        if (a.values == null) return;
+        for (int i = 1; i < a.values.size(); i += 2) a.values.set(i, fixValue(a.values.get(i)));
+    }
+
+    static void fixAnns(List<AnnotationNode> l) { if (l != null) for (AnnotationNode a : l) fixAnn(a); }
+
+    public static void main(String[] a) throws Exception {
+        for (String line : Files.readAllLines(Paths.get(a[2]))) {
+            line = line.trim();
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            String[] w = line.split("\\s+");
+            switch (w[0]) {
+                case "CLASS" -> { map.put(w[1], w[2]); classes.put(w[1], w[2]); }
+                case "METHOD" -> map.put(w[1] + "." + w[2] + w[3], w[4]);
+                case "FIELD" -> map.put(w[1] + "." + w[2], w[3]);
+                case "DROPMIXIN" -> drop.add(w[1]);
+                case "STR" -> { Matcher m = Pattern.compile("\"((?:\\\\.|[^\"\\\\])*)\"\\s+\"((?:\\\\.|[^\"\\\\])*)\"").matcher(line); if (m.find()) strs.add(new String[]{m.group(1).replace("\\\"", "\""), m.group(2).replace("\\\"", "\"")}); else throw new IllegalArgumentException(line); }
+                default -> throw new IllegalArgumentException(line);
+            }
+        }
+        SimpleRemapper rm = new SimpleRemapper(Opcodes.ASM9, map);
+        int n = 0;
+        try (ZipFile in = new ZipFile(a[0]); ZipOutputStream out = new ZipOutputStream(new FileOutputStream(a[1]))) {
+            for (ZipEntry e : Collections.list(in.entries())) {
+                byte[] b = in.getInputStream(e).readAllBytes();
+                String name = e.getName();
+                if (name.endsWith(".class") && !name.startsWith("META-INF/")) {
+                    String cn = name.substring(0, name.length() - 6);
+                    if (drop.contains(cn)) continue;
+                    ClassReader cr = new ClassReader(b);
+                    ClassNode node = new ClassNode();
+                    cr.accept(new ClassRemapper(node, rm), 0);
+                    fixAnns(node.visibleAnnotations); fixAnns(node.invisibleAnnotations);
+                    for (MethodNode m : node.methods) { fixAnns(m.visibleAnnotations); fixAnns(m.invisibleAnnotations); }
+                    for (FieldNode f : node.fields) { fixAnns(f.visibleAnnotations); fixAnns(f.invisibleAnnotations); }
+                    ClassWriter cw = new ClassWriter(0);
+                    node.accept(cw);
+                    b = cw.toByteArray();
+                    name = node.name + ".class";
+                    n++;
+                } else if (name.endsWith(".json") && !name.contains("/")) {
+                    String s = new String(b, StandardCharsets.UTF_8);
+                    for (String d : drop) {
+                        String simple = d.substring(d.lastIndexOf('/') + 1);
+                        s = s.replaceAll("\\s*\"" + Pattern.quote(simple) + "\",?", "");
+                    }
+                    s = s.replaceAll(",(\\s*\\])", "$1");
+                    for (String[] r : strs) s = s.replace(r[0], r[1]);
+                    b = s.getBytes(StandardCharsets.UTF_8);
+                } else if (name.endsWith(".accesswidener")) {
+                    String s = new String(b, StandardCharsets.UTF_8);
+                    for (var c : classes.entrySet()) s = s.replace(c.getKey() + " ", c.getValue() + " ").replace("L" + c.getKey() + ";", "L" + c.getValue() + ";");
+                    b = s.getBytes(StandardCharsets.UTF_8);
+                }
+                ZipEntry ne = new ZipEntry(name);
+                ne.setTime(e.getTime());
+                out.putNextEntry(ne);
+                out.write(b);
+                out.closeEntry();
+            }
+        }
+        System.out.println("remapped " + n + " classes, dropped " + drop.size() + " mixins -> " + a[1]);
+    }
+}
+</script>
+<script type="text/plain" id="src18">
+// Doglover Client 26.3 port (GPL-3.0-only, like Spectre).
+// Stands in for imgui-java's ImGuiImplGlfw, which cannot work on Minecraft 26.3 (no GLFW).
+// It keeps the same method names so the client's GUI manager (which subclasses it) is unchanged,
+// and receives input from Minecraft's own mouse/keyboard handlers through CompatInputMixins
+// instead of GLFW callbacks. Key numbers arriving here are already GLFW numbers (see Keys).
+package net.spectre.client.compat;
+
+import imgui.ImGui;
+import imgui.ImGuiIO;
+import imgui.flag.ImGuiKey;
+import net.minecraft.client.Minecraft;
+import com.mojang.blaze3d.platform.Window;
+
+public class ImGuiImplSdl {
+    static volatile ImGuiImplSdl active;
+    /** Set when the GUI manager hands a key back to Minecraft (see GlfwKeyCallback.FORWARD). */
+    static boolean forwardToMinecraft;
+
+    protected long windowPtr;
+    private long lastNanos;
+
+    public ImGuiImplSdl() {}
+
+    public boolean init(long window, boolean installCallbacks) {
+        this.windowPtr = window;
+        ImGuiIO io = ImGui.getIO();
+        io.setBackendPlatformName("doglover_imgui_mc26.3");
+        active = this;
+        return true;
+    }
+
+    public void newFrame() {
+        ImGuiIO io = ImGui.getIO();
+        Window w = Minecraft.getInstance().getWindow();
+        int sw = Math.max(1, w.getScreenWidth()), sh = Math.max(1, w.getScreenHeight());
+        io.setDisplaySize(sw, sh);
+        io.setDisplayFramebufferScale((float) w.getWidth() / sw, (float) w.getHeight() / sh);
+        long now = System.nanoTime();
+        io.setDeltaTime(lastNanos == 0 ? 1f / 60f : Math.max(1e-5f, (now - lastNanos) / 1e9f));
+        lastNanos = now;
+        updateMouseData();
+        updateTextInput(io.getWantTextInput());
+    }
+
+    /** SDL3 only sends typed characters while text input is on; 26.3 turns it on for vanilla text boxes only. */
+    private static final Object TEXT_OWNER = new Object();
+    private boolean textInputOn;
+
+    private void updateTextInput(boolean want) {
+        if (want == textInputOn) return;
+        textInputOn = want;
+        var tim = Minecraft.getInstance().textInputManager();
+        if (want) tim.startTextInput(TEXT_OWNER); else tim.stopTextInput(TEXT_OWNER);
+    }
+
+    public void shutdown() {
+        if (active == this) active = null;
+    }
+
+    // ---- callbacks (same shape as ImGuiImplGlfw; the client overrides some of them) ----
+
+    public void keyCallback(long window, int key, int scancode, int action, int mods) {
+        // ImGuiImplGlfw.init(window, true) chained every key on to Minecraft's own callback after ImGui
+        // saw it (this is how Escape reaches ImGuiScreen.keyPressed), so do the same.
+        forwardToMinecraft = true;
+        ImGuiIO io = ImGui.getIO();
+        updateMods(io, mods);
+        if (action != 0 && action != 1) return; // repeats are generated by ImGui itself
+        int k = Keys.glfwToImGui(key);
+        if (k != ImGuiKey.None) io.addKeyEvent(k, action == 1);
+    }
+
+    public void cursorPosCallback(long window, double x, double y) {
+        ImGui.getIO().addMousePosEvent((float) x, (float) y);
+    }
+
+    public void mouseButtonCallback(long window, int button, int action, int mods) {
+        if (button < 0 || button > 4) return;
+        ImGuiIO io = ImGui.getIO();
+        updateMods(io, mods);
+        io.addMouseButtonEvent(button, action == 1);
+    }
+
+    public void scrollCallback(long window, double x, double y) {
+        ImGui.getIO().addMouseWheelEvent((float) x, (float) y);
+    }
+
+    public void charCallback(long window, int c) {
+        ImGui.getIO().addInputCharacter(c);
+    }
+
+    public void monitorCallback(long monitor, int event) {}
+
+    public void windowFocusCallback(long window, int focused) {
+        ImGui.getIO().addFocusEvent(focused != 0);
+    }
+
+    /** Like ImGuiImplGlfw: each frame, give ImGui the cursor position while the window has focus. */
+    protected void updateMouseData() {
+        Minecraft mc = Minecraft.getInstance();
+        if (!mc.getWindow().isFocused()) return;
+        ImGui.getIO().addMousePosEvent((float) mc.mouseHandler.xpos(), (float) mc.mouseHandler.ypos());
+    }
+
+    private static void updateMods(ImGuiIO io, int mods) {
+        io.addKeyEvent(ImGuiKey.ImGuiMod_Shift, (mods & 1) != 0);
+        io.addKeyEvent(ImGuiKey.ImGuiMod_Ctrl, (mods & 2) != 0);
+        io.addKeyEvent(ImGuiKey.ImGuiMod_Alt, (mods & 4) != 0);
+        io.addKeyEvent(ImGuiKey.ImGuiMod_Super, (mods & 8) != 0);
+    }
+
+    // ---- entry points used by CompatInputMixins (all numbers already in GLFW form) ----
+
+    /** Returns true when Minecraft should still handle the key itself. */
+    public static boolean onKey(int key, int scancode, int action, int mods) {
+        ImGuiImplSdl a = active;
+        if (a == null) return true;
+        forwardToMinecraft = false;
+        try {
+            a.keyCallback(a.windowPtr, key, scancode, action, mods);
+        } catch (Throwable t) {
+            return true;
+        }
+        return forwardToMinecraft;
+    }
+
+    public static void onMouseButton(int button, int action, int mods) {
+        ImGuiImplSdl a = active;
+        if (a != null) try { a.mouseButtonCallback(a.windowPtr, button, action, mods); } catch (Throwable ignored) {}
+    }
+
+    public static void onScroll(double x, double y) {
+        ImGuiImplSdl a = active;
+        if (a != null) try { a.scrollCallback(a.windowPtr, x, y); } catch (Throwable ignored) {}
+    }
+
+    public static void onCursor(double x, double y) {
+        ImGuiImplSdl a = active;
+        if (a != null) try { a.cursorPosCallback(a.windowPtr, x, y); } catch (Throwable ignored) {}
+    }
+
+    public static void onChar(int codepoint) {
+        ImGuiImplSdl a = active;
+        if (a != null) try { a.charCallback(a.windowPtr, codepoint); } catch (Throwable ignored) {}
+    }
+}
+</script>
+<script type="text/plain" id="src19">
+// Doglover Client 26.3 port (GPL-3.0-only, like Spectre).
+// Stand-ins for Minecraft 26.2 calls that 26.3 removed or changed. The 26.3 jar build
+// (port/mc26.3.fixes) points the old call sites here; for instance methods the old receiver
+// is the first argument.
+package net.spectre.client.compat;
+
+import com.mojang.blaze3d.Blaze3D;
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.Window;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
+import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.ShaderType;
+import com.mojang.renderpearl.api.pipeline.UniformType;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonInfo;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.SubmitNodeStorage;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.model.Model;
+import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
+import net.minecraft.util.Util;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.SwingAnimationType;
+import net.minecraft.world.item.component.PiercingWeapon;
+import net.minecraft.world.item.component.SwingAnimation;
+
+import java.net.URI;
+import java.nio.file.Path;
+import java.util.Optional;
+import java.util.OptionalDouble;
+import java.util.function.Consumer;
+
+public final class Compat {
+    private Compat() {}
+
+    // ---------------- input (client side keeps GLFW numbers, Minecraft 26.3 uses SDL) ----------------
+
+    public static boolean isKeyDown(Window window, int glfwKey) {
+        int sdl = Keys.glfwToSdl(glfwKey);
+        return sdl > 0 && InputConstants.isKeyDown(sdl);
+    }
+
+    /** InputConstants.Key.getValue() as a GLFW number (keys and mouse buttons). */
+    public static int keyValue(InputConstants.Key key) {
+        int v = key.getValue();
+        if (key.getType() == InputConstants.Type.MOUSE) return Keys.buttonSdlToGlfw(v);
+        if (key.getType() == InputConstants.Type.KEYBOARD) return Keys.sdlToGlfw(v);
+        return v;
+    }
+
+    public static int key(KeyEvent e) { return Keys.sdlToGlfw(e.key()); }
+    public static int scancode(KeyEvent e) { return e.key(); }
+    public static int modifiers(KeyEvent e) { return Keys.modsSdlToGlfw(e.modifiers()); }
+    public static int button(MouseButtonInfo i) { return Keys.buttonSdlToGlfw(i.button()); }
+    public static int modifiers(MouseButtonInfo i) { return Keys.modsSdlToGlfw(i.modifiers()); }
+
+    public static KeyEvent newKeyEvent(int glfwKey, int scancode, int glfwMods) {
+        int sdl = Keys.glfwToSdl(glfwKey);
+        int keycode = 0;
+        try { keycode = org.lwjgl.sdl.SDLKeyboard.SDL_GetKeyFromScancode(sdl, (short) 0, false); } catch (Throwable ignored) {}
+        return new KeyEvent(sdl, keycode, Keys.modsGlfwToSdl(glfwMods));
+    }
+
+    public static MouseButtonInfo newMouseButtonInfo(int glfwButton, int glfwMods) {
+        return new MouseButtonInfo(Keys.buttonGlfwToSdl(glfwButton), Keys.modsGlfwToSdl(glfwMods));
+    }
+
+    public static KeyMapping newKeyMapping(String name, InputConstants.Type type, int glfwKey, KeyMapping.Category category) {
+        int v = glfwKey;
+        if (type == InputConstants.Type.KEYBOARD) v = glfwKey < 0 ? -1 : Keys.glfwToSdl(glfwKey);
+        else if (type == InputConstants.Type.MOUSE) v = Keys.buttonGlfwToSdl(glfwKey);
+        return new KeyMapping(name, type, v, category);
+    }
+
+    // ---------------- swinging ----------------
+
+    public static void swing(LocalPlayer player, InteractionHand hand) {
+        player.swing(hand, SwingAnimation.DEFAULT, false);
+    }
+
+    public static void piercingAttack(MultiPlayerGameMode gm, PiercingWeapon weapon) {
+        gm.piercingAttack(SwingAnimation.DEFAULT, weapon);
+    }
+
+    public static HumanoidArm attackArm(AvatarRenderState s) {
+        if (s.currentSwing == null || s.currentSwing.hand() == InteractionHand.MAIN_HAND) return s.mainArm;
+        return s.mainArm.getOpposite();
+    }
+
+    public static float attackTime(AvatarRenderState s) { return s.swingAnimation; }
+
+    public static SwingAnimationType swingAnimationType(AvatarRenderState s) {
+        return s.currentSwing == null ? SwingAnimation.DEFAULT.type() : s.currentSwing.animation().type();
+    }
+
+    // ---------------- misc removed helpers ----------------
+
+    public static void openPath(Util.OS os, Path path) { Blaze3D.openPath(path); }
+    public static void openUri(Util.OS os, String uri) { Blaze3D.openUri(URI.create(uri)); }
+
+    public static Consumer<ClientboundLevelChunkPacketData.BlockEntityTagOutput> blockEntityTags(ClientboundLevelChunkPacketData data, int x, int z) {
+        return out -> data.forEachBlockEntityTag(x, z, out);
+    }
+
+    public static boolean shade(BakedQuad.MaterialInfo info) { return true; }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static void submitModel(SubmitNodeStorage storage, Model model, Object state, com.mojang.blaze3d.vertex.PoseStack pose,
+                                   net.minecraft.client.renderer.rendertype.RenderType type, int light, int overlay, int color,
+                                   TextureAtlasSprite sprite, int outline, Object crumbling) {
+        storage.submitModel(model, state, pose, type, light, overlay, color, sprite, outline);
+    }
+
+    public static RuntimeException unavailable(String what) {
+        return new UnsupportedOperationException(what + " is not available in the Minecraft 26.3 build of Doglover Client");
+    }
+
+
+    // ---------------- ImGui target ----------------
+    // 26.3 draws the frame into the main render target and copies it to the window at the end, so
+    // the GUI has to draw into that target (the window framebuffer would be painted over).
+
+    private static int guiFbo, guiFboTexture, previousFbo;
+
+    public static void bindGuiTarget(int target, int fbo) {
+        previousFbo = org.lwjgl.opengl.GL11.glGetInteger(org.lwjgl.opengl.GL30.GL_FRAMEBUFFER_BINDING);
+        if (fbo == 0) {
+            try {
+                var tex = Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTexture();
+                int id = ((com.mojang.renderpearl.backend.opengl.GlTexture) tex).glId();
+                if (guiFbo == 0) guiFbo = org.lwjgl.opengl.GL30.glGenFramebuffers();
+                org.lwjgl.opengl.GL30.glBindFramebuffer(target, guiFbo);
+                if (guiFboTexture != id) {
+                    org.lwjgl.opengl.GL30.glFramebufferTexture2D(target, org.lwjgl.opengl.GL30.GL_COLOR_ATTACHMENT0, org.lwjgl.opengl.GL11.GL_TEXTURE_2D, id, 0);
+                    guiFboTexture = id;
+                }
+                return;
+            } catch (Throwable ignored) {}
+        }
+        org.lwjgl.opengl.GL30.glBindFramebuffer(target, fbo);
+    }
+
+    public static void renderDrawData(imgui.gl3.ImGuiImplGl3 gl3, imgui.ImDrawData data) {
+        try {
+            gl3.renderDrawData(data);
+        } finally {
+            org.lwjgl.opengl.GL30.glBindFramebuffer(org.lwjgl.opengl.GL30.GL_FRAMEBUFFER, previousFbo);
+        }
+        testShot();
+    }
+
+    /** Test builds only: with -Ddoglover.autoshot, a "shot.request" file in the game folder saves one screenshot (GUI included). */
+    private static final boolean AUTOSHOT = Boolean.getBoolean("doglover.autoshot");
+
+    private static void testShot() {
+        if (!AUTOSHOT) return;
+        Minecraft mc = Minecraft.getInstance();
+        java.io.File req = new java.io.File(mc.gameDirectory, "shot.request");
+        if (req.exists() && req.delete())
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, mc.gameRenderer.mainRenderTarget(), msg -> {});
+    }
+
+    // ---------------- rendering ----------------
+
+    /** 26.2 had RenderSystem.outputColor/DepthTextureOverride; 26.3 passes targets explicitly. */
+    public static GpuTextureView outputColorTextureOverride;
+    public static GpuTextureView outputDepthTextureOverride;
+
+    public static final BindGroupLayout MATRICES_PROJECTION = BindGroupLayout.builder()
+            .withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER)
+            .withUniform("Projection", UniformType.UNIFORM_BUFFER)
+            .build();
+
+    public static BindGroupLayout.Builder withSampler(BindGroupLayout.Builder b, String name) {
+        return b.withUniform(name, UniformType.COMBINED_IMAGE_SAMPLER);
+    }
+
+    public static void setPipeline(RenderPass pass, RenderPipeline pipeline) {
+        pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+    }
+
+    public static CompiledRenderPipeline precompile(Object device, RenderPipeline pipeline) {
+        try { return RenderSystem.getCompiledPipelineNullable(pipeline); } catch (Throwable t) { return null; }
+    }
+
+    public static boolean isValid(CompiledRenderPipeline p) { return p != null && !p.isClosed(); }
+
+    public static net.minecraft.resources.Identifier fragmentShader(RenderPipeline p) {
+        return p.getShaders().get(ShaderType.FRAGMENT);
+    }
+
+    public static TextureTarget newTextureTarget(String name, int w, int h, boolean depth, GpuFormat color) {
+        return new TextureTarget(name, w, h, color, depth ? GpuFormat.D32_FLOAT : null);
+    }
+
+    private static GpuTextureView[] targets() {
+        GpuTextureView color = outputColorTextureOverride, depth = outputDepthTextureOverride;
+        if (color == null) {
+            RenderTarget main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
+            color = main.getColorTextureView();
+            if (depth == null) depth = main.getDepthTextureView();
+        }
+        return new GpuTextureView[]{color, depth};
+    }
+
+    public static void renderAllFeatures(FeatureRenderDispatcher dispatcher, SubmitNodeStorage storage) {
+        GpuTextureView[] t = targets();
+        try (FeatureRenderDispatcher.PreparedFrame frame = dispatcher.prepareFrame(storage)) {
+            if (frame.isEmpty()) return;
+            try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder()
+                    .createRenderPass(() -> "Doglover features", t[0], Optional.empty(), t[1], OptionalDouble.empty())) {
+                RenderSystem.bindDefaultUniforms(pass);
+                FeatureRenderDispatcher.renderAllFeatures(pass, frame);
+            }
+        }
+    }
+
+    public static void executeOutline(FeatureRenderDispatcher.PreparedFrame frame) {
+        GpuTextureView[] t = targets();
+        try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder()
+                .createRenderPass(() -> "Doglover outline", t[0], Optional.empty(), t[1], OptionalDouble.empty())) {
+            RenderSystem.bindDefaultUniforms(pass);
+            frame.executeOutline(pass);
+        }
+    }
+}
+</script>
+<script type="text/plain" id="src20">
+// Doglover Client 26.3 port (GPL-3.0-only, like Spectre).
+// The few GLFW functions the client calls, re-done on top of Minecraft 26.3 / SDL3. The jar's
+// references to org.lwjgl.glfw.GLFW are pointed here when the 26.3 jar is built (port/mc26.3.map).
+// Key and button numbers stay in GLFW form on this side.
+package net.spectre.client.compat;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.Window;
+import net.minecraft.client.Minecraft;
+import org.lwjgl.sdl.SDLMouse;
+import org.lwjgl.sdl.SDLProperties;
+import org.lwjgl.sdl.SDLVideo;
+
+public final class GlfwShim {
+    private GlfwShim() {}
+
+    public static final int GLFW_FOCUSED = 0x00020001;
+
+    public static int glfwGetKey(long window, int key) {
+        int sdl = Keys.glfwToSdl(key);
+        return sdl > 0 && InputConstants.isKeyDown(sdl) ? 1 : 0;
+    }
+
+    public static int glfwGetMouseButton(long window, int button) {
+        int mask;
+        try {
+            mask = SDLMouse.SDL_GetMouseState((java.nio.FloatBuffer) null, (java.nio.FloatBuffer) null);
+        } catch (Throwable t) {
+            var mh = Minecraft.getInstance().mouseHandler;
+            return switch (button) {
+                case 0 -> mh.isLeftPressed() ? 1 : 0;
+                case 1 -> mh.isRightPressed() ? 1 : 0;
+                case 2 -> mh.isMiddlePressed() ? 1 : 0;
+                default -> 0;
+            };
+        }
+        int sdl = Keys.buttonGlfwToSdl(button);
+        return (mask & (1 << (sdl - 1))) != 0 ? 1 : 0;
+    }
+
+    public static void glfwGetCursorPos(long window, double[] x, double[] y) {
+        var mh = Minecraft.getInstance().mouseHandler;
+        if (x != null && x.length > 0) x[0] = mh.xpos();
+        if (y != null && y.length > 0) y[0] = mh.ypos();
+    }
+
+    public static String glfwGetKeyName(int key, int scancode) {
+        int sdl = Keys.glfwToSdl(key);
+        if (sdl <= 0) return null;
+        try {
+            String s = InputConstants.Type.KEYBOARD.getOrCreate(sdl).getDisplayName().getString();
+            return s != null && s.codePointCount(0, s.length()) == 1 ? s.toLowerCase(java.util.Locale.ROOT) : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    public static int glfwGetPlatform() { return 0; }
+
+    public static int glfwGetWindowAttrib(long window, int attrib) {
+        if (attrib == GLFW_FOCUSED) return Minecraft.getInstance().getWindow().isFocused() ? 1 : 0;
+        return 0;
+    }
+
+    public static long glfwGetWindowMonitor(long window) { return 0L; }
+    public static void glfwSetWindowAttrib(long window, int attrib, int value) {}
+    public static void glfwSetWindowMonitor(long window, long monitor, int x, int y, int w, int h, int refresh) {}
+
+    /** The GUI manager asks for Minecraft's key callback once so it can hand keys back; see GlfwKeyCallback. */
+    public static GlfwKeyCallback glfwSetKeyCallback(long window, GlfwKeyCallbackI cb) {
+        return cb == null ? GlfwKeyCallback.FORWARD : null;
+    }
+
+    public static GlfwMonitorCallback glfwSetMonitorCallback(GlfwMonitorCallbackI cb) { return null; }
+
+    /** Native Win32 window handle of the game window (used by the stream overlay). */
+    public static long glfwGetWin32Window(long window) {
+        try {
+            Window w = Minecraft.getInstance().getWindow();
+            int props = SDLVideo.SDL_GetWindowProperties(w.handle());
+            return SDLProperties.SDL_GetPointerProperty(props, SDLVideo.SDL_PROP_WINDOW_WIN32_HWND_POINTER, 0L);
+        } catch (Throwable t) {
+            return 0L;
+        }
+    }
+}
+</script>
+<script type="text/plain" id="src21">
+// Doglover Client 26.3 port (GPL-3.0-only, like Spectre).
+// Minecraft 26.3 moved from GLFW to SDL3, so key numbers changed (A was 65, now 4). The client
+// was written with GLFW numbers everywhere, including saved keybinds, so we translate at the edge:
+// numbers coming from Minecraft become GLFW numbers, numbers going to Minecraft become SDL ones.
+package net.spectre.client.compat;
+
+import imgui.flag.ImGuiKey;
+
+public final class Keys {
+    private Keys() {}
+
+    private static final int[] GLFW_TO_SDL = new int[512];
+    private static final int[] SDL_TO_GLFW = new int[512];
+    private static final int[] GLFW_TO_IMGUI = new int[512];
+
+    private static void map(int glfw, int sdl, int imgui) {
+        GLFW_TO_SDL[glfw] = sdl;
+        if (SDL_TO_GLFW[sdl] == 0) SDL_TO_GLFW[sdl] = glfw;
+        GLFW_TO_IMGUI[glfw] = imgui;
+    }
+
+    static {
+        for (int i = 0; i < 26; i++) map(65 + i, 4 + i, ImGuiKey.A + i);                       // A..Z
+        for (int i = 1; i <= 9; i++) map(48 + i, 29 + i, ImGuiKey._0 + i);                    // 1..9
+        map(48, 39, ImGuiKey._0);                                                              // 0
+        for (int i = 0; i < 12; i++) map(290 + i, 58 + i, ImGuiKey.F1 + i);                    // F1..F12
+        for (int i = 0; i < 12; i++) map(302 + i, 104 + i, ImGuiKey.None);                    // F13..F24
+        map(257, 40, ImGuiKey.Enter);
+        map(256, 41, ImGuiKey.Escape);
+        map(259, 42, ImGuiKey.Backspace);
+        map(258, 43, ImGuiKey.Tab);
+        map(32, 44, ImGuiKey.Space);
+        map(45, 45, ImGuiKey.Minus);
+        map(61, 46, ImGuiKey.Equal);
+        map(91, 47, ImGuiKey.LeftBracket);
+        map(93, 48, ImGuiKey.RightBracket);
+        map(92, 49, ImGuiKey.Backslash);
+        map(59, 51, ImGuiKey.Semicolon);
+        map(39, 52, ImGuiKey.Apostrophe);
+        map(96, 53, ImGuiKey.GraveAccent);
+        map(44, 54, ImGuiKey.Comma);
+        map(46, 55, ImGuiKey.Period);
+        map(47, 56, ImGuiKey.Slash);
+        map(280, 57, ImGuiKey.CapsLock);
+        map(283, 70, ImGuiKey.PrintScreen);
+        map(281, 71, ImGuiKey.ScrollLock);
+        map(284, 72, ImGuiKey.Pause);
+        map(260, 73, ImGuiKey.Insert);
+        map(268, 74, ImGuiKey.Home);
+        map(266, 75, ImGuiKey.PageUp);
+        map(261, 76, ImGuiKey.Delete);
+        map(269, 77, ImGuiKey.End);
+        map(267, 78, ImGuiKey.PageDown);
+        map(262, 79, ImGuiKey.RightArrow);
+        map(263, 80, ImGuiKey.LeftArrow);
+        map(264, 81, ImGuiKey.DownArrow);
+        map(265, 82, ImGuiKey.UpArrow);
+        map(282, 83, ImGuiKey.NumLock);
+        map(331, 84, ImGuiKey.KeypadDivide);
+        map(332, 85, ImGuiKey.KeypadMultiply);
+        map(333, 86, ImGuiKey.KeypadSubtract);
+        map(334, 87, ImGuiKey.KeypadAdd);
+        map(335, 88, ImGuiKey.KeypadEnter);
+        for (int i = 1; i <= 9; i++) map(320 + i, 88 + i, ImGuiKey.Keypad0 + i);              // KP1..KP9
+        map(320, 98, ImGuiKey.Keypad0);
+        map(330, 99, ImGuiKey.KeypadDecimal);
+        map(162, 100, ImGuiKey.None);                                                          // non-US backslash
+        map(348, 101, ImGuiKey.Menu);
+        map(336, 103, ImGuiKey.KeypadEqual);
+        map(341, 224, ImGuiKey.LeftCtrl);
+        map(340, 225, ImGuiKey.LeftShift);
+        map(342, 226, ImGuiKey.LeftAlt);
+        map(343, 227, ImGuiKey.LeftSuper);
+        map(345, 228, ImGuiKey.RightCtrl);
+        map(344, 229, ImGuiKey.RightShift);
+        map(346, 230, ImGuiKey.RightAlt);
+        map(347, 231, ImGuiKey.RightSuper);
+    }
+
+    /** GLFW key number (what the client uses) to SDL scancode (what Minecraft 26.3 uses). */
+    public static int glfwToSdl(int key) {
+        if (key < 0 || key >= GLFW_TO_SDL.length) return key < 0 ? key : 0;
+        return GLFW_TO_SDL[key];
+    }
+
+    /** SDL scancode to GLFW key number; unknown keys become -1 (GLFW_KEY_UNKNOWN). */
+    public static int sdlToGlfw(int key) {
+        if (key <= 0 || key >= SDL_TO_GLFW.length) return -1;
+        int g = SDL_TO_GLFW[key];
+        return g == 0 ? -1 : g;
+    }
+
+    public static int glfwToImGui(int key) {
+        return key < 0 || key >= GLFW_TO_IMGUI.length ? ImGuiKey.None : GLFW_TO_IMGUI[key];
+    }
+
+    // Mouse buttons: GLFW 0 left, 1 right, 2 middle, 3/4 side; SDL 1 left, 2 middle, 3 right, 4/5 side.
+    public static int buttonSdlToGlfw(int b) {
+        return switch (b) { case 1 -> 0; case 2 -> 2; case 3 -> 1; default -> b - 1; };
+    }
+
+    public static int buttonGlfwToSdl(int b) {
+        return switch (b) { case 0 -> 1; case 1 -> 3; case 2 -> 2; default -> b + 1; };
+    }
+
+    // Modifiers: GLFW shift 1, ctrl 2, alt 4, super 8, caps 16, num 32. SDL keymod bits.
+    public static int modsSdlToGlfw(int m) {
+        int r = 0;
+        if ((m & 0x0003) != 0) r |= 1;
+        if ((m & 0x00C0) != 0) r |= 2;
+        if ((m & 0x0300) != 0) r |= 4;
+        if ((m & 0x0C00) != 0) r |= 8;
+        if ((m & 0x2000) != 0) r |= 16;
+        if ((m & 0x1000) != 0) r |= 32;
+        return r;
+    }
+
+    public static int modsGlfwToSdl(int m) {
+        int r = 0;
+        if ((m & 1) != 0) r |= 0x0001;
+        if ((m & 2) != 0) r |= 0x0040;
+        if ((m & 4) != 0) r |= 0x0100;
+        if ((m & 8) != 0) r |= 0x0400;
+        if ((m & 16) != 0) r |= 0x2000;
+        if ((m & 32) != 0) r |= 0x1000;
+        return r;
+    }
+
+    /** 26.3 uses -1 for "repeat"; GLFW used 2. */
+    public static int actionSdlToGlfw(int a) { return a == -1 ? 2 : a; }
+}
+</script>
+<script type="text/plain" id="src22">
+// Doglover Client 26.3 port (GPL-3.0-only, like Spectre).
+// Sends key presses and typed characters to the ImGui GUI before Minecraft sees them. Keys the GUI
+// wants are not passed on (the same rule the client used with GLFW on 26.2).
+package net.spectre.client.compat.mixin;
+
+import net.minecraft.client.KeyboardHandler;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.spectre.client.compat.ImGuiImplSdl;
+import net.spectre.client.compat.Keys;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(value = KeyboardHandler.class, priority = 500)
+public abstract class CompatKeyboardMixin {
+    @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true)
+    private void doglover$keyPress(long window, int action, KeyEvent event, CallbackInfo ci) {
+        int key = Keys.sdlToGlfw(event.key());
+        if (!ImGuiImplSdl.onKey(key, event.key(), Keys.actionSdlToGlfw(action), Keys.modsSdlToGlfw(event.modifiers()))) ci.cancel();
+    }
+
+    @Inject(method = "charTyped", at = @At("HEAD"))
+    private void doglover$charTyped(long window, CharacterEvent event, CallbackInfo ci) {
+        ImGuiImplSdl.onChar(event.codepoint());
+    }
+}
+</script>
+<script type="text/plain" id="src23">
+// Doglover Client 26.3 port (GPL-3.0-only, like Spectre).
+// Feeds mouse movement, clicks and scrolling to the ImGui GUI. Minecraft still gets every event,
+// as it did with GLFW on 26.2 (the GUI is a Minecraft screen, so clicks land there anyway).
+package net.spectre.client.compat.mixin;
+
+import net.minecraft.client.MouseHandler;
+import net.minecraft.client.input.MouseButtonInfo;
+import net.spectre.client.compat.ImGuiImplSdl;
+import net.spectre.client.compat.Keys;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(value = MouseHandler.class, priority = 500)
+public abstract class CompatMouseMixin {
+    @Shadow public abstract double xpos();
+    @Shadow public abstract double ypos();
+
+    @Inject(method = "onButton", at = @At("HEAD"))
+    private void doglover$onButton(long window, MouseButtonInfo info, int action, CallbackInfo ci) {
+        ImGuiImplSdl.onMouseButton(Keys.buttonSdlToGlfw(info.button()), action, Keys.modsSdlToGlfw(info.modifiers()));
+    }
+
+    @Inject(method = "onScroll", at = @At("HEAD"))
+    private void doglover$onScroll(long window, double x, double y, CallbackInfo ci) {
+        ImGuiImplSdl.onScroll(x, y);
+    }
+
+    @Inject(method = "onMove", at = @At("RETURN"))
+    private void doglover$onMove(long window, double x, double y, double dx, double dy, CallbackInfo ci) {
+        ImGuiImplSdl.onCursor(xpos(), ypos());
+    }
+}
+</script>
 <script type="text/plain" id="installerPs">
 & {
 $ErrorActionPreference = 'Stop'
-$McVersion = '26.2'
+# Minecraft version: '26.2' or '26.3'. Leave empty to be asked.
+$McVersion = ''
 # $true = also install Simple Voice Chat; $false = no Voice Chat (an old copy is moved to the backup folder).
 $WithVoiceChat = $true
+if (-not $McVersion) {
+  $pickVersion = Read-Host 'Which Minecraft version? Type 26.2 or 26.3'
+  $McVersion = $pickVersion.Trim()
+}
+# Each Minecraft version has its own jar in the latest GitHub release.
+# 26.2 uses the normal .minecraft folder; 26.3 gets its own game folder so both can stay installed.
+$Builds = @{
+  '26.2' = @{ Jar = 'doglover-client.jar';      FabricApi = '0.160.0'; VoiceChat = '2.6.24'; Folder = '';              Profile = 'doglover-client' }
+  '26.3' = @{ Jar = 'doglover-client-26.3.jar'; FabricApi = '0.169.0'; VoiceChat = '2.6.27'; Folder = 'doglover-26.3'; Profile = 'doglover-client-26.3' }
+}
+if (-not $Builds.ContainsKey($McVersion)) { Write-Host "Doglover Client is made for Minecraft 26.2 and 26.3, not '$McVersion'. Nothing was changed."; return }
+$Build = $Builds[$McVersion]
 # Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
-$SpectreUrl = 'https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar'
-$SpectreFile = 'doglover-client-0.9.24+mc26.2.jar'
+$SpectreUrl = "https://github.com/doglover6900/doglover-client/releases/latest/download/$($Build.Jar)"
+$SpectreFile = "doglover-client-0.9.24+mc$McVersion.jar"
 $Mc = Join-Path $env:APPDATA '.minecraft'
-$Mods = Join-Path $Mc 'mods'
+$GameDir = $Mc
+if ($Build.Folder) { $GameDir = Join-Path $Mc $Build.Folder }
+$Mods = Join-Path $GameDir 'mods'
 $Stage = Join-Path $Mods '.installer_tmp'
 $UA = 'Doglover6900Installer/1.1'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -1956,7 +3534,8 @@ Write-Host '== Doglover Client installer (updated by doglover6900) ==' -Foregrou
 Write-Host "Doglover Client 0.9.24 | Minecraft $McVersion | Fabric"
 Write-Host ''
 Write-Host 'This will:'
-Write-Host "  - set up Fabric for Minecraft $McVersion and add a 'Doglover Client' profile to the Minecraft Launcher"
+Write-Host "  - set up Fabric for Minecraft $McVersion and add a 'Doglover Client $McVersion' profile to the Minecraft Launcher"
+if ($Build.Folder) { Write-Host "  - use its own game folder ($GameDir), so your other installs are left alone" }
 if ($WithVoiceChat) { Write-Host "  - download Doglover Client, Fabric API and Simple Voice Chat into: $Mods" }
 else { Write-Host "  - download Doglover Client and Fabric API (no Voice Chat) into: $Mods" }
 Write-Host '  - move older copies of these mods into a backup folder'
@@ -1982,8 +3561,8 @@ try {
   $fabricId = ($fabricJson | ConvertFrom-Json).id
   Write-Host "  OK $fabricId" -ForegroundColor Green
 
-  $projects = @( @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = '0.160.0' } )
-  if ($WithVoiceChat) { $projects += @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = '2.6.24' } }
+  $projects = @( @{ Label = 'Fabric API'; Slug = 'fabric-api'; Want = $Build.FabricApi } )
+  if ($WithVoiceChat) { $projects += @{ Label = 'Simple Voice Chat'; Slug = 'simple-voice-chat'; Want = $Build.VoiceChat } }
   foreach ($p in $projects) {
     Write-Host ("Downloading {0} {1}" -f $p.Label, $p.Want)
     $url = "https://api.modrinth.com/v2/project/$($p.Slug)/version?loaders=%5B%22fabric%22%5D&game_versions=%5B%22$McVersion%22%5D"
@@ -2038,14 +3617,15 @@ try {
       $data = [pscustomobject]@{ profiles = [pscustomobject]@{}; version = 3 }
     }
     if (-not $data.profiles) { $data | Add-Member -NotePropertyName profiles -NotePropertyValue ([pscustomobject]@{}) -Force }
-    $entry = [pscustomobject]@{ name = 'Doglover Client'; type = 'custom'; created = $now; lastUsed = $now; lastVersionId = $fabricId; icon = 'Dirt' }
-    $data.profiles | Add-Member -NotePropertyName 'doglover-client' -NotePropertyValue $entry -Force
+    $entry = [pscustomobject]@{ name = "Doglover Client $McVersion"; type = 'custom'; created = $now; lastUsed = $now; lastVersionId = $fabricId; icon = 'Dirt' }
+    if ($Build.Folder) { $entry | Add-Member -NotePropertyName gameDir -NotePropertyValue $GameDir }
+    $data.profiles | Add-Member -NotePropertyName $Build.Profile -NotePropertyValue $entry -Force
     [IO.File]::WriteAllText($pf, ($data | ConvertTo-Json -Depth 32), $utf8)
   }
 
   Write-Host ''
   Write-Host 'Done!' -ForegroundColor Cyan
-  Write-Host "Open the Minecraft Launcher, pick 'Doglover Client' in the list next to the Play button, and press Play."
+  Write-Host "Open the Minecraft Launcher, pick 'Doglover Client $McVersion' in the list next to the Play button, and press Play."
   Write-Host 'If the launcher was already open, close it and open it again so the new profile shows up.'
 } catch {
   Write-Host ''
@@ -2058,11 +3638,12 @@ try {
 </script>
 <script type="text/plain" id="installerApp">
 #!/usr/bin/env python3
-"""Doglover Launcher - one-click setup for Doglover Client (Minecraft 26.2, Fabric).
+"""Doglover Launcher - one-click setup for Doglover Client (Minecraft 26.2 or 26.3, Fabric).
 
-Press Install: it creates a "Doglover Client" profile in the official Minecraft launcher and
-downloads Fabric API, Simple Voice Chat and the Doglover Client jar into your mods folder.
-Press Play: it opens the Minecraft launcher with that profile selected.
+Pick a Minecraft version, then press Install: it creates a "Doglover Client <version>" profile in the
+official Minecraft launcher and downloads Fabric API, Simple Voice Chat and the Doglover Client jar.
+26.2 uses your normal mods folder; 26.3 gets its own game folder (.minecraft/doglover-26.3), so both can stay installed.
+Press Play: it opens the Minecraft launcher.
 Standard library only. Needs Python 3.8+ (or build the .exe with the GitHub workflow).
 """
 import glob, hashlib, json, os, platform, shutil, subprocess, sys, threading, time
@@ -2070,18 +3651,21 @@ import urllib.parse, urllib.request
 import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext
 
-MC_VERSION = "26.2"
-PROFILE_NAME = "Doglover Client"
-# Direct link to the Doglover Client jar (latest GitHub release). Empty = pick a local jar.
-DOGLOVER_URL = "https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar"
-DOGLOVER_FILE = "doglover-client-0.9.24+mc26.2.jar"
+# Each Minecraft version has its own jar in the latest GitHub release.
+# folder: "" = the normal .minecraft folder; otherwise a separate game folder inside .minecraft.
+BUILDS = {
+    "26.2": {"jar": "doglover-client.jar", "fabric_api": "0.160.0", "voice_chat": "2.6.24", "folder": "", "profile": "doglover-client"},
+    "26.3": {"jar": "doglover-client-26.3.jar", "fabric_api": "0.169.0", "voice_chat": "2.6.27", "folder": "doglover-26.3", "profile": "doglover-client-26.3"},
+}
+RELEASE = "https://github.com/doglover6900/doglover-client/releases/latest/download/"
+# The version picked when the window opens.
+DEFAULT_VERSION = "26.2"
+# True = download the jar from the latest release; False = pick a local jar.
+USE_RELEASE = True
 # True = also install Simple Voice Chat; False = no Voice Chat (an old copy is moved to the backup folder).
 WITH_VOICE_CHAT = True
-MODRINTH = [("Fabric API", "fabric-api", "0.160.0")]
-if WITH_VOICE_CHAT:
-    MODRINTH.append(("Simple Voice Chat", "simple-voice-chat", "2.6.24"))
 OLD_PREFIXES = ("fabric-api-", "voicechat-fabric-", "spectre-", "doglover-client-")
-UA = "DogloverLauncher/1.0"
+UA = "DogloverLauncher/1.1"
 
 BG, PANEL, FG, MUTED, AMBER, GREEN = "#0d0a14", "#1c1420", "#f6eee6", "#c2ab9c", "#ffb347", "#8be28f"
 
@@ -2095,17 +3679,22 @@ def mc_dir():
     return os.path.expanduser("~/.minecraft")
 
 
+def game_dir(version):
+    folder = BUILDS[version]["folder"]
+    return os.path.join(mc_dir(), folder) if folder else mc_dir()
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
 
-def modrinth_file(slug, wanted):
-    q = urllib.parse.urlencode({"loaders": json.dumps(["fabric"]), "game_versions": json.dumps([MC_VERSION])})
+def modrinth_file(slug, wanted, version):
+    q = urllib.parse.urlencode({"loaders": json.dumps(["fabric"]), "game_versions": json.dumps([version])})
     vs = json.loads(fetch("https://api.modrinth.com/v2/project/%s/version?%s" % (slug, q)))
     if not vs:
-        raise RuntimeError("No Fabric build for Minecraft %s found for %s" % (MC_VERSION, slug))
+        raise RuntimeError("No Fabric build for Minecraft %s found for %s" % (version, slug))
     v = next((x for x in vs if wanted in x["version_number"]), vs[0])
     f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
     return f["url"], f["filename"], f["hashes"].get("sha512")
@@ -2116,10 +3705,16 @@ class App(tk.Tk):
         super().__init__()
         self.title("Doglover Launcher")
         self.configure(bg=BG)
-        self.geometry("560x520")
-        self.minsize(480, 460)
+        self.geometry("560x560")
+        self.minsize(480, 500)
         tk.Label(self, text="\U0001F43E Doglover Client", bg=BG, fg=AMBER, font=("Segoe UI", 24, "bold")).pack(pady=(22, 0))
-        tk.Label(self, text="Minecraft %s \u00b7 Fabric \u00b7 updated by doglover6900" % MC_VERSION, bg=BG, fg=MUTED, font=("Segoe UI", 10)).pack()
+        tk.Label(self, text="Fabric \u00b7 updated by doglover6900", bg=BG, fg=MUTED, font=("Segoe UI", 10)).pack()
+        pick = tk.Frame(self, bg=BG); pick.pack(pady=(14, 0))
+        tk.Label(pick, text="Minecraft version:", bg=BG, fg=FG, font=("Segoe UI", 11)).pack(side="left", padx=(0, 8))
+        self.version = tk.StringVar(value=DEFAULT_VERSION if DEFAULT_VERSION in BUILDS else "26.2")
+        for v in BUILDS:
+            tk.Radiobutton(pick, text=v, value=v, variable=self.version, bg=BG, fg=FG, selectcolor=PANEL,
+                           activebackground=BG, activeforeground=AMBER, font=("Segoe UI", 11)).pack(side="left", padx=4)
         row = tk.Frame(self, bg=BG); row.pack(pady=18)
         self.btn_install = tk.Button(row, text="Install / Update", command=self.start_install, bg=AMBER, fg="#20130a", activebackground="#ffc56b", relief="flat", font=("Segoe UI", 12, "bold"), padx=22, pady=10)
         self.btn_install.grid(row=0, column=0, padx=8)
@@ -2128,7 +3723,7 @@ class App(tk.Tk):
         self.log = scrolledtext.ScrolledText(self, bg=PANEL, fg=FG, insertbackground=FG, relief="flat", height=14, font=("Consolas", 10), wrap="word")
         self.log.pack(fill="both", expand=True, padx=18, pady=(0, 18))
         self.log.configure(state="disabled")
-        self.say("Press Install / Update to set everything up. Your Minecraft folder: " + mc_dir())
+        self.say("Pick a Minecraft version and press Install / Update. Your Minecraft folder: " + mc_dir())
 
     def say(self, msg):
         def w():
@@ -2140,57 +3735,63 @@ class App(tk.Tk):
 
     # ---------- install ----------
     def start_install(self):
-        if not messagebox.askyesno("Allow changes?", "Doglover Launcher will add a profile to the Minecraft launcher and put mod files in:\n\n%s\n\nOlder copies of these mods are moved to a backup folder. Continue?" % os.path.join(mc_dir(), "mods")):
+        version = self.version.get()
+        if not messagebox.askyesno("Allow changes?", "Doglover Launcher will add a 'Doglover Client %s' profile to the Minecraft launcher and put mod files in:\n\n%s\n\nOlder copies of these mods are moved to a backup folder. Continue?" % (version, os.path.join(game_dir(version), "mods"))):
             return
         self.busy(True)
-        threading.Thread(target=self.install, daemon=True).start()
+        threading.Thread(target=self.install, args=(version,), daemon=True).start()
 
-    def install(self):
-        mc = mc_dir(); mods = os.path.join(mc, "mods"); stage = os.path.join(mods, ".installer_tmp")
+    def install(self, version):
+        build = BUILDS[version]
+        mc = mc_dir(); gdir = game_dir(version); mods = os.path.join(gdir, "mods"); stage = os.path.join(mods, ".installer_tmp")
+        jar_file = "doglover-client-0.9.24+mc%s.jar" % version
+        modrinth = [("Fabric API", "fabric-api", build["fabric_api"])]
+        if WITH_VOICE_CHAT:
+            modrinth.append(("Simple Voice Chat", "simple-voice-chat", build["voice_chat"]))
         try:
             os.makedirs(mods, exist_ok=True)
             shutil.rmtree(stage, ignore_errors=True); os.makedirs(stage)
-            self.say("Setting up Fabric for Minecraft %s ..." % MC_VERSION)
-            vid = self.fabric_profile(mc)
+            self.say("Setting up Fabric for Minecraft %s ..." % version)
+            vid = self.fabric_profile(mc, version, gdir)
             self.say("  OK Fabric version " + vid)
             staged = []
-            for label, slug, want in MODRINTH:
+            for label, slug, want in modrinth:
                 self.say("Downloading %s %s ..." % (label, want))
-                url, name, sha = modrinth_file(slug, want)
+                url, name, sha = modrinth_file(slug, want, version)
                 data = fetch(url)
                 if sha and hashlib.sha512(data).hexdigest().lower() != sha.lower():
                     raise RuntimeError("Checksum mismatch for " + name)
                 open(os.path.join(stage, name), "wb").write(data); staged.append(name)
                 self.say("  OK " + name)
             self.say("Getting Doglover Client ...")
-            dest = os.path.join(stage, DOGLOVER_FILE)
-            if DOGLOVER_URL:
-                open(dest, "wb").write(fetch(DOGLOVER_URL))
+            dest = os.path.join(stage, jar_file)
+            if USE_RELEASE:
+                open(dest, "wb").write(fetch(RELEASE + build["jar"]))
             else:
-                local = self.find_local()
+                local = self.find_local(version)
                 if not local:
                     self.say("  Pick the Doglover Client jar in the window that opened.")
                     local = self.ask_file()
                 if not local:
                     raise RuntimeError("No Doglover Client jar chosen.")
                 shutil.copyfile(local, dest)
-            staged.append(DOGLOVER_FILE); self.say("  OK " + DOGLOVER_FILE)
+            staged.append(jar_file); self.say("  OK " + jar_file)
             backup = os.path.join(mods, "_old_" + time.strftime("%Y%m%d-%H%M%S"))
             for jar in glob.glob(os.path.join(mods, "*.jar")):
                 if os.path.basename(jar).startswith(OLD_PREFIXES):
                     os.makedirs(backup, exist_ok=True); shutil.move(jar, os.path.join(backup, os.path.basename(jar)))
             for n in staged:
                 shutil.move(os.path.join(stage, n), os.path.join(mods, n))
-            self.say("\nDone. Press Play, then pick the '%s' profile if it isn't selected." % PROFILE_NAME)
+            self.say("\nDone. Press Play, then pick the 'Doglover Client %s' profile if it isn't selected." % version)
         except Exception as e:
             self.say("\nInstall failed: %s\nNothing in your mods folder was replaced." % e)
         finally:
             shutil.rmtree(stage, ignore_errors=True); self.busy(False)
 
-    def find_local(self):
+    def find_local(self, version):
         here = os.path.dirname(os.path.abspath(sys.argv[0]))
         for d in (here, os.getcwd(), os.path.expanduser("~/Downloads"), os.path.expanduser("~/Desktop")):
-            hits = sorted(glob.glob(os.path.join(d, "doglover-client-*.jar")))
+            hits = sorted(glob.glob(os.path.join(d, "doglover-client-*mc%s*.jar" % version)))
             if hits: return hits[-1]
         return None
 
@@ -2200,12 +3801,12 @@ class App(tk.Tk):
             box["p"] = filedialog.askopenfilename(title="Select the Doglover Client jar", filetypes=[("Jar files", "*.jar")]); ev.set()
         self.after(0, ask); ev.wait(); return box.get("p")
 
-    def fabric_profile(self, mc):
-        loaders = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s" % MC_VERSION))
+    def fabric_profile(self, mc, version, gdir):
+        loaders = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s" % version))
         if not loaders:
-            raise RuntimeError("Fabric has no loader for Minecraft %s yet." % MC_VERSION)
+            raise RuntimeError("Fabric has no loader for Minecraft %s yet." % version)
         loader = next((l for l in loaders if l["loader"].get("stable")), loaders[0])["loader"]["version"]
-        prof = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s/%s/profile/json" % (MC_VERSION, loader)))
+        prof = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s/%s/profile/json" % (version, loader)))
         vid = prof["id"]
         vdir = os.path.join(mc, "versions", vid); os.makedirs(vdir, exist_ok=True)
         with open(os.path.join(vdir, vid + ".json"), "w", encoding="utf-8") as f:
@@ -2221,13 +3822,17 @@ class App(tk.Tk):
                 shutil.copyfile(lp, lp + ".before-doglover.bak")
             else:
                 data = {"profiles": {}, "version": 3}
-            data.setdefault("profiles", {})["doglover-client"] = {"name": PROFILE_NAME, "type": "custom", "created": now, "lastUsed": now, "lastVersionId": vid, "icon": "Dirt"}
+            entry = {"name": "Doglover Client " + version, "type": "custom", "created": now, "lastUsed": now, "lastVersionId": vid, "icon": "Dirt"}
+            if gdir != mc:
+                entry["gameDir"] = gdir
+            data.setdefault("profiles", {})[BUILDS[version]["profile"]] = entry
             with open(lp, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2)
         return vid
 
     # ---------- play ----------
     def play(self):
+        name = "Doglover Client " + self.version.get()
         try:
             s = platform.system()
             if s == "Windows":
@@ -2240,9 +3845,9 @@ class App(tk.Tk):
                 subprocess.Popen(["open", "-a", "Minecraft"])
             else:
                 subprocess.Popen(["minecraft-launcher"])
-            self.say("Opened the Minecraft launcher. Choose the '%s' profile and press Play." % PROFILE_NAME)
+            self.say("Opened the Minecraft launcher. Choose the '%s' profile and press Play." % name)
         except Exception as e:
-            self.say("Could not open the launcher (%s). Open it yourself and pick '%s'." % (e, PROFILE_NAME))
+            self.say("Could not open the launcher (%s). Open it yourself and pick '%s'." % (e, name))
 
 
 if __name__ == "__main__":
@@ -2250,9 +3855,10 @@ if __name__ == "__main__":
 </script>
 <script type="text/plain" id="installerPy">
 #!/usr/bin/env python3
-"""Doglover6900 Installer - Doglover Client 0.9.24 for Minecraft 26.2 (Fabric).
+"""Doglover6900 Installer - Doglover Client 0.9.24 for Minecraft 26.2 or 26.3 (Fabric).
 
-Puts Spectre, Fabric API and Simple Voice Chat into your Minecraft mods folder.
+Puts Doglover Client, Fabric API and Simple Voice Chat into your Minecraft mods folder.
+26.3 gets its own game folder (.minecraft/doglover-26.3) and launcher profile, so both versions can stay installed.
 Needs Python 3.8+ and an internet connection. Standard library only.
 """
 import glob
@@ -2267,16 +3873,20 @@ import time
 import urllib.parse
 import urllib.request
 
-MC_VERSION = "26.2"
-# Direct link to the Doglover Client jar (latest GitHub release). Leave empty to use a jar you already have.
-SPECTRE_URL = "https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar"
-SPECTRE_FILE = "doglover-client-0.9.24+mc26.2.jar"
+# Each Minecraft version has its own jar in the latest GitHub release.
+# folder: "" = the normal .minecraft folder; otherwise a separate game folder inside .minecraft.
+BUILDS = {
+    "26.2": {"jar": "doglover-client.jar", "fabric_api": "0.160.0", "voice_chat": "2.6.24", "folder": "", "profile": "doglover-client"},
+    "26.3": {"jar": "doglover-client-26.3.jar", "fabric_api": "0.169.0", "voice_chat": "2.6.27", "folder": "doglover-26.3", "profile": "doglover-client-26.3"},
+}
+RELEASE = "https://github.com/doglover6900/doglover-client/releases/latest/download/"
+# Set to False to use a jar you already have instead of downloading it.
+USE_RELEASE = True
 # True = also install Simple Voice Chat; False = no Voice Chat (an old copy is moved to the backup folder).
 WITH_VOICE_CHAT = True
-MODRINTH = [("Fabric API", "fabric-api", "0.160.0", "fabric-api-")]
-if WITH_VOICE_CHAT:
-    MODRINTH.append(("Simple Voice Chat", "simple-voice-chat", "2.6.24", "voicechat-fabric-"))
-UA = "Doglover6900Installer/1.0"
+UA = "Doglover6900Installer/1.1"
+# Minecraft version: "26.2" or "26.3". Leave empty to be asked.
+MC_VERSION = ""
 
 
 def minecraft_dir():
@@ -2335,29 +3945,64 @@ def check_java():
         print("  which bundles Java 25. The client needs Java 25 or newer.")
 
 
-def check_fabric(mc):
-    versions = os.path.join(mc, "versions")
-    found = os.path.isdir(versions) and any(
-        n.startswith("fabric-loader") and n.endswith(MC_VERSION) for n in os.listdir(versions)
-    )
-    if found:
-        print("  Fabric Loader profile for %s found." % MC_VERSION)
-    else:
-        print("  No Fabric Loader profile for %s found." % MC_VERSION)
-        print("  Install Fabric Loader 0.19.3 or newer from https://fabricmc.net/use/installer/")
+def setup_fabric(mc, game_dir, profile_key):
+    """Saves the Fabric profile for MC_VERSION and adds a launcher profile for it."""
+    loaders = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s" % MC_VERSION))
+    if not loaders:
+        raise RuntimeError("Fabric has no loader for Minecraft %s yet." % MC_VERSION)
+    loader = next((l for l in loaders if l["loader"].get("stable")), loaders[0])["loader"]["version"]
+    prof = json.loads(fetch("https://meta.fabricmc.net/v2/versions/loader/%s/%s/profile/json" % (MC_VERSION, loader)))
+    vid = prof["id"]
+    vdir = os.path.join(mc, "versions", vid)
+    os.makedirs(vdir, exist_ok=True)
+    with open(os.path.join(vdir, vid + ".json"), "w", encoding="utf-8") as f:
+        json.dump(prof, f)
+    now = time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime())
+    files = [os.path.join(mc, n) for n in ("launcher_profiles.json", "launcher_profiles_microsoft_store.json")]
+    files = [p for p in files if os.path.exists(p)] or files[:1]
+    for lp in files:
+        if os.path.exists(lp):
+            with open(lp, encoding="utf-8") as f:
+                data = json.load(f)
+            shutil.copyfile(lp, lp + ".before-doglover.bak")
+        else:
+            data = {"profiles": {}, "version": 3}
+        entry = {"name": "Doglover Client " + MC_VERSION, "type": "custom", "created": now, "lastUsed": now, "lastVersionId": vid, "icon": "Dirt"}
+        if game_dir != mc:
+            entry["gameDir"] = game_dir
+        data.setdefault("profiles", {})[profile_key] = entry
+        with open(lp, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+    return vid
 
 
 def main():
+    global MC_VERSION
+    if not MC_VERSION:
+        MC_VERSION = input("Which Minecraft version? Type 26.2 or 26.3: ").strip()
+    if MC_VERSION not in BUILDS:
+        print("Doglover Client is made for Minecraft 26.2 and 26.3, not '%s'. Nothing was changed." % MC_VERSION)
+        return
+    build = BUILDS[MC_VERSION]
+    spectre_url = RELEASE + build["jar"] if USE_RELEASE else ""
+    spectre_file = "doglover-client-0.9.24+mc%s.jar" % MC_VERSION
+    modrinth = [("Fabric API", "fabric-api", build["fabric_api"])]
+    if WITH_VOICE_CHAT:
+        modrinth.append(("Simple Voice Chat", "simple-voice-chat", build["voice_chat"]))
     mc = minecraft_dir()
-    mods = os.path.join(mc, "mods")
+    game_dir = os.path.join(mc, build["folder"]) if build["folder"] else mc
+    mods = os.path.join(game_dir, "mods")
     print("=" * 56)
     print(" Doglover Client installer  (updated by doglover6900)")
     print(" Doglover Client 0.9.24 | Minecraft %s | Fabric" % MC_VERSION)
     print("=" * 56)
     print("\nThis will:")
-    print("  - download " + " and ".join(m[0] for m in MODRINTH) + " from Modrinth")
+    print("  - set up Fabric for Minecraft %s and add a 'Doglover Client %s' launcher profile" % (MC_VERSION, MC_VERSION))
+    if build["folder"]:
+        print("  - use its own game folder (%s), so your other installs are left alone" % game_dir)
+    print("  - download " + " and ".join(m[0] for m in modrinth) + " from Modrinth")
     print("  - add Doglover Client 0.9.24")
-    print("  - copy all three jars into: " + mods)
+    print("  - copy the jars into: " + mods)
     print("  - move older copies of these mods into a backup folder\n")
     if input("Allow this installer to make changes to your Minecraft folder? (y/n): ").strip().lower() not in ("y", "yes"):
         print("Cancelled. Nothing was changed.")
@@ -2365,7 +4010,6 @@ def main():
 
     print("\nChecking your setup")
     check_java()
-    check_fabric(mc)
 
     os.makedirs(mods, exist_ok=True)
     stage = os.path.join(mods, ".installer_tmp")
@@ -2373,7 +4017,9 @@ def main():
     os.makedirs(stage)
     staged = []
     try:
-        for label, slug, wanted, _prefix in MODRINTH:
+        print("\nSetting up Fabric for Minecraft %s" % MC_VERSION)
+        print("  OK " + setup_fabric(mc, game_dir, build["profile"]))
+        for label, slug, wanted in modrinth:
             print("\nDownloading %s %s" % (label, wanted))
             url, name, sha = modrinth_file(slug, wanted)
             download(url, os.path.join(stage, name), sha)
@@ -2381,9 +4027,9 @@ def main():
             print("  OK " + name)
 
         print("\nGetting Doglover Client")
-        spectre_dest = os.path.join(stage, SPECTRE_FILE)
-        if SPECTRE_URL:
-            download(SPECTRE_URL, spectre_dest)
+        spectre_dest = os.path.join(stage, spectre_file)
+        if spectre_url:
+            download(spectre_url, spectre_dest)
         else:
             local = find_local_spectre()
             if not local:
@@ -2394,8 +4040,8 @@ def main():
                 shutil.copyfile(local, spectre_dest)
             else:
                 raise RuntimeError("Could not find the client jar.")
-        staged.append(SPECTRE_FILE)
-        print("  OK " + SPECTRE_FILE)
+        staged.append(spectre_file)
+        print("  OK " + spectre_file)
 
         prefixes = ["fabric-api-", "voicechat-fabric-", "spectre-", "doglover-client-"]
         backup = os.path.join(mods, "_old_" + time.strftime("%Y%m%d-%H%M%S"))
@@ -2412,7 +4058,7 @@ def main():
         shutil.rmtree(stage, ignore_errors=True)
 
     print("\nDone. Installed to " + mods)
-    print("Launch the Fabric %s profile in the Minecraft launcher." % MC_VERSION)
+    print("Open the Minecraft launcher, pick 'Doglover Client %s' next to Play, and press Play." % MC_VERSION)
 
 
 if __name__ == "__main__":
@@ -2592,9 +4238,12 @@ if __name__ == "__main__":
   var PY = document.getElementById("installerPy").textContent.replace(/^\n/, "");
   var APP = document.getElementById("installerApp").textContent.replace(/^\n/, "");
   /* Set this to the link of the Windows installer (.exe) once it is hosted, e.g. a GitHub release. */
-  var mode = "ps", last = null, vc = true;
+  var mode = "ps", last = null, vc = true, ver = "26.2";
   function current() {
     var t = mode === "ps" ? PS : mode === "py" ? PY : APP;
+    t = t.replace("$McVersion = ''", function () { return "$McVersion = '" + ver + "'"; })
+         .replace('MC_VERSION = ""', function () { return 'MC_VERSION = "' + ver + '"'; })
+         .replace('DEFAULT_VERSION = "26.2"', function () { return 'DEFAULT_VERSION = "' + ver + '"'; });
     if (vc) return t;
     return t.replace("$WithVoiceChat = $true", function () { return "$WithVoiceChat = $false"; })
             .replace("WITH_VOICE_CHAT = True", function () { return "WITH_VOICE_CHAT = False"; });
@@ -2623,6 +4272,16 @@ if __name__ == "__main__":
   }
   function open() { last = document.activeElement; veil.hidden = false; document.getElementById("copy").focus(); }
   function close() { veil.hidden = true; if (last) last.focus(); }
+  function setVer(v) {
+    ver = v; var k = v === "26.3" ? 1 : 0;
+    document.querySelectorAll(".tab.ver").forEach(function (b) { var s = String(b.getAttribute("data-ver") === v); b.setAttribute("aria-checked", s); b.setAttribute("aria-selected", s); });
+    document.querySelectorAll("[data-v]").forEach(function (e) { e.textContent = e.getAttribute("data-v").split("|")[k]; });
+    document.querySelectorAll("[data-href]").forEach(function (e) { e.href = "https://github.com/doglover6900/doglover-client/releases/latest/download/" + e.getAttribute("data-href").split("|")[k]; });
+    document.querySelectorAll(".ver263").forEach(function (e) { e.hidden = k !== 1; });
+    code.textContent = current();
+    document.getElementById("copied").hidden = true;
+  }
+  document.querySelectorAll(".tab.ver").forEach(function (b) { b.addEventListener("click", function () { setVer(b.getAttribute("data-ver")); }); });
   setMode("ps");
   document.getElementById("tabPs").addEventListener("click", function () { setMode("ps"); });
   document.getElementById("tabPy").addEventListener("click", function () { setMode("py"); });
@@ -2735,7 +4394,7 @@ if __name__ == "__main__":
 
 <script>
 (function () {
-  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches the jar to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}];
+  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches both jars to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line, including the 26.3 port."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}, {"path": "jar-tools/port/port.ps1", "about": "Turns the 26.2 jar into the 26.3 jar: renames, fixes, then checks every Minecraft reference."}, {"path": "jar-tools/port/mc26.3.map", "about": "Classes Minecraft 26.3 moved or renamed, and the fabric.mod.json version changes."}, {"path": "jar-tools/port/mc26.3.fixes", "about": "Every code change for 26.3, one rule per line, including the features turned off."}, {"path": "jar-tools/port/Fix.java", "about": "Applies the 26.3 fixes to the compiled classes."}, {"path": "jar-tools/port/Remap.java", "about": "Applies the 26.3 renames."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/ImGuiImplSdl.java", "about": "New for 26.3: feeds keyboard, mouse and screen size to the client's menus (26.3 dropped GLFW for SDL3)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Compat.java", "about": "New for 26.3: small helpers for methods Minecraft 26.3 changed (input, swing, rendering)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/GlfwShim.java", "about": "New for 26.3: answers the client's old GLFW calls (key and mouse state) using 26.3's input."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Keys.java", "about": "New for 26.3: key code tables between GLFW, SDL and the menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatKeyboardMixin.java", "about": "New for 26.3: passes key presses and typing to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatMouseMixin.java", "about": "New for 26.3: passes clicks, scrolling and the cursor to the client's menus."}];
   var RAW = "https://raw.githubusercontent.com/doglover6900/doglover-client/main/";
   var veil = document.getElementById("srcVeil"), pre = document.getElementById("srcCode"),
       info = document.getElementById("srcInfo"), raw = document.getElementById("srcRaw"),
@@ -2765,3 +4424,6 @@ if __name__ == "__main__":
   });
 })();
 </script>
+
+
+</body></html>
