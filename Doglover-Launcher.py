@@ -186,6 +186,8 @@ class App(tk.Tk):
             entry = {"name": "Doglover Client " + version, "type": "custom", "created": now, "lastUsed": now, "lastVersionId": vid, "icon": "Dirt"}
             if gdir != mc:
                 entry["gameDir"] = gdir
+            # 4 GB of memory and the low-pause ZGC collector (the launcher default is 2 GB); keeps Java arguments you set yourself
+            entry["javaArgs"] = data.get("profiles", {}).get(BUILDS[version]["profile"], {}).get("javaArgs") or "-Xms2G -Xmx4G -XX:+UseZGC"
             data.setdefault("profiles", {})[BUILDS[version]["profile"]] = entry
             with open(lp, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2)

@@ -1,7 +1,7 @@
 # Doglover Client
 
 A dog-themed build of [Spectre](https://github.com/cody-raves/Spectre) for Minecraft 26.2 and 26.3 (Fabric), by doglover6900.
-Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, adds two modules, **Dog Pack** and **Paw Trail** (Visuals), and gives Spectre's **Sus Chunk Finder** a dog bark and a chunk highlight. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
+Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, adds two modules, **Dog Pack** and **Paw Trail** (Visuals), gives Spectre's **Sus Chunk Finder** a dog bark and a chunk highlight, adds a **Galaxy** sky, and gives **Anti Vanish** a screen alert. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
 
 ## Install
 
@@ -10,11 +10,17 @@ Windows may warn about an unrecognized app. Choose *More info*, then *Run anyway
 
 Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "Doglover Client 26.3" profile (Fabric) to the official Minecraft launcher, and downloads Fabric API, Simple Voice Chat and the matching jar from this release. 26.2 goes into `.minecraft/mods`; 26.3 gets its own game folder, `.minecraft/doglover-26.3`, so both versions can stay installed. Older copies of these mods are moved into a backup folder first.
 
-**Dog Pack** turns on built-in dog textures, and every part has its own on/off switch in the module settings: paw hearts, a bone hunger bar, a paw crosshair (off by default), tennis-ball snowballs and ender pearls, a golden dog totem, bone sticks, a bone bow and arrows, dog biscuits, a dog bowl, a collar name tag, a dog-ear iron helmet, a dog bed, paw heart particles, paw-print dirt paths and a smiling dog sun. Turn the module off and the normal textures come back.
+**Dog Pack** turns on built-in dog textures, and every part has its own on/off switch in the module settings: paw hearts, a bone hunger bar, a paw crosshair (off by default), tennis-ball snowballs and ender pearls, a golden dog totem (drawn small so it doesn't cover your screen), bone sticks, a bone bow and arrows, dog biscuits, a dog bowl, a collar name tag, a dog-ear iron helmet, a dog bed, paw heart particles, paw-print dirt paths and a smiling dog sun. Turn the module off and the normal textures come back.
 
 **Paw Trail** leaves fading paw prints on the ground where you walk (color, how long they last, size, and whether other players leave them too).
 
 **Sus Chunk Finder** (Base Raid) has two new optional settings: **Dark Bark** plays a deep dog bark when a new sus chunk is found, and **Highlight Chunks** fills the whole chunk, from the bottom of the world to the build limit, in a color you pick.
+
+**Doglover Sky** (Visuals) has a new **Galaxy** sky palette: a deep indigo night with violet and pink nebula clouds. Your hand and held item now stay visible with any sky turned on, and the sky works in 26.3 too.
+
+**Anti Vanish** (Donut) has a new **Screen Alert** setting: when it catches a player vanishing, their character (with their skin) runs across your screen with their name, and a dog barks.
+
+The main menu and loading screens show the night scene from the website (moon, stars, pines and floating paws).
 
 All of this works the same in 26.2 and 26.3.
 
@@ -33,7 +39,7 @@ Other installers: `Doglover6900Installer.ps1` (paste into PowerShell) and `Doglo
 | `Doglover-Launcher.py` | Source of Doglover-Launcher.exe (Tk app with Install and Play buttons) |
 | `Doglover6900Installer.py` / `.ps1` | Console installers |
 | `jar-tools/gen.py`, `jar-tools/patch.py`, `jar-tools/build.ps1` | Scripts that turn the original Spectre 0.9.24 jar into this build |
-| `jar-tools/dogui/` | The dog GUI art, the ASM patcher (`Patch.java`), the Dog Pack, Paw Trail and Sus Chunk extras source and the script that paints the Dog Pack (`gen_dogpack.py`) |
+| `jar-tools/dogui/` | The dog GUI art, the ASM patcher (`Patch.java`), the Dog Pack, Paw Trail, Sus Chunk and Anti Vanish extras source, the script that paints the Dog Pack (`gen_dogpack.py`) and the one that paints the menu night scene (`gen_night.py`) |
 | `jar-tools/port/` | Tools and rules that turn the 26.2 jar into the 26.3 jar, plus the source of the new 26.3 classes (`compat/src`) |
 | `website/index.html` | The Doglover Client website |
 | `.github/workflows/build.yml` | Builds the .exe files and attaches them and the jar to each published release |

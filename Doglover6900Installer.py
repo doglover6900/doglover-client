@@ -114,6 +114,8 @@ def setup_fabric(mc, game_dir, profile_key):
         entry = {"name": "Doglover Client " + MC_VERSION, "type": "custom", "created": now, "lastUsed": now, "lastVersionId": vid, "icon": "Dirt"}
         if game_dir != mc:
             entry["gameDir"] = game_dir
+        # 4 GB of memory and the low-pause ZGC collector (the launcher default is 2 GB); keeps Java arguments you set yourself
+        entry["javaArgs"] = data.get("profiles", {}).get(profile_key, {}).get("javaArgs") or "-Xms2G -Xmx4G -XX:+UseZGC"
         data.setdefault("profiles", {})[profile_key] = entry
         with open(lp, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)

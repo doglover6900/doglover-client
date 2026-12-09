@@ -1,4 +1,4 @@
-& {
+﻿& {
 $ErrorActionPreference = 'Stop'
 # Minecraft version: '26.2' or '26.3'. Leave empty to be asked.
 $McVersion = ''
@@ -117,6 +117,10 @@ try {
     if (-not $data.profiles) { $data | Add-Member -NotePropertyName profiles -NotePropertyValue ([pscustomobject]@{}) -Force }
     $entry = [pscustomobject]@{ name = "Doglover Client $McVersion"; type = 'custom'; created = $now; lastUsed = $now; lastVersionId = $fabricId; icon = 'Dirt' }
     if ($Build.Folder) { $entry | Add-Member -NotePropertyName gameDir -NotePropertyValue $GameDir }
+    # 4 GB of memory and the low-pause ZGC collector (the launcher default is 2 GB); keeps Java arguments you set yourself
+    $oldArgs = $null; if ($data.profiles.PSObject.Properties[$Build.Profile]) { $oldArgs = $data.profiles.($Build.Profile).javaArgs }
+    if (-not $oldArgs) { $oldArgs = '-Xms2G -Xmx4G -XX:+UseZGC' }
+    $entry | Add-Member -NotePropertyName javaArgs -NotePropertyValue $oldArgs
     $data.profiles | Add-Member -NotePropertyName $Build.Profile -NotePropertyValue $entry -Force
     [IO.File]::WriteAllText($pf, ($data | ConvertTo-Json -Depth 32), $utf8)
   }
