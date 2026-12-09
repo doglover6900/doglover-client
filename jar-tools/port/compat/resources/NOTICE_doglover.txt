@@ -1,0 +1,35 @@
+Doglover Client is a modified build of Spectre 0.9.24 by cody-raves, licensed GPL-3.0-only (see LICENSE_spectre).
+Original source: https://github.com/cody-raves/Spectre
+
+Modified by doglover6900 on 2026-12-08. Changes:
+- Display name "Spectre Client" changed to "Doglover Client" (window title, logs, UI text)
+- "Spectre Hive Map" renamed "Doglover Hive Map"
+- Atmosphere module renamed "Doglover Sky"; its "Spectre" palette renamed "Dog Park" with amber/plum dusk colors
+- Default theme changed to an amber accent with warm dark panels
+- Logo and window icons replaced with a paw; menu backdrop, menu scene layers and ghost mascots replaced with dog art
+- fabric.mod.json name, description and contributors updated
+- "SPECTRE" headings (loading screen, module workspace, HUD bar, HUD editor, map, main-menu emblem) and keybind names changed to Doglover
+- The animated ghost mascot (WorkspaceMascot.drawRig/drawSplash) now draws a dog image via the new class DogDecor
+- The module workspace (ClickGuiRenderer.renderWorkspaceFrame) draws a dog-park backdrop via DogDecor
+- Themed surfaces (SurfaceBackground.draw: panels, cards, tab bar) get a faint paw-print pattern via DogDecor
+- GUI decorations are static (nothing follows the mouse) so panels stay easy to drag
+- Main menu and screen backdrop repainted as a sunset dog park (dogui/gen_menu.py); DuskScene.draw adds slowly floating paw prints
+- HUD cards (HudChrome.card) get a warm amber trim and a paw badge
+  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)
+- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"
+The mod id, Java packages, config folder and share-code prefixes are unchanged.
+These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.
+
+Minecraft 26.3 build (doglover-client-0.9.24+mc26.3.jar), ported by doglover6900 on 2026-12-09:
+This file is in the 26.3 build only. The 26.2 build is unchanged.
+- Made from the 26.2 jar by rewriting its compiled classes with the port tools (port/port.ps1, Remap.java, Fix.java),
+  using the rules in port/mc26.3.map and port/mc26.3.fixes
+- Render code moved to Minecraft 26.3's new render API (com.mojang.renderpearl), with explicit render passes
+- 26.3 swapped GLFW for SDL3, so the GUI now uses a new input and display layer (net.spectre.client.compat:
+  ImGuiImplSdl, GlfwShim, Keys, Compat, and mixins CompatKeyboardMixin and CompatMouseMixin in doglover-compat.mixins.json)
+- Mixins retargeted where 26.3 changed methods (sky, camera, color grading, motion blur, freecam, weather, sneak, swing)
+- fabric.mod.json now requires Minecraft ~26.3 and Fabric API >= 0.169.0+26.3
+- Not available in the 26.3 build (these parts of Minecraft changed too much):
+  seed ore prediction, in-game account switching, custom borderless fullscreen (use 26.3's own borderless mode),
+  custom window icon, VehicleAntiKick, Hand Aura, totem-animation cancel, falling-block hiding, swing-duration change,
+  first-person hand/knife/skin/swing-animation tweaks, time changer, cloud colour
