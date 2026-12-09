@@ -25,6 +25,8 @@ public final class DogPackModule extends ClientModule {
     private final Map<String, BooleanSetting> parts = new LinkedHashMap<>();
     /** The set of parts last applied, or null when it still has to be applied. */
     private String applied;
+    private String pending;
+    private long pendingSince;
 
     public DogPackModule() {
         super("dog_pack", "Dog Pack",
@@ -79,8 +81,15 @@ public final class DogPackModule extends ClientModule {
         TreeSet<String> want = new TreeSet<>();
         for (Map.Entry<String, BooleanSetting> e : parts.entrySet()) if (e.getValue().get()) want.add("dogpack_" + e.getKey());
         String key = want.toString();
-        if (key.equals(applied)) return;
-        if (apply(want)) applied = key;
+        if (key.equals(applied)) { pending = null; return; }
+        // Each reload freezes the game for a few seconds, so wait until the parts stop changing (1.5 s) and then
+        // reload once, instead of reloading for every part clicked. The first apply after enabling is immediate.
+        long now = System.currentTimeMillis();
+        if (applied != null) {
+            if (!key.equals(pending)) { pending = key; pendingSince = now; return; }
+            if (now - pendingSince < 1500L) return;
+        }
+        if (apply(want)) { applied = key; pending = null; }
     }
 
     /** Makes exactly the wanted Dog Pack parts selected and reloads resources if that changed; false if the game is not ready yet. */
