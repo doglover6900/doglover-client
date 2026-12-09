@@ -11,13 +11,13 @@ $asm = "$lib\asm\9.10.1\asm-9.10.1.jar;$lib\asm-tree\9.10.1\asm-tree-9.10.1.jar;
 Remove-Item -Recurse -Force "$work\decor", "$work\patch" -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$work\decor", "$work\patch" | Out-Null
 & "$jdk\javac.exe" --release 25 -nowarn -cp "$ox;$ox\META-INF\jars\imgui-java-binding-1.90.0.jar" -d "$work\decor" "$tools\dogui\src\net\spectre\client\gui\DogDecor.java"; if ($LASTEXITCODE) { throw 'javac DogDecor failed' }
-# Dog Pack module: compiled against Minecraft 26.2, Fabric Loader and the Fabric resource loader (taken from fabric-api)
+# Dog Pack and Paw Trail modules: compiled against Minecraft 26.2, Fabric Loader and the Fabric resource loader (taken from fabric-api)
 $mc = "$env:APPDATA\.minecraft\versions\26.2\26.2.jar"
 $fl = (Get-ChildItem "$env:APPDATA\.minecraft\libraries\net\fabricmc\fabric-loader" -Recurse -Filter 'fabric-loader-*.jar' | Sort-Object Name | Select-Object -Last 1).FullName
 $fapi = (Get-ChildItem "$env:APPDATA\.minecraft\instances\Spectre-26.2\mods\fabric-api-*.jar" | Select-Object -First 1).FullName
-$rl = "$work\fabric-resource-loader-v1.jar"; $brig = (Get-ChildItem "$env:APPDATA\.minecraft\libraries\com\mojang\brigadier" -Recurse -Filter 'brigadier-*.jar' | Sort-Object FullName | Select-Object -Last 1).FullName; Add-Type -AssemblyName System.IO.Compression.FileSystem
+$rl = "$work\fabric-resource-loader-v1.jar"; $mclibs = ((Get-Content "$env:APPDATA\.minecraft\versions\26.2\26.2.json" -Raw | ConvertFrom-Json).libraries | Where-Object { $_.downloads.artifact } | ForEach-Object { "$env:APPDATA\.minecraft\libraries\$($_.downloads.artifact.path)" } | Where-Object { Test-Path $_ }) -join ';'; Add-Type -AssemblyName System.IO.Compression.FileSystem
 $fz = [IO.Compression.ZipFile]::OpenRead($fapi); [IO.Compression.ZipFileExtensions]::ExtractToFile(($fz.Entries | Where-Object FullName -match 'fabric-resource-loader-v1-.*\.jar$'), $rl, $true); $fz.Dispose()
-& "$jdk\javac.exe" --release 25 -nowarn -cp "$ox;$mc;$fl;$rl;$brig" -d "$work\decor" "$tools\dogui\src\net\spectre\client\module\impl\render\DogPackModule.java"; if ($LASTEXITCODE) { throw 'javac DogPackModule failed' }
+& "$jdk\javac.exe" --release 25 -nowarn -cp "$ox;$mc;$fl;$rl;$mclibs" -d "$work\decor" "$tools\dogui\src\net\spectre\client\module\impl\render\DogPackModule.java" "$tools\dogui\src\net\spectre\client\module\impl\render\PawTrailModule.java" "$tools\dogui\src\net\spectre\client\module\DogSusChunk.java"; if ($LASTEXITCODE) { throw 'javac Doglover modules failed' }
 & $py -I "$tools\dogui\gen_dogpack.py" $mc "$na\dogpack"; if ($LASTEXITCODE) { throw 'gen_dogpack failed' }
 & "$jdk\javac.exe" --release 25 -cp $asm -d "$work\patch" "$tools\dogui\Patch.java" "$tools\dogui\Verify.java"; if ($LASTEXITCODE) { throw 'javac Patch failed' }
 Remove-Item -Recurse -Force "$na\classes" -ErrorAction SilentlyContinue
@@ -27,6 +27,6 @@ Copy-Item "$work\decor\net" "$na\classes" -Recurse -Force
 & $py -I "$tools\dogui\gen_menu.py" $na | Out-Null; if ($LASTEXITCODE) { throw 'gen_menu failed' }
 $out = Join-Path (Split-Path (Split-Path $tools)) 'build\tmp.jar'
 & $py -I "$tools\patch.py" $Orig $out | Out-Null
-& "$jdk\java.exe" -cp "$asm;$work\patch" Verify $out net/spectre/client/gui/WorkspaceMascot.class net/spectre/client/gui/ClickGuiRenderer.class net/spectre/client/gui/SurfaceBackground.class net/spectre/client/gui/DogDecor.class net/spectre/client/gui/mainmenu/DuskScene.class net/spectre/client/gui/HudChrome.class net/spectre/client/module/BuiltinModuleProvider.class net/spectre/client/module/impl/render/DogPackModule.class
+& "$jdk\java.exe" -cp "$asm;$work\patch" Verify $out net/spectre/client/gui/WorkspaceMascot.class net/spectre/client/gui/ClickGuiRenderer.class net/spectre/client/gui/SurfaceBackground.class net/spectre/client/gui/DogDecor.class net/spectre/client/gui/mainmenu/DuskScene.class net/spectre/client/gui/HudChrome.class net/spectre/client/module/BuiltinModuleProvider.class net/spectre/client/module/impl/render/DogPackModule.class net/spectre/client/module/impl/render/PawTrailModule.class 'net/spectre/client/module/impl/render/PawTrailModule$PawPrint.class' net/spectre/client/module/DogSusChunk.class net/spectre/client/module/impl/render/SusChunkFinderModule.class
 if ($LASTEXITCODE) { throw 'Verify failed' }
 "built $out ($((Get-Item $out).Length) bytes)"

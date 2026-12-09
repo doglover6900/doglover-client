@@ -40,12 +40,16 @@ CLASS_DIR = NEW + 'classes/'
 EXTRA = {'assets/spectre/textures/gui/dog_mascot.png': NEW + 'dog_mascot.png',
          'assets/spectre/textures/gui/dog_workspace_bg.png': NEW + 'dog_workspace_bg.png',
          'net/spectre/client/gui/DogDecor.class': CLASS_DIR + 'net/spectre/client/gui/DogDecor.class',
-         'net/spectre/client/module/impl/render/DogPackModule.class': CLASS_DIR + 'net/spectre/client/module/impl/render/DogPackModule.class'}
-# the Dog Pack resource pack (dogui/gen_dogpack.py) goes in as resourcepacks/dogpack/
+         'net/spectre/client/module/impl/render/DogPackModule.class': CLASS_DIR + 'net/spectre/client/module/impl/render/DogPackModule.class',
+         'net/spectre/client/module/impl/render/PawTrailModule.class': CLASS_DIR + 'net/spectre/client/module/impl/render/PawTrailModule.class',
+         'net/spectre/client/module/impl/render/PawTrailModule$PawPrint.class': CLASS_DIR + 'net/spectre/client/module/impl/render/PawTrailModule$PawPrint.class',
+         'net/spectre/client/module/DogSusChunk.class': CLASS_DIR + 'net/spectre/client/module/DogSusChunk.class',
+         'assets/spectre/textures/particle/paw_print.png': NEW + 'paw_print.png'}
+# the Dog Pack parts (dogui/gen_dogpack.py) go in as resourcepacks/dogpack_<part>/
 for _d, _, _fs in os.walk(NEW + 'dogpack'):
     for _f in _fs:
         _src = os.path.join(_d, _f)
-        EXTRA['resourcepacks/dogpack/' + os.path.relpath(_src, NEW + 'dogpack').replace(os.sep, '/')] = _src
+        EXTRA['resourcepacks/' + os.path.relpath(_src, NEW + 'dogpack').replace(os.sep, '/')] = _src
 # applied to the final text of every String constant (after the rules above)
 POST = {
     "Spectral Hood": "Glow Hood", "Spectral Halo": "Glow Halo", "Spectral Pendant": "Glow Pendant",
@@ -192,9 +196,16 @@ zout.writestr('NOTICE_doglover.txt', (
     '- Main menu and screen backdrop repainted as a sunset dog park (dogui/gen_menu.py); DuskScene.draw adds slowly floating paw prints\n'
     '- HUD cards (HudChrome.card) get a warm amber trim and a paw badge\n'
     '  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)\n'
-    '- New Visuals module "Dog Pack" (DogPackModule, added to BuiltinModuleProvider.createModules) turns on a bundled resource pack\n'
-    '  (resourcepacks/dogpack, painted by dogui/gen_dogpack.py): paw hearts, a bone hunger bar, tennis-ball\n'
-    '  snowballs and ender pearls, a dog totem, bone sticks, dog biscuits, a paw heart particle, paw prints on dirt paths and a dog sun\n'
+    '- New Visuals module "Dog Pack" (DogPackModule, added to BuiltinModuleProvider.createModules) turns on bundled resource packs,\n'
+    '  one per part, each with its own on/off setting (resourcepacks/dogpack_<part>, painted by dogui/gen_dogpack.py): paw hearts,\n'
+    '  a bone hunger bar, an optional paw crosshair (off by default), tennis-ball snowballs and ender pearls, a dog totem, bone sticks,\n'
+    '  dog biscuits, a paw heart particle, paw prints on dirt paths, a dog sun, a bone bow and bone arrows, a red dog bowl with kibble,\n'
+    '  a collar-and-tag name tag, a dog-ear iron helmet and a brown dog bed\n'
+    '- New Visuals module "Paw Trail" (PawTrailModule, added to BuiltinModuleProvider.createModules) leaves fading paw prints\n'
+    '  where you walk (client-side particles; texture assets/spectre/textures/particle/paw_print.png, painted by dogui/gen_dogpack.py)\n'
+    '- Sus Chunk Finder (SusChunkFinderModule; calls added with ASM by dogui/Patch.java into the new class DogSusChunk) gets two\n'
+    '  optional settings: "Dark Bark" plays a deep dog bark (vanilla big-wolf bark and growl, pitched down) when a new sus chunk is\n'
+    '  found, and "Highlight Chunks" fills every flagged chunk completely, bottom of the world to build limit (colour adjustable)\n'
     '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
