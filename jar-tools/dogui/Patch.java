@@ -131,7 +131,7 @@ public class Patch {
         create.instructions.insertBefore(listOf, d);
         write(bn, out.resolve(bp));
 
-        // Sus Chunk Finder: Doglover's Dark Bark and Highlight Chunks options (net/spectre/client/module/DogSusChunk).
+        // Sus Chunk Finder: Doglover's Dark Bark, chunk squares and default settings (net/spectre/client/module/DogSusChunk).
         // init(this) at the end of the constructor adds the settings; tick(this, visible) and render(this, visible, event)
         // run first in onTick and onRender3D. "visible" is the module's map of flagged chunks.
         String sc = "net/spectre/client/module/impl/render/SusChunkFinderModule";
@@ -267,6 +267,6 @@ public class Patch {
         method(avn, "reportHidden", "(Ljava/util/UUID;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;I)V").instructions.insert(rh);
         write(avn, out.resolve(avm + ".class"));
         write(mn, out.resolve(skm + ".class"));
-        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card, SusChunkFinderModule (bark + chunk highlight), BuiltinModuleProvider.createModules (" + count + " -> " + (count + added.length) + " modules)");
+        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card, SusChunkFinderModule (bark + chunk squares), BuiltinModuleProvider.createModules (" + count + " -> " + (count + added.length) + " modules)");
     }
 }
