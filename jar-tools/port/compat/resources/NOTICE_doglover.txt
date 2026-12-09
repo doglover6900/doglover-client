@@ -27,9 +27,10 @@ This file is in the 26.3 build only. The 26.2 build is unchanged.
 - Render code moved to Minecraft 26.3's new render API (com.mojang.renderpearl), with explicit render passes
 - 26.3 swapped GLFW for SDL3, so the GUI now uses a new input and display layer (net.spectre.client.compat:
   ImGuiImplSdl, GlfwShim, Keys, Compat, and mixins CompatKeyboardMixin and CompatMouseMixin in doglover-compat.mixins.json)
+- Paw window icon set through SDL (CompatWindowMixin); cloud colour hooked to 26.3's CloudRenderer.prepare
 - Mixins retargeted where 26.3 changed methods (sky, camera, color grading, motion blur, freecam, weather, sneak, swing)
 - fabric.mod.json now requires Minecraft ~26.3 and Fabric API >= 0.169.0+26.3
 - Not available in the 26.3 build (these parts of Minecraft changed too much):
   seed ore prediction, in-game account switching, custom borderless fullscreen (use 26.3's own borderless mode),
-  custom window icon, VehicleAntiKick, Hand Aura, totem-animation cancel, falling-block hiding, swing-duration change,
-  first-person hand/knife/skin/swing-animation tweaks, time changer, cloud colour
+  VehicleAntiKick, Hand Aura, totem-animation cancel, falling-block hiding, swing-duration change,
+  first-person hand/knife/skin/swing-animation tweaks, time changer
