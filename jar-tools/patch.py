@@ -193,7 +193,7 @@ zout.writestr('NOTICE_doglover.txt', (
     '- HUD cards (HudChrome.card) get a warm amber trim and a paw badge\n'
     '  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)\n'
     '- New Visuals module "Dog Pack" (DogPackModule, added to BuiltinModuleProvider.createModules) turns on a bundled resource pack\n'
-    '  (resourcepacks/dogpack, painted by dogui/gen_dogpack.py): paw hearts, a bone hunger bar, a paw crosshair, tennis-ball\n'
+    '  (resourcepacks/dogpack, painted by dogui/gen_dogpack.py): paw hearts, a bone hunger bar, tennis-ball\n'
     '  snowballs and ender pearls, a dog totem, bone sticks, dog biscuits, a paw heart particle, paw prints on dirt paths and a dog sun\n'
     '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
