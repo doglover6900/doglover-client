@@ -1,7 +1,7 @@
 # Doglover Client
 
 A dog-themed build of [Spectre](https://github.com/cody-raves/Spectre) for Minecraft 26.2 and 26.3 (Fabric), by doglover6900.
-Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
+Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, and adds one module, **Dog Pack** (Visuals). Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
 
 ## Install
 
@@ -9,6 +9,8 @@ Spectre is made by **cody-raves**. This build changes the name, theme colors, th
 Windows may warn about an unrecognized app. Choose *More info*, then *Run anyway*.
 
 Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "Doglover Client 26.3" profile (Fabric) to the official Minecraft launcher, and downloads Fabric API, Simple Voice Chat and the matching jar from this release. 26.2 goes into `.minecraft/mods`; 26.3 gets its own game folder, `.minecraft/doglover-26.3`, so both versions can stay installed. Older copies of these mods are moved into a backup folder first.
+
+**Dog Pack** turns on a built-in dog texture pack: paw hearts, a bone hunger bar, a paw crosshair, tennis-ball snowballs and ender pearls, a golden dog totem, bone sticks, dog biscuits and a smiling dog sun. Turn the module off and the normal textures come back. It works the same in 26.2 and 26.3.
 
 The 26.3 build is a port of the 26.2 build with every feature and the same look. Features that Minecraft 26.3 broke were rewritten for it; [NOTICE.txt](NOTICE.txt) lists them.
 
@@ -24,7 +26,8 @@ Other installers: `Doglover6900Installer.ps1` (paste into PowerShell) and `Doglo
 | `release/doglover-client-26.3.jar.part1`, `.part2` | The Minecraft 26.3 jar, attached as `doglover-client-26.3.jar` the same way |
 | `Doglover-Launcher.py` | Source of Doglover-Launcher.exe (Tk app with Install and Play buttons) |
 | `Doglover6900Installer.py` / `.ps1` | Console installers |
-| `jar-tools/gen.py`, `jar-tools/patch.py` | Scripts that turn the original Spectre 0.9.24 jar into this build |
+| `jar-tools/gen.py`, `jar-tools/patch.py`, `jar-tools/build.ps1` | Scripts that turn the original Spectre 0.9.24 jar into this build |
+| `jar-tools/dogui/` | The dog GUI art, the ASM patcher (`Patch.java`), the Dog Pack module source and the script that paints the Dog Pack (`gen_dogpack.py`) |
 | `jar-tools/port/` | Tools and rules that turn the 26.2 jar into the 26.3 jar, plus the source of the new 26.3 classes (`compat/src`) |
 | `website/index.html` | The Doglover Client website |
 | `.github/workflows/build.yml` | Builds the .exe files and attaches them and the jar to each published release |
@@ -40,6 +43,7 @@ python jar-tools/patch.py <spectre-0.9.24.jar> doglover-client.jar
 ```
 
 `gen.py` needs Pillow and numpy, and `jar-tools/newassets/menu/` must exist before you run it.
+On Windows, `.\jar-tools\build.ps1 <spectre-0.9.24.jar>` runs the whole chain: it compiles the dogui classes (including the Dog Pack module, against Minecraft 26.2 and Fabric API), paints the Dog Pack with `dogui/gen_dogpack.py` and then runs `patch.py`.
 
 The 26.3 jar is made from the 26.2 jar (needs JDK 25+, Minecraft 26.3 and Fabric API 0.169.0+26.3 installed):
 
