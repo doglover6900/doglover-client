@@ -66,6 +66,18 @@ public class Patch {
         l.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "workspace", "(" + DL + "FFFFF)V", false));
         frame.instructions.insert(hit, l);
         write(c, out.resolve(cg));
-        System.out.println("patched WorkspaceMascot.drawRig/drawSplash and ClickGuiRenderer.renderWorkspaceFrame");
+
+        // Paw prints on every themed surface: call DogDecor.paws(dl, x, y, w, h, alpha) first in
+        // SurfaceBackground.draw(dl, surface, x, y, w, h, rounding, alpha).
+        String sb = "net/spectre/client/gui/SurfaceBackground.class";
+        ClassNode s = read(in.resolve(sb));
+        MethodNode draw = method(s, "draw", "(" + DL + "Lnet/spectre/client/config/Surface;FFFFFF)V");
+        InsnList p = new InsnList();
+        p.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        for (int i : new int[]{2, 3, 4, 5, 7}) p.add(new VarInsnNode(Opcodes.FLOAD, i));
+        p.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "paws", "(" + DL + "FFFFF)V", false));
+        draw.instructions.insert(p);
+        write(s, out.resolve(sb));
+        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw");
     }
 }
