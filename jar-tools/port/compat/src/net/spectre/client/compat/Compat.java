@@ -237,4 +237,16 @@ public final class Compat {
             frame.executeOutline(pass);
         }
     }
+
+    // 26.3 removed Window.isFullscreen() (used by borderless fullscreen)
+    public static boolean isFullscreen(Window window) {
+        return ((FullscreenState) (Object) window).doglover$isFullscreen();
+    }
+
+    // 26.3 removed BlockState.blocksMotion() (used by seed ore prediction); same test as 26.2's
+    public static boolean blocksMotion(net.minecraft.world.level.block.state.BlockState state) {
+        net.minecraft.world.level.block.Block block = state.getBlock();
+        return block != net.minecraft.world.level.block.Blocks.COBWEB && block != net.minecraft.world.level.block.Blocks.BAMBOO_SAPLING && state.isSolid();
+    }
+
 }
