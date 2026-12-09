@@ -12,7 +12,9 @@ Modified by doglover6900 on 2026-12-08. Changes:
 - The animated ghost mascot (WorkspaceMascot.drawRig/drawSplash) now draws a dog image via the new class DogDecor
 - The module workspace (ClickGuiRenderer.renderWorkspaceFrame) draws a dog-park backdrop via DogDecor
 - Themed surfaces (SurfaceBackground.draw: panels, cards, tab bar) get a faint paw-print pattern via DogDecor
-- The workspace backdrop drifts with the mouse and glows under the cursor; paw prints move away from the cursor; the mascot leans toward it
+- GUI decorations are static (nothing follows the mouse) so panels stay easy to drag
+- Main menu and screen backdrop repainted as a sunset dog park (dogui/gen_menu.py); DuskScene.draw adds slowly floating paw prints
+- HUD cards (HudChrome.card) get a warm amber trim and a paw badge
   (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)
 - "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"
 The mod id, Java packages, config folder and share-code prefixes are unchanged.
