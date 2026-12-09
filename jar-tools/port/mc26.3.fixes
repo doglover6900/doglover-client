@@ -42,8 +42,8 @@ RETARGET com/example/client/mixin/MixinColorGradingGameRenderer spectre$colorGra
 RETARGET com/example/client/mixin/MixinMotionBlurGameRenderer spectre$motionBlur render ()V => Lnet/minecraft/client/DeltaTracker;: INVOKESTATIC net/minecraft/client/Minecraft getInstance ()Lnet/minecraft/client/Minecraft; INVOKEVIRTUAL net/minecraft/client/Minecraft getDeltaTracker ()Lnet/minecraft/client/DeltaTracker; | Z: ICONST_1
 RETARGET com/example/client/mixin/MixinFreecamLevelRenderer spectre$freecamEntitiesReady isSectionCompiledAndVisible (Lnet/minecraft/core/BlockPos;J)Z
 RETARGET com/example/client/mixin/MixinNoRenderWeather spectre$hideWeather render (Lnet/minecraft/client/renderer/state/level/WeatherRenderState;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
-# cloud colour argument no longer exists; window icon is set by 26.3 itself
-DROPMETHOD com/example/client/mixin/MixinAtmosphereCloudRenderer spectre$cloudColour *
+# cloud colour argument moved from render to prepare; the paw window icon is set by CompatWindowMixin
+ANNOT com/example/client/mixin/MixinAtmosphereCloudRenderer "render" "prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V"
 DROPMETHOD com/example/client/mixin/MixinWindow spectre$setIcon *
 # the client no longer sends its own swing packet in 26.3
 INSTANCEOF net/minecraft/network/protocol/game/ServerboundSwingPacket
