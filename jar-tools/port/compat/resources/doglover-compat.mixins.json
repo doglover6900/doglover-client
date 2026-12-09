@@ -4,7 +4,7 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "CompatKeyboardMixin",
-    "CompatMouseMixin", "CompatWindowMixin", "CompatShotMixin", "CompatNoRenderMixins$FallingBlocks", "CompatNoRenderMixins$Totem", "CompatSwingMixin", "CompatTimeMixins$Manager", "CompatTimeMixins$Instance", "CompatFirstPersonMixin", "CompatHandAuraMixin", "CompatMoveVehiclePacketMixin", "CompatBorderlessWindowMixin"
+    "CompatMouseMixin", "CompatWindowMixin", "CompatShotMixin", "CompatNoRenderMixins$FallingBlocks", "CompatNoRenderMixins$Totem", "CompatSwingMixin", "CompatTimeMixins$Manager", "CompatTimeMixins$Instance", "CompatFirstPersonMixin", "CompatHandAuraMixin", "CompatMoveVehiclePacketMixin", "CompatBorderlessWindowMixin", "CompatSkyMixin$Renderer", "CompatSkyMixin$Mesh"
   ],
   "injectors": {
     "defaultRequire": 1
