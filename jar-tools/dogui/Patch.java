@@ -108,7 +108,7 @@ public class Patch {
         card.instructions.insert(border, r);
         write(hn, out.resolve(hc));
 
-        // Module list: grow the array in BuiltinModuleProvider.createModules by one and add DogPackModule last.
+        // Module list: grow the array in BuiltinModuleProvider.createModules and add the Doglover modules at the end.
         String bp = "net/spectre/client/module/BuiltinModuleProvider.class";
         ClassNode bn = read(in.resolve(bp));
         MethodNode create = method(bn, "createModules", "()Ljava/util/List;");
@@ -119,15 +119,52 @@ public class Patch {
         }
         if (size == null || listOf == null) throw new IllegalStateException("createModules layout changed");
         int count = size.operand;
-        size.operand = count + 1;
-        String dog = "net/spectre/client/module/impl/render/DogPackModule";
+        String[] added = {"net/spectre/client/module/impl/render/DogPackModule", "net/spectre/client/module/impl/render/PawTrailModule"};
+        size.operand = count + added.length;
         InsnList d = new InsnList();
-        d.add(new InsnNode(Opcodes.DUP)); d.add(new IntInsnNode(Opcodes.SIPUSH, count));
-        d.add(new TypeInsnNode(Opcodes.NEW, dog)); d.add(new InsnNode(Opcodes.DUP));
-        d.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, dog, "<init>", "()V", false));
-        d.add(new InsnNode(Opcodes.AASTORE));
+        for (int i = 0; i < added.length; i++) {
+            d.add(new InsnNode(Opcodes.DUP)); d.add(new IntInsnNode(Opcodes.SIPUSH, count + i));
+            d.add(new TypeInsnNode(Opcodes.NEW, added[i])); d.add(new InsnNode(Opcodes.DUP));
+            d.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, added[i], "<init>", "()V", false));
+            d.add(new InsnNode(Opcodes.AASTORE));
+        }
         create.instructions.insertBefore(listOf, d);
         write(bn, out.resolve(bp));
-        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card, BuiltinModuleProvider.createModules (" + count + " -> " + (count + 1) + " modules)");
+
+        // Sus Chunk Finder: Doglover's Dark Bark and Highlight Chunks options (net/spectre/client/module/DogSusChunk).
+        // init(this) at the end of the constructor adds the settings; tick(this, visible) and render(this, visible, event)
+        // run first in onTick and onRender3D. "visible" is the module's map of flagged chunks.
+        String sc = "net/spectre/client/module/impl/render/SusChunkFinderModule";
+        String hook = "net/spectre/client/module/DogSusChunk", cm = "Lnet/spectre/client/module/ClientModule;";
+        String vis = "Lit/unimi/dsi/fastutil/longs/Long2IntOpenHashMap;";
+        ClassNode sn = read(in.resolve(sc + ".class"));
+        boolean hasVisible = false;
+        for (FieldNode f : sn.fields) if (f.name.equals("visible") && f.desc.equals(vis)) hasVisible = true;
+        if (!hasVisible) throw new IllegalStateException("SusChunkFinderModule.visible changed");
+        MethodNode ctor = method(sn, "<init>", "()V");
+        int returns = 0;
+        for (AbstractInsnNode n : ctor.instructions.toArray()) {
+            if (n.getOpcode() != Opcodes.RETURN) continue;
+            InsnList i = new InsnList();
+            i.add(new VarInsnNode(Opcodes.ALOAD, 0));
+            i.add(new MethodInsnNode(Opcodes.INVOKESTATIC, hook, "init", "(" + cm + ")V", false));
+            ctor.instructions.insertBefore(n, i);
+            returns++;
+        }
+        if (returns == 0) throw new IllegalStateException("SusChunkFinderModule.<init> has no return");
+        MethodNode tick = method(sn, "onTick", "(Lnet/spectre/client/event/impl/TickEvent;)V");
+        InsnList t = new InsnList();
+        t.add(new VarInsnNode(Opcodes.ALOAD, 0)); t.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        t.add(new FieldInsnNode(Opcodes.GETFIELD, sc, "visible", vis));
+        t.add(new MethodInsnNode(Opcodes.INVOKESTATIC, hook, "tick", "(" + cm + vis + ")V", false));
+        tick.instructions.insert(t);
+        MethodNode r3 = method(sn, "onRender3D", "(Lnet/spectre/client/event/impl/Render3DEvent;)V");
+        InsnList u = new InsnList();
+        u.add(new VarInsnNode(Opcodes.ALOAD, 0)); u.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        u.add(new FieldInsnNode(Opcodes.GETFIELD, sc, "visible", vis)); u.add(new VarInsnNode(Opcodes.ALOAD, 1));
+        u.add(new MethodInsnNode(Opcodes.INVOKESTATIC, hook, "render", "(" + cm + vis + "Lnet/spectre/client/event/impl/Render3DEvent;)V", false));
+        r3.instructions.insert(u);
+        write(sn, out.resolve(sc + ".class"));
+        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card, SusChunkFinderModule (bark + chunk highlight), BuiltinModuleProvider.createModules (" + count + " -> " + (count + added.length) + " modules)");
     }
 }
