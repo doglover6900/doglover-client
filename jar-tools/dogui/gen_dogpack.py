@@ -115,25 +115,6 @@ def hud_icons():
         save(recolour(shape, cols, keep=v if 'half' in base else None), rel)
     return len(hearts), len(food)
 
-def crosshair():
-    v = vanilla('gui/sprites/hud/crosshair.png')
-    im = Image.new('LA', v.size, (0, 0))
-    paw = ["..x.x..",
-           ".......",
-           "x.....x",
-           "..xxx..",
-           ".xxxxx.",
-           ".xxxxx.",
-           "..x.x.."]
-    ox = (v.width - 7) // 2
-    oy = (v.height - 7) // 2
-    for y, row in enumerate(paw):
-        for x, ch in enumerate(row):
-            if ch == 'x':
-                im.putpixel((ox + x, oy + y), (255, 255))
-    save(im, 'gui/sprites/hud/crosshair.png')
-
-
 def items():
     gold = {'o': hexc('6b3a10'), 'd': hexc('a8641c'), 'm': hexc('e0a13a'), 'h': hexc('ffd76a'), 'w': hexc('fff2b8'),
             'g': hexc('1fd36b'), 'n': hexc('3a1d08'), 'p': hexc('ff8fa0')}
@@ -302,6 +283,6 @@ if __name__ == '__main__':
     shutil.rmtree(OUT, ignore_errors=True)
     meta()
     h, f = hud_icons()
-    crosshair(); items(); particles(); path_prints(); sun()
+    items(); particles(); path_prints(); sun()
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print('dog pack: %d files (%d heart and %d food sprites)' % (n, h, f))
