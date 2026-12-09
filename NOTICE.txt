@@ -16,9 +16,16 @@ Modified by doglover6900 on 2026-12-08. Changes:
 - Main menu and screen backdrop repainted as a sunset dog park (dogui/gen_menu.py); DuskScene.draw adds slowly floating paw prints
 - HUD cards (HudChrome.card) get a warm amber trim and a paw badge
   (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)
-- New Visuals module "Dog Pack" (DogPackModule, added to BuiltinModuleProvider.createModules) turns on a bundled resource pack
-  (resourcepacks/dogpack, painted by dogui/gen_dogpack.py): paw hearts, a bone hunger bar, tennis-ball
-  snowballs and ender pearls, a dog totem, bone sticks, dog biscuits, a paw heart particle, paw prints on dirt paths and a dog sun
+- New Visuals module "Dog Pack" (DogPackModule, added to BuiltinModuleProvider.createModules) turns on bundled resource packs,
+  one per part, each with its own on/off setting (resourcepacks/dogpack_<part>, painted by dogui/gen_dogpack.py): paw hearts,
+  a bone hunger bar, an optional paw crosshair (off by default), tennis-ball snowballs and ender pearls, a dog totem, bone sticks,
+  dog biscuits, a paw heart particle, paw prints on dirt paths, a dog sun, a bone bow and bone arrows, a red dog bowl with kibble,
+  a collar-and-tag name tag, a dog-ear iron helmet and a brown dog bed
+- New Visuals module "Paw Trail" (PawTrailModule, added to BuiltinModuleProvider.createModules) leaves fading paw prints
+  where you walk (client-side particles; texture assets/spectre/textures/particle/paw_print.png, painted by dogui/gen_dogpack.py)
+- Sus Chunk Finder (SusChunkFinderModule; calls added with ASM by dogui/Patch.java into the new class DogSusChunk) gets two
+  optional settings: "Dark Bark" plays a deep dog bark (vanilla big-wolf bark and growl, pitched down) when a new sus chunk is
+  found, and "Highlight Chunks" fills every flagged chunk completely, bottom of the world to build limit (colour adjustable)
 - "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"
 The mod id, Java packages, config folder and share-code prefixes are unchanged.
 These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.
