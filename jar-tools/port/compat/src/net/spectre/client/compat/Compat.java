@@ -161,13 +161,12 @@ public final class Compat {
         } finally {
             org.lwjgl.opengl.GL30.glBindFramebuffer(org.lwjgl.opengl.GL30.GL_FRAMEBUFFER, previousFbo);
         }
-        testShot();
     }
 
     /** Test builds only: with -Ddoglover.autoshot, a "shot.request" file in the game folder saves one screenshot (GUI included). */
     private static final boolean AUTOSHOT = Boolean.getBoolean("doglover.autoshot");
 
-    private static void testShot() {
+    public static void testShot() {
         if (!AUTOSHOT) return;
         Minecraft mc = Minecraft.getInstance();
         java.io.File req = new java.io.File(mc.gameDirectory, "shot.request");
