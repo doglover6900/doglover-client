@@ -10,7 +10,7 @@ Windows may warn about an unrecognized app. Choose *More info*, then *Run anyway
 
 Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "Doglover Client 26.3" profile (Fabric) to the official Minecraft launcher, and downloads Fabric API, Simple Voice Chat and the matching jar from this release. 26.2 goes into `.minecraft/mods`; 26.3 gets its own game folder, `.minecraft/doglover-26.3`, so both versions can stay installed. Older copies of these mods are moved into a backup folder first.
 
-The 26.3 build is a port of the 26.2 build. A few features are not available in it because Minecraft 26.3 changed too much; [NOTICE.txt](NOTICE.txt) lists them.
+The 26.3 build is a port of the 26.2 build with every feature and the same look. Features that Minecraft 26.3 broke were rewritten for it; [NOTICE.txt](NOTICE.txt) lists them.
 
 **By hand:** install Fabric Loader for your Minecraft version and put the jar, Fabric API and Simple Voice Chat in your mods folder. Minecraft 26.2: [doglover-client.jar](https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client.jar) (Fabric Loader 0.19.3+). Minecraft 26.3: [doglover-client-26.3.jar](https://github.com/doglover6900/doglover-client/releases/latest/download/doglover-client-26.3.jar) (Fabric Loader 0.20.1+, Fabric API 0.169.0+). You need Java 25 or newer (the official launcher includes it).
 

@@ -30,7 +30,17 @@ The 26.3 jar carries this whole notice; the 26.2 jar carries the part above.
 - Paw window icon set through SDL (CompatWindowMixin); cloud colour hooked to 26.3's CloudRenderer.prepare
 - Mixins retargeted where 26.3 changed methods (sky, camera, color grading, motion blur, freecam, weather, sneak, swing)
 - fabric.mod.json now requires Minecraft ~26.3 and Fabric API >= 0.169.0+26.3
-- Not available in the 26.3 build (these parts of Minecraft changed too much):
-  seed ore prediction, in-game account switching, custom borderless fullscreen (use 26.3's own borderless mode),
-  VehicleAntiKick, Hand Aura, totem-animation cancel, falling-block hiding, swing-duration change,
-  first-person hand/knife/skin/swing-animation tweaks, time changer
+- Features rewritten for 26.3 (same behaviour and look as the 26.2 build), all in net.spectre.client.compat:
+  - Seed ore prediction: new OreSpec and SeedWorldgen (net.spectre.client.util.seedscan) for 26.3's worldgen,
+    which dropped configured features; ore targets are checked by testing 26.3's height-based target rules
+  - In-game account switching: authlib calls moved to 26.3's com.mojang.authlib.services classes
+  - Custom borderless fullscreen (No Inv Leak): CompatBorderlessWindowMixin steers 26.3's SDL fullscreen code
+  - Vehicle Anti-Kick: VehiclePackets, VehiclePacketPosition, CompatMoveVehiclePacketMixin (26.3's vehicle packet is a record)
+  - Hand Aura: CompatHandAuraMixin; Spectre's shaders get the location layouts 26.3's SPIR-V compiler needs
+    (port/shaders263.ps1 writes assets/spectre/shaders/core/*.fsh)
+  - Totem-animation and falling-block hiding (No Render): CompatNoRenderMixins
+  - Swing speed: CompatSwingMixin
+  - First-person hand, knife, skin and swing-animation tweaks: CompatFirstPersonMixin
+  - Time Changer: CompatTimeMixins, OverworldClockTag
+  - Compat.isFullscreen and Compat.blocksMotion replace Window/BlockState methods 26.3 removed
+- CompatShotMixin is a test hook; it does nothing unless the game is started with -Ddoglover.autoshot=true
