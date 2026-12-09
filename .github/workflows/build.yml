@@ -1,0 +1,37 @@
+name: Build release files
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The jar is stored in two parts (browser uploads are limited in size); join them and check the hash.
+      - name: Join jar
+        shell: pwsh
+        run: |
+          $a = [IO.File]::ReadAllBytes("release/doglover-client.jar.part1")
+          $b = [IO.File]::ReadAllBytes("release/doglover-client.jar.part2")
+          [IO.File]::WriteAllBytes("release/doglover-client.jar", $a + $b)
+          $want = (Get-Content release/doglover-client.jar.sha256 -Raw).Trim()
+          $got = (Get-FileHash release/doglover-client.jar -Algorithm SHA256).Hash.ToLower()
+          if ($got -ne $want) { throw "Joined jar hash $got does not match $want" }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --name Doglover-Installer Doglover6900Installer.py
+      - run: pyinstaller --onefile --noconsole --name Doglover-Launcher Doglover-Launcher.py
+      # Attach the launcher, the console installer and the client jar to the release.
+      # The website and installers use /releases/latest/download/<name>, so keep these names fixed.
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name || 'latest' }}
+          files: |
+            dist/Doglover-Launcher.exe
+            dist/Doglover-Installer.exe
+            release/doglover-client.jar
