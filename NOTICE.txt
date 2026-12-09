@@ -11,6 +11,9 @@ Modified by doglover6900 on 2026-12-08. Changes:
 - "SPECTRE" headings (loading screen, module workspace, HUD bar, HUD editor, map, main-menu emblem) and keybind names changed to Doglover
 - The animated ghost mascot (WorkspaceMascot.drawRig/drawSplash) now draws a dog image via the new class DogDecor
 - The module workspace (ClickGuiRenderer.renderWorkspaceFrame) draws a dog-park backdrop via DogDecor
+- Themed surfaces (SurfaceBackground.draw: panels, cards, tab bar) get a faint paw-print pattern via DogDecor
+- The workspace backdrop drifts with the mouse and glows under the cursor; paw prints move away from the cursor; the mascot leans toward it
   (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)
+- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"
 The mod id, Java packages, config folder and share-code prefixes are unchanged.
 These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.
