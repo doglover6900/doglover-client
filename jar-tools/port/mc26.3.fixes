@@ -2,25 +2,21 @@
 # Names below are after mc26.3.map has been applied.
 
 # ---------- features 26.3 removed support for (each gets a clear message or does nothing) ----------
-THROW net/spectre/client/util/seedscan/SeedWorldgen create * => Seed ore prediction is not available in the Minecraft 26.3 build of Doglover Client
-STUBCLASS net/spectre/client/util/seedscan/SeedWorldgen
-STUBCLASS net/spectre/client/util/seedscan/OreSpec
-STUBCLASS net/spectre/client/util/seedscan/ShownChunk
-THROW net/spectre/client/account/GameSession prepare * => Switching accounts in game is not available in the Minecraft 26.3 build of Doglover Client
-STUBCLASS net/spectre/client/account/GameSession
-STUBCLASS net/spectre/client/account/GameSession$Prepared
-# 26.3 has its own borderless fullscreen
-STUBCLASS net/spectre/client/gui/BorderlessFullscreen
+# seed ore prediction: SeedWorldgen and OreSpec are rewritten for 26.3's worldgen in compat/ (they replace the client's)
+CALL net/minecraft/world/level/block/state/BlockState blocksMotion ()Z => INVOKESTATIC net/spectre/client/compat/Compat blocksMotion (Lnet/minecraft/world/level/block/state/BlockState;)Z
+# in-game account switching: the auth service is now made with a factory method (authlib 10)
+NEW com/mojang/authlib/services/MinecraftServicesDiscoveryService (Ljava/net/Proxy;)V => INVOKESTATIC com/mojang/authlib/services/MinecraftServicesDiscoveryService create (Ljava/net/Proxy;)Lcom/mojang/authlib/services/MinecraftServicesDiscoveryService;
+# borderless fullscreen: rewritten for 26.3's SDL window in compat/ (CompatBorderlessWindowMixin)
+CALL com/mojang/blaze3d/platform/Window isFullscreen ()Z => INVOKESTATIC net/spectre/client/compat/Compat isFullscreen (Lcom/mojang/blaze3d/platform/Window;)Z
 # window icon: 26.3 sets it through SDL, keep Minecraft's
 STUB net/spectre/client/gui/WindowIcon apply *
-# vehicle packets changed shape
-STUB net/spectre/client/module/impl/movement/entitycontrol/VehicleAntiKick tick *
-STUB net/spectre/client/module/impl/movement/entitycontrol/VehicleAntiKick onPacketSend *
-# hand aura captured the old item-in-hand renderer
-STUB net/spectre/client/module/impl/render/HandAuraPass begin *
-STUB net/spectre/client/module/impl/render/HandAuraPass end *
+# vehicle-move packet became a record holding a PositionAndRotation (Vehicle Anti-Kick)
+CALL net/minecraft/network/protocol/game/ServerboundMoveVehiclePacket position ()Lnet/minecraft/world/phys/Vec3; => INVOKESTATIC net/spectre/client/compat/VehiclePackets position (Lnet/minecraft/network/protocol/game/ServerboundMoveVehiclePacket;)Lnet/minecraft/world/phys/Vec3;
+CALL net/minecraft/network/protocol/game/ServerboundMoveVehiclePacket yRot ()F => INVOKESTATIC net/spectre/client/compat/VehiclePackets yRot (Lnet/minecraft/network/protocol/game/ServerboundMoveVehiclePacket;)F
+CALL net/minecraft/network/protocol/game/ServerboundMoveVehiclePacket xRot ()F => INVOKESTATIC net/spectre/client/compat/VehiclePackets xRot (Lnet/minecraft/network/protocol/game/ServerboundMoveVehiclePacket;)F
+NEW net/minecraft/network/protocol/game/ServerboundMoveVehiclePacket (Lnet/minecraft/world/phys/Vec3;FFZ)V => INVOKESTATIC net/spectre/client/compat/VehiclePackets create (Lnet/minecraft/world/phys/Vec3;FFZ)Lnet/minecraft/network/protocol/game/ServerboundMoveVehiclePacket;
+# hand aura, falling blocks, totem, swing speed: rewritten for 26.3 in compat/ (CompatHandAuraMixin, CompatNoRenderMixins, CompatSwingMixin)
 DROPMETHOD com/example/client/mixin/MixinHandAuraItemInHandRenderer spectre$handAura *
-# injectors whose targets are gone in 26.3
 DROPMETHOD com/example/client/mixin/MixinGameRendererEffects spectre$cancelTotemAnimation *
 DROPMETHOD com/example/client/mixin/MixinFallingBlockRenderer spectre$cancelFallingBlock *
 DROPMETHOD com/example/client/mixin/MixinLivingEntity spectre$modifySwingDuration *

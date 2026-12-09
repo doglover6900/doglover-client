@@ -7,6 +7,7 @@ $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 # JDK 25+: JAVA_HOME if set, else the javac on PATH.
 if ($env:JAVA_HOME) { $jdk = Join-Path $env:JAVA_HOME 'bin' }
+elseif (Test-Path "$env:USERPROFILE\.jdks\temurin-26.0.2.1\bin") { $jdk = "$env:USERPROFILE\.jdks\temurin-26.0.2.1\bin" }
 else { $jdk = Split-Path -Parent (Get-Command javac -ErrorAction Stop).Source }
 $L = "$env:APPDATA\.minecraft\libraries"
 $asmDir = "$L\org\ow2\asm"
@@ -26,16 +27,21 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $z = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $Jar).Path)
 foreach ($e in $z.Entries) { if ($e.FullName -like 'META-INF/jars/*.jar') { [IO.Compression.ZipFileExtensions]::ExtractToFile($e, "$nested\$($e.Name)", $true) } }
 $z.Dispose()
-$compileCp = ($envJars + (Get-ChildItem "$L\net\fabricmc" -Recurse -Filter *.jar | ForEach-Object FullName) + (Get-ChildItem $nested -Filter *.jar | ForEach-Object FullName) + $FabricApi) -join ';'
+# MixinExtras (WrapOperation, @Local) ships inside Fabric Loader
+$z = [IO.Compression.ZipFile]::OpenRead((Get-ChildItem "$L\net\fabricmc\fabric-loader" -Recurse -Filter 'fabric-loader-*.jar' | Sort-Object FullName | Select-Object -Last 1).FullName)
+foreach ($e in $z.Entries) { if ($e.FullName -like 'META-INF/jars/mixinextras*.jar') { [IO.Compression.ZipFileExtensions]::ExtractToFile($e, "$nested\$($e.Name)", $true) } }
+$z.Dispose()
+# compat/ also sees the client's own classes (renamed for 26.3), so it can call the modules
+& "$jdk\java.exe" -cp "$work\classes;$cp" Remap $Jar "$work\remapped.jar" "$here\mc26.3.map"
+if ($LASTEXITCODE) { throw 'remap failed' }
+$compileCp = ($envJars + (Get-ChildItem "$L\net\fabricmc" -Recurse -Filter *.jar | ForEach-Object FullName) + (Get-ChildItem $nested -Filter *.jar | ForEach-Object FullName) + $FabricApi + "$work\remapped.jar") -join ';'
 Remove-Item "$work\compat" -Recurse -Force -ErrorAction SilentlyContinue
 $src = Get-ChildItem "$here\compat\src" -Recurse -Filter *.java | ForEach-Object FullName
-& "$jdk\javac.exe" -nowarn --release 25 -cp $compileCp -d "$work\compat" @src
+& "$jdk\javac.exe" -nowarn -XDsuppressNotes --release 25 -cp $compileCp -d "$work\compat" @src
 if ($LASTEXITCODE) { throw 'compat javac failed' }
 
 New-Item -ItemType Directory build -Force | Out-Null
 $out = Join-Path (Resolve-Path build).Path 'doglover-client-0.9.24+mc26.3.jar'
-& "$jdk\java.exe" -cp "$work\classes;$cp" Remap $Jar "$work\remapped.jar" "$here\mc26.3.map"
-if ($LASTEXITCODE) { throw 'remap failed' }
 & "$jdk\java.exe" -Xmx2g -cp "$work\classes;$cp;$compileCp" Fix "$work\remapped.jar" $out "$here\mc26.3.fixes" "$work\compat" "$here\compat\resources" @envJars $FabricApi
 if ($LASTEXITCODE) { throw 'fix failed' }
 

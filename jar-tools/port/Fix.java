@@ -378,6 +378,11 @@ public class Fix {
             try (var s = Files.walk(Paths.get(a[4]))) {
                 s.filter(Files::isRegularFile).forEach(f -> replaced.add(Paths.get(a[4]).relativize(f).toString().replace('\\', '/')));
             }
+        // Compat classes with the same name as a client class replace it (rewritten for 26.3, e.g. seedscan/SeedWorldgen).
+        if (Files.isDirectory(compatClasses))
+            try (var s = Files.walk(compatClasses)) {
+                s.filter(Files::isRegularFile).forEach(f -> replaced.add(compatClasses.relativize(f).toString().replace('\\', '/')));
+            }
         try (ZipFile in = new ZipFile(a[0]); ZipOutputStream out = new ZipOutputStream(new FileOutputStream(a[1]))) {
             for (ZipEntry e : Collections.list(in.entries())) {
                 String name = e.getName();
