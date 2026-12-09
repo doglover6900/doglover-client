@@ -339,7 +339,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap">
       <h2 class="h2">Install</h2>
       <p class="sub">The easiest way: copy one command, paste it into Windows PowerShell, and it sets up Fabric and the mods for you. Press the button for step-by-step help. Prefer to do it by hand? The steps are below.</p>
-      <div style="display:flex;flex-direction:column;gap:6px;margin:0 0 14px"><span class="small" style="color:var(--muted)">Which Minecraft version do you play? Both stay available.</span><div class="tabs" role="radiogroup" aria-label="Minecraft version"><button class="tab ver" role="radio" type="button" data-ver="26.2" aria-checked="true" aria-selected="true">Minecraft 26.2</button><button class="tab ver" role="radio" type="button" data-ver="26.3" aria-checked="false" aria-selected="false">Minecraft 26.3</button></div><p class="small ver263" hidden style="color:var(--muted);margin:0">The 26.3 build is new. A few features are not in it yet because Minecraft 26.3 changed how they work: seed ore prediction, in-game account switching, custom borderless fullscreen (26.3 has its own), the custom window icon, Vehicle Anti-Kick, Hand Aura, hiding the totem animation and falling blocks, swing speed, first-person hand tweaks, Time Changer and cloud colour. Everything else works like on 26.2.</p></div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin:0 0 14px"><span class="small" style="color:var(--muted)">Which Minecraft version do you play? Both stay available.</span><div class="tabs" role="radiogroup" aria-label="Minecraft version"><button class="tab ver" role="radio" type="button" data-ver="26.2" aria-checked="true" aria-selected="true">Minecraft 26.2</button><button class="tab ver" role="radio" type="button" data-ver="26.3" aria-checked="false" aria-selected="false">Minecraft 26.3</button></div><p class="small ver263" hidden style="color:var(--muted);margin:0">The 26.3 build is new. A few features are not in it yet because Minecraft 26.3 changed how they work: seed ore prediction, in-game account switching, custom borderless fullscreen (26.3 has its own), Vehicle Anti-Kick, Hand Aura, hiding the totem animation and falling blocks, swing speed, first-person hand tweaks and Time Changer. Everything else works like on 26.2.</p></div>
       <p><button class="btn primary" type="button" id="installBtn2">Show me how to install</button></p>
       <div class="install">
         <ol class="steps">
@@ -391,11 +391,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <a class="btn" href="https://github.com/doglover6900/doglover-client" target="_blank" rel="noopener">Open on GitHub</a>
       </div>
       <div class="hash">
-        <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog5):</span>
+        <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog6):</span>
         <span>Minecraft 26.2, <b>doglover-client.jar</b>:</span>
         <code>ee5163cddf1890c5e5ad6334ac4ef3014fd70c6c7bd3444f0a9f151f0866ea89</code>
         <span>Minecraft 26.3, <b>doglover-client-26.3.jar</b>:</span>
-        <code>ddc56a649500136d98dcb62b810c0e1061ca6365f3fec4a21501deafb80de244</code>
+        <code>a432baaf556d8c6903a7ae6eb57e3cb4f914065b3439d695406e79278cc6b564</code>
         <span>To check one, open PowerShell in the folder with the jar and run <code>(Get-FileHash .\doglover-client.jar).Hash</code> (use the file's own name). The letters should match (capitals don't matter). The current fingerprints are always in <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client.jar.sha256</a> and <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client-26.3.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client-26.3.jar.sha256</a>. The installers put the jar in your mods folder as <code>doglover-client-0.9.24+mc26.2.jar</code> or <code>doglover-client-0.9.24+mc26.3.jar</code>; the fingerprint is the same.</span>
       </div>
     </div>
@@ -423,7 +423,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div style="display:flex;flex-direction:column;gap:6px">
       <span class="small" style="color:var(--muted)">Minecraft version:</span>
       <div class="tabs" role="radiogroup" aria-label="Minecraft version"><button class="tab ver" role="radio" type="button" data-ver="26.2" aria-checked="true" aria-selected="true">Minecraft 26.2</button><button class="tab ver" role="radio" type="button" data-ver="26.3" aria-checked="false" aria-selected="false">Minecraft 26.3</button></div>
-      <p class="small ver263" hidden style="color:var(--muted);margin:0">The 26.3 build is new. A few features are not in it yet because Minecraft 26.3 changed how they work: seed ore prediction, in-game account switching, custom borderless fullscreen (26.3 has its own), the custom window icon, Vehicle Anti-Kick, Hand Aura, hiding the totem animation and falling blocks, swing speed, first-person hand tweaks, Time Changer and cloud colour. Everything else works like on 26.2.</p>
+      <p class="small ver263" hidden style="color:var(--muted);margin:0">The 26.3 build is new. A few features are not in it yet because Minecraft 26.3 changed how they work: seed ore prediction, in-game account switching, custom borderless fullscreen (26.3 has its own), Vehicle Anti-Kick, Hand Aura, hiding the totem animation and falling blocks, swing speed, first-person hand tweaks and Time Changer. Everything else works like on 26.2.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:6px">
       <span class="small" style="color:var(--muted)">Voice Chat (proximity voice on servers that support it):</span>
@@ -1123,12 +1123,13 @@ The 26.3 jar carries this whole notice; the 26.2 jar carries the part above.
 - Render code moved to Minecraft 26.3's new render API (com.mojang.renderpearl), with explicit render passes
 - 26.3 swapped GLFW for SDL3, so the GUI now uses a new input and display layer (net.spectre.client.compat:
   ImGuiImplSdl, GlfwShim, Keys, Compat, and mixins CompatKeyboardMixin and CompatMouseMixin in doglover-compat.mixins.json)
+- Paw window icon set through SDL (CompatWindowMixin); cloud colour hooked to 26.3's CloudRenderer.prepare
 - Mixins retargeted where 26.3 changed methods (sky, camera, color grading, motion blur, freecam, weather, sneak, swing)
 - fabric.mod.json now requires Minecraft ~26.3 and Fabric API >= 0.169.0+26.3
 - Not available in the 26.3 build (these parts of Minecraft changed too much):
   seed ore prediction, in-game account switching, custom borderless fullscreen (use 26.3's own borderless mode),
-  custom window icon, VehicleAntiKick, Hand Aura, totem-animation cancel, falling-block hiding, swing-duration change,
-  first-person hand/knife/skin/swing-animation tweaks, time changer, cloud colour
+  VehicleAntiKick, Hand Aura, totem-animation cancel, falling-block hiding, swing-duration change,
+  first-person hand/knife/skin/swing-animation tweaks, time changer
 </script>
 <script type="text/plain" id="src5">
 // Doglover Client addition (GPL-3.0-only, like Spectre). Draws the dog mascot, a dog-park
@@ -2199,8 +2200,8 @@ RETARGET com/example/client/mixin/MixinColorGradingGameRenderer spectre$colorGra
 RETARGET com/example/client/mixin/MixinMotionBlurGameRenderer spectre$motionBlur render ()V => Lnet/minecraft/client/DeltaTracker;: INVOKESTATIC net/minecraft/client/Minecraft getInstance ()Lnet/minecraft/client/Minecraft; INVOKEVIRTUAL net/minecraft/client/Minecraft getDeltaTracker ()Lnet/minecraft/client/DeltaTracker; | Z: ICONST_1
 RETARGET com/example/client/mixin/MixinFreecamLevelRenderer spectre$freecamEntitiesReady isSectionCompiledAndVisible (Lnet/minecraft/core/BlockPos;J)Z
 RETARGET com/example/client/mixin/MixinNoRenderWeather spectre$hideWeather render (Lnet/minecraft/client/renderer/state/level/WeatherRenderState;Lcom/mojang/renderpearl/api/commands/RenderPass;)V
-# cloud colour argument no longer exists; window icon is set by 26.3 itself
-DROPMETHOD com/example/client/mixin/MixinAtmosphereCloudRenderer spectre$cloudColour *
+# cloud colour argument moved from render to prepare; the paw window icon is set by CompatWindowMixin
+ANNOT com/example/client/mixin/MixinAtmosphereCloudRenderer "render" "prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V"
 DROPMETHOD com/example/client/mixin/MixinWindow spectre$setIcon *
 # the client no longer sends its own swing packet in 26.3
 INSTANCEOF net/minecraft/network/protocol/game/ServerboundSwingPacket
@@ -3132,13 +3133,12 @@ public final class Compat {
         } finally {
             org.lwjgl.opengl.GL30.glBindFramebuffer(org.lwjgl.opengl.GL30.GL_FRAMEBUFFER, previousFbo);
         }
-        testShot();
     }
 
     /** Test builds only: with -Ddoglover.autoshot, a "shot.request" file in the game folder saves one screenshot (GUI included). */
     private static final boolean AUTOSHOT = Boolean.getBoolean("doglover.autoshot");
 
-    private static void testShot() {
+    public static void testShot() {
         if (!AUTOSHOT) return;
         Minecraft mc = Minecraft.getInstance();
         java.io.File req = new java.io.File(mc.gameDirectory, "shot.request");
@@ -3496,6 +3496,71 @@ public abstract class CompatMouseMixin {
     @Inject(method = "onMove", at = @At("RETURN"))
     private void doglover$onMove(long window, double x, double y, double dx, double dy, CallbackInfo ci) {
         ImGuiImplSdl.onCursor(xpos(), ypos());
+    }
+}
+</script>
+<script type="text/plain" id="src24">
+// Doglover Client 26.3 port (GPL-3.0-only, like Spectre).
+// Puts the paw window icon back. On 26.2 WindowIcon set it through GLFW; 26.3 uses SDL, so this hands
+// the same paw images to Minecraft's own icon code right after it sets the default icon.
+package net.spectre.client.compat.mixin;
+
+import com.mojang.blaze3d.platform.IconSet;
+import com.mojang.blaze3d.platform.Window;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.server.packs.PackMetadataResources;
+import net.minecraft.server.packs.resources.IoSupplier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(Window.class)
+public abstract class CompatWindowMixin {
+    private static final int[] DOGLOVER_ICON_SIZES = {16, 32, 48, 64, 128, 256};
+
+    @Shadow
+    private void setIcon(List<IoSupplier<InputStream>> icons) throws java.io.IOException {}
+
+    @Inject(method = "setIcon(Lnet/minecraft/server/packs/PackMetadataResources;Lcom/mojang/blaze3d/platform/IconSet;)V", at = @At("TAIL"))
+    private void doglover$pawIcon(PackMetadataResources resources, IconSet iconSet, CallbackInfo ci) {
+        List<IoSupplier<InputStream>> icons = new ArrayList<>();
+        for (int size : DOGLOVER_ICON_SIZES) {
+            String path = "/assets/spectre/icons/icon_" + size + ".png";
+            if (CompatWindowMixin.class.getResource(path) != null)
+                icons.add(() -> CompatWindowMixin.class.getResourceAsStream(path));
+        }
+        if (icons.isEmpty()) return;
+        try {
+            setIcon(icons);
+        } catch (Throwable t) {
+            org.slf4j.LoggerFactory.getLogger("Doglover Client").warn("Could not set the paw window icon", t);
+        }
+    }
+}
+</script>
+<script type="text/plain" id="src25">
+// Doglover Client 26.3 port (GPL-3.0-only, like Spectre).
+// Test builds only: runs Compat.testShot once per frame, right before the finished frame is copied to the window.
+// Does nothing unless the game was started with -Ddoglover.autoshot=true.
+package net.spectre.client.compat.mixin;
+
+import net.minecraft.client.Minecraft;
+import net.spectre.client.compat.Compat;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(Minecraft.class)
+public abstract class CompatShotMixin {
+    @Inject(method = "renderFrame", at = @At(value = "INVOKE",
+            target = "Lcom/mojang/renderpearl/api/device/GpuSurface;blitFromTexture(Lcom/mojang/renderpearl/api/commands/CommandEncoder;Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V"))
+    private void doglover$testShot(boolean advance, CallbackInfo ci) {
+        Compat.testShot();
     }
 }
 </script>
@@ -4394,7 +4459,7 @@ if __name__ == "__main__":
 
 <script>
 (function () {
-  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches both jars to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line, including the 26.3 port."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}, {"path": "jar-tools/port/port.ps1", "about": "Turns the 26.2 jar into the 26.3 jar: renames, fixes, then checks every Minecraft reference."}, {"path": "jar-tools/port/mc26.3.map", "about": "Classes Minecraft 26.3 moved or renamed, and the fabric.mod.json version changes."}, {"path": "jar-tools/port/mc26.3.fixes", "about": "Every code change for 26.3, one rule per line, including the features turned off."}, {"path": "jar-tools/port/Fix.java", "about": "Applies the 26.3 fixes to the compiled classes."}, {"path": "jar-tools/port/Remap.java", "about": "Applies the 26.3 renames."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/ImGuiImplSdl.java", "about": "New for 26.3: feeds keyboard, mouse and screen size to the client's menus (26.3 dropped GLFW for SDL3)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Compat.java", "about": "New for 26.3: small helpers for methods Minecraft 26.3 changed (input, swing, rendering)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/GlfwShim.java", "about": "New for 26.3: answers the client's old GLFW calls (key and mouse state) using 26.3's input."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Keys.java", "about": "New for 26.3: key code tables between GLFW, SDL and the menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatKeyboardMixin.java", "about": "New for 26.3: passes key presses and typing to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatMouseMixin.java", "about": "New for 26.3: passes clicks, scrolling and the cursor to the client's menus."}];
+  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches both jars to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line, including the 26.3 port."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}, {"path": "jar-tools/port/port.ps1", "about": "Turns the 26.2 jar into the 26.3 jar: renames, fixes, then checks every Minecraft reference."}, {"path": "jar-tools/port/mc26.3.map", "about": "Classes Minecraft 26.3 moved or renamed, and the fabric.mod.json version changes."}, {"path": "jar-tools/port/mc26.3.fixes", "about": "Every code change for 26.3, one rule per line, including the features turned off."}, {"path": "jar-tools/port/Fix.java", "about": "Applies the 26.3 fixes to the compiled classes."}, {"path": "jar-tools/port/Remap.java", "about": "Applies the 26.3 renames."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/ImGuiImplSdl.java", "about": "New for 26.3: feeds keyboard, mouse and screen size to the client's menus (26.3 dropped GLFW for SDL3)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Compat.java", "about": "New for 26.3: small helpers for methods Minecraft 26.3 changed (input, swing, rendering)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/GlfwShim.java", "about": "New for 26.3: answers the client's old GLFW calls (key and mouse state) using 26.3's input."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Keys.java", "about": "New for 26.3: key code tables between GLFW, SDL and the menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatKeyboardMixin.java", "about": "New for 26.3: passes key presses and typing to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatMouseMixin.java", "about": "New for 26.3: passes clicks, scrolling and the cursor to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatWindowMixin.java", "about": "New for 26.3: puts the paw icon on the game window (26.3 sets icons through SDL)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatShotMixin.java", "about": "Test builds only: saves a screenshot for automated checks. Does nothing in normal play."}];
   var RAW = "https://raw.githubusercontent.com/doglover6900/doglover-client/main/";
   var veil = document.getElementById("srcVeil"), pre = document.getElementById("srcCode"),
       info = document.getElementById("srcInfo"), raw = document.getElementById("srcRaw"),
