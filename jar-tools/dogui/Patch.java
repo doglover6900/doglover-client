@@ -1,0 +1,71 @@
+// Rewrites three methods of the original Spectre classes with ASM so the dog art is drawn.
+// Usage: java -cp asm.jar;asm-tree.jar;. Patch <extracted-original-jar-dir> <outdir>
+import org.objectweb.asm.*;
+import org.objectweb.asm.tree.*;
+import java.nio.file.*;
+
+public class Patch {
+    static final String DECOR = "net/spectre/client/gui/DogDecor";
+    static final String DL = "Limgui/ImDrawList;";
+
+    static ClassNode read(Path p) throws Exception {
+        ClassNode cn = new ClassNode();
+        new ClassReader(Files.readAllBytes(p)).accept(cn, 0);
+        return cn;
+    }
+
+    static void write(ClassNode cn, Path out) throws Exception {
+        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+        cn.accept(cw);
+        Files.createDirectories(out.getParent());
+        Files.write(out, cw.toByteArray());
+    }
+
+    static MethodNode method(ClassNode cn, String name, String desc) {
+        for (MethodNode m : cn.methods) if (m.name.equals(name) && m.desc.equals(desc)) return m;
+        throw new IllegalStateException("missing " + cn.name + "." + name + desc);
+    }
+
+    static void replaceBody(MethodNode m, int floats, String target, String targetDesc) {
+        InsnList l = new InsnList();
+        l.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        for (int i = 1; i <= floats; i++) l.add(new VarInsnNode(Opcodes.FLOAD, i));
+        l.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, target, targetDesc, false));
+        l.add(new InsnNode(Opcodes.RETURN));
+        m.instructions = l;
+        m.tryCatchBlocks.clear();
+        if (m.localVariables != null) m.localVariables.clear();
+        m.visibleLocalVariableAnnotations = null; m.invisibleLocalVariableAnnotations = null;
+    }
+
+    public static void main(String[] a) throws Exception {
+        Path in = Paths.get(a[0]), out = Paths.get(a[1]);
+
+        String wm = "net/spectre/client/gui/WorkspaceMascot.class";
+        ClassNode m = read(in.resolve(wm));
+        replaceBody(method(m, "drawRig", "(" + DL + "FFFFLnet/spectre/client/gui/GhostRig;Ljava/lang/String;)V"),
+                4, "mascot", "(" + DL + "FFFF)V");
+        replaceBody(method(m, "drawSplash", "(" + DL + "FFFFF)V"), 5, "splash", "(" + DL + "FFFFF)V");
+        write(m, out.resolve(wm));
+
+        String cg = "net/spectre/client/gui/ClickGuiRenderer.class";
+        ClassNode c = read(in.resolve(cg));
+        MethodNode frame = method(c, "renderWorkspaceFrame", "(FF)V");
+        AbstractInsnNode hit = null;
+        for (AbstractInsnNode n : frame.instructions) {
+            if (n instanceof MethodInsnNode mi && mi.owner.equals("imgui/ImDrawList") && mi.name.equals("addRectFilled")) { hit = n; break; }
+        }
+        if (hit == null) throw new IllegalStateException("addRectFilled not found");
+        InsnList l = new InsnList();
+        l.add(new VarInsnNode(Opcodes.ALOAD, 4));
+        for (String f : new String[]{"workspaceX", "workspaceY", "workspaceW", "workspaceH"}) {
+            l.add(new VarInsnNode(Opcodes.ALOAD, 0));
+            l.add(new FieldInsnNode(Opcodes.GETFIELD, "net/spectre/client/gui/ClickGuiRenderer", f, "F"));
+        }
+        l.add(new VarInsnNode(Opcodes.FLOAD, 1));
+        l.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "workspace", "(" + DL + "FFFFF)V", false));
+        frame.instructions.insert(hit, l);
+        write(c, out.resolve(cg));
+        System.out.println("patched WorkspaceMascot.drawRig/drawSplash and ClickGuiRenderer.renderWorkspaceFrame");
+    }
+}
