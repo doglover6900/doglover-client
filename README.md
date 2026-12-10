@@ -1,7 +1,7 @@
 # Doglover Client
 
 A dog-themed build of [Spectre](https://github.com/cody-raves/Spectre) for Minecraft 26.2 and 26.3 (Fabric), by doglover6900.
-Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, adds three modules, **Dog Pack**, **Paw Trail** and **Dog Sight** (Visuals), gives Spectre's **Sus Chunk Finder** a dog bark and a new chunk-square look, adds a **Galaxy** sky, gives **Anti Vanish** a screen alert, adds four 3D characters, thicker ESP tracers and a dog loading bar. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
+Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, adds four modules, **Dog Pack**, **Paw Trail**, **Dog Sight** and **Dog Wardrobe** (Visuals; the wardrobe holds the 3D Character and Knife modules plus capes and tool skins), gives Spectre's **Sus Chunk Finder** a dog bark and a new chunk-square look, adds a **Galaxy** sky, gives **Anti Vanish** a screen alert, adds four 3D characters, thicker ESP tracers and a dog loading bar. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
 
 ## Install
 
@@ -22,7 +22,9 @@ Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "
 
 **Dog Sight** (Visuals) is low graphics for the most FPS: fast leaves, no clouds, minimal particles, no smooth lighting and a shorter render distance (each one can be switched off in its settings). It also turns on the optional **Dog Sight PvP Pack**: lower fire, smaller held items and shield, clear glass and a clear pumpkin view. Turn it off and your own video settings come back.
 
-**3D Character** has four new characters: **Dog**, **Husky**, **Pug** and a cartoon **Donald Trump**. Detail now starts on High.
+**Dog Wardrobe** (Visuals) is one module for everything you wear. The **3D Character** and **Knife** modules now live inside it: pick a **Section** (Character, Knife, Cape or Tools) to see its options, and your old Knife and 3D Character settings carry over. It adds **capes** (Paw Print, Bone, Doglover, Galaxy, Sunset, Tennis Ball, Frost, Royal; also shown on an elytra) and **skins for your pickaxe, axe, shovel and hoe** (Bone, Golden Paw, Amethyst, Ruby, Frost, Galaxy, Candy) that show in your hand, in third person and in your inventory. Only you see them.
+
+The 3D Character part has four new characters: **Dog**, **Husky**, **Pug** and a cartoon **Donald Trump**. Detail now starts on High.
 
 **Amethyst Bypass** has a new **Min Growth** setting (Any, Medium+, Large+ or Full Cluster) so it only picks up buds that are grown that much. **Xray** now works with Sodium too (Spectre used to switch it off); with Sodium the blocks you don't list are hidden instead of faded.
 
