@@ -316,13 +316,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         </article>
         <article class="card dogcard">
           <div class="tags"><span class="tag new">New</span><span class="tag">Render</span></div>
+          <h3>Dog Wardrobe</h3>
+          <p>One module for everything you wear. The <b>3D Character</b> and <b>Knife</b> modules now live inside it: pick a <b>Section</b> (Character, Knife, Cape or Tools) to see its options, and your old settings come with you. It adds <b>capes</b> (Paw Print, Bone, Doglover, Galaxy, Sunset, Tennis Ball, Frost and Royal, also shown on an elytra) and <b>skins for your pickaxe, axe, shovel and hoe</b> (Bone, Golden Paw, Amethyst, Ruby, Frost, Galaxy and Candy) that show in your hand, in third person and in your inventory. Only you see them. It works in 26.2 and 26.3.</p>
+        </article>
+        <article class="card dogcard">
+          <div class="tags"><span class="tag new">New</span><span class="tag">Render</span></div>
           <h3>Dog Sight</h3>
           <p>A new Visuals module for the most FPS: fast leaves, no clouds, minimal particles, no smooth lighting and a shorter render distance, each one with its own switch. It also turns on the optional <b>Dog Sight PvP Pack</b>: lower fire, smaller held items and shield, clear glass and a clear pumpkin view. Turn it off and your own video settings come back. It works in 26.2 and 26.3.</p>
         </article>
         <article class="card dogcard">
           <div class="tags"><span class="tag new">New</span><span class="tag">Render</span></div>
           <h3>New 3D characters</h3>
-          <p>The 3D Character module has four new characters: a golden <b>Dog</b>, a <b>Husky</b>, a <b>Pug</b> and a cartoon <b>Donald Trump</b> in a navy suit and long red tie. Characters now look sharper too (Detail starts on High). It works in 26.2 and 26.3.</p>
+          <p>The 3D Character part of Dog Wardrobe has four new characters: a golden <b>Dog</b>, a <b>Husky</b>, a <b>Pug</b> and a cartoon <b>Donald Trump</b> in a navy suit and long red tie. Characters now look sharper too (Detail starts on High). It works in 26.2 and 26.3.</p>
         </article>
         <article class="card dogcard">
           <div class="tags"><span class="tag new">New</span><span class="tag">Look</span></div>
@@ -432,11 +437,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <a class="btn" href="https://github.com/doglover6900/doglover-client" target="_blank" rel="noopener">Open on GitHub</a>
       </div>
       <div class="hash">
-        <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog14):</span>
+        <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog15):</span>
         <span>Minecraft 26.2, <b>doglover-client.jar</b>:</span>
-        <code>5d86d37c03b4a59df6d180bf0852ee18c6d7c4882098b97d61171992c129eb2c</code>
+        <code>f0772cac6831ccb69412c03bcbfce98c755ee74b2481fbcffdd98a8810725846</code>
         <span>Minecraft 26.3, <b>doglover-client-26.3.jar</b>:</span>
-        <code>03ca44d737bc830e4044d7f03262ab403dd42c90de18a7d0074287ebb7976e2e</code>
+        <code>4feba32c5f3ec67291b201125bf1bdcb885cbb59efffbf7f6a4a2e459d268a12</code>
         <span>To check one, open PowerShell in the folder with the jar and run <code>(Get-FileHash .\doglover-client.jar).Hash</code> (use the file's own name). The letters should match (capitals don't matter). The current fingerprints are always in <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client.jar.sha256</a> and <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client-26.3.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client-26.3.jar.sha256</a>. The installers put the jar in your mods folder as <code>doglover-client-0.9.24+mc26.2.jar</code> or <code>doglover-client-0.9.24+mc26.3.jar</code>; the fingerprint is the same.</span>
       </div>
     </div>
@@ -510,7 +515,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <button class="btn x" type="button" id="srcClose" aria-label="Close">Close</button>
     <h2 id="srcTitle">Check the code</h2>
     <p class="small" style="color:var(--muted);margin:0">This is the raw code, exactly as it is on GitHub. Pick a file to read it, copy it, or open the raw file.</p>
-    <div class="srcfiles" role="tablist"><button class="tab" type="button" data-i="0" aria-selected="true">Installer (PowerShell)</button><button class="tab" type="button" data-i="1" aria-selected="false">Installer (Python)</button><button class="tab" type="button" data-i="2" aria-selected="false">Launcher app</button><button class="tab" type="button" data-i="3" aria-selected="false">Release build</button><button class="tab" type="button" data-i="4" aria-selected="false">Change list</button><button class="tab" type="button" data-i="5" aria-selected="false">DogDecor.java</button><button class="tab" type="button" data-i="6" aria-selected="false">Patch.java</button><button class="tab" type="button" data-i="7" aria-selected="false">patch.py</button><button class="tab" type="button" data-i="8" aria-selected="false">gen_menu.py</button><button class="tab" type="button" data-i="9" aria-selected="false">gen_gui.py</button><button class="tab" type="button" data-i="10" aria-selected="false">gen.py</button><button class="tab" type="button" data-i="11" aria-selected="false">build.ps1</button><button class="tab" type="button" data-i="12" aria-selected="false">Verify.java</button><button class="tab" type="button" data-i="13" aria-selected="false">26.3 port script</button><button class="tab" type="button" data-i="14" aria-selected="false">26.3 renames</button><button class="tab" type="button" data-i="15" aria-selected="false">26.3 fixes</button><button class="tab" type="button" data-i="16" aria-selected="false">Fix.java</button><button class="tab" type="button" data-i="17" aria-selected="false">Remap.java</button><button class="tab" type="button" data-i="18" aria-selected="false">ImGuiImplSdl.java</button><button class="tab" type="button" data-i="19" aria-selected="false">Compat.java</button><button class="tab" type="button" data-i="20" aria-selected="false">GlfwShim.java</button><button class="tab" type="button" data-i="21" aria-selected="false">Keys.java</button><button class="tab" type="button" data-i="22" aria-selected="false">Keyboard mixin</button><button class="tab" type="button" data-i="23" aria-selected="false">Mouse mixin</button><button class="tab" type="button" data-i="24" aria-selected="false">CompatWindowMixin.java</button><button class="tab" type="button" data-i="25" aria-selected="false">CompatShotMixin.java</button><button class="tab" type="button" data-i="26" aria-selected="false">DogPackModule.java</button><button class="tab" type="button" data-i="27" aria-selected="false">gen_dogpack.py</button><button class="tab" type="button" data-i="28" aria-selected="false">PawTrailModule.java</button><button class="tab" type="button" data-i="29" aria-selected="false">DogSusChunk.java</button><button class="tab" type="button" data-i="30" aria-selected="false">DogVanishFx.java</button><button class="tab" type="button" data-i="31" aria-selected="false">gen_night.py</button><button class="tab" type="button" data-i="32" aria-selected="false">SkyPass.java</button><button class="tab" type="button" data-i="33" aria-selected="false">CompatSkyMixin.java</button><button class="tab" type="button" data-i="34" aria-selected="false">DogSightModule.java</button><button class="tab" type="button" data-i="35" aria-selected="false">gen_dogsight.py</button><button class="tab" type="button" data-i="36" aria-selected="false">DogloverCharacters.java</button><button class="tab" type="button" data-i="37" aria-selected="false">DogEsp.java</button><button class="tab" type="button" data-i="38" aria-selected="false">DogAmethyst.java</button><button class="tab" type="button" data-i="39" aria-selected="false">DogSodiumMeshingMixin.java</button><button class="tab" type="button" data-i="40" aria-selected="false">DogSodiumCullMixin.java</button></div>
+    <div class="srcfiles" role="tablist"><button class="tab" type="button" data-i="0" aria-selected="true">Installer (PowerShell)</button><button class="tab" type="button" data-i="1" aria-selected="false">Installer (Python)</button><button class="tab" type="button" data-i="2" aria-selected="false">Launcher app</button><button class="tab" type="button" data-i="3" aria-selected="false">Release build</button><button class="tab" type="button" data-i="4" aria-selected="false">Change list</button><button class="tab" type="button" data-i="5" aria-selected="false">DogDecor.java</button><button class="tab" type="button" data-i="6" aria-selected="false">Patch.java</button><button class="tab" type="button" data-i="7" aria-selected="false">patch.py</button><button class="tab" type="button" data-i="8" aria-selected="false">gen_menu.py</button><button class="tab" type="button" data-i="9" aria-selected="false">gen_gui.py</button><button class="tab" type="button" data-i="10" aria-selected="false">gen.py</button><button class="tab" type="button" data-i="11" aria-selected="false">build.ps1</button><button class="tab" type="button" data-i="12" aria-selected="false">Verify.java</button><button class="tab" type="button" data-i="13" aria-selected="false">26.3 port script</button><button class="tab" type="button" data-i="14" aria-selected="false">26.3 renames</button><button class="tab" type="button" data-i="15" aria-selected="false">26.3 fixes</button><button class="tab" type="button" data-i="16" aria-selected="false">Fix.java</button><button class="tab" type="button" data-i="17" aria-selected="false">Remap.java</button><button class="tab" type="button" data-i="18" aria-selected="false">ImGuiImplSdl.java</button><button class="tab" type="button" data-i="19" aria-selected="false">Compat.java</button><button class="tab" type="button" data-i="20" aria-selected="false">GlfwShim.java</button><button class="tab" type="button" data-i="21" aria-selected="false">Keys.java</button><button class="tab" type="button" data-i="22" aria-selected="false">Keyboard mixin</button><button class="tab" type="button" data-i="23" aria-selected="false">Mouse mixin</button><button class="tab" type="button" data-i="24" aria-selected="false">CompatWindowMixin.java</button><button class="tab" type="button" data-i="25" aria-selected="false">CompatShotMixin.java</button><button class="tab" type="button" data-i="26" aria-selected="false">DogPackModule.java</button><button class="tab" type="button" data-i="27" aria-selected="false">gen_dogpack.py</button><button class="tab" type="button" data-i="28" aria-selected="false">PawTrailModule.java</button><button class="tab" type="button" data-i="29" aria-selected="false">DogSusChunk.java</button><button class="tab" type="button" data-i="30" aria-selected="false">DogVanishFx.java</button><button class="tab" type="button" data-i="31" aria-selected="false">gen_night.py</button><button class="tab" type="button" data-i="32" aria-selected="false">SkyPass.java</button><button class="tab" type="button" data-i="33" aria-selected="false">CompatSkyMixin.java</button><button class="tab" type="button" data-i="34" aria-selected="false">DogSightModule.java</button><button class="tab" type="button" data-i="35" aria-selected="false">gen_dogsight.py</button><button class="tab" type="button" data-i="36" aria-selected="false">DogloverCharacters.java</button><button class="tab" type="button" data-i="37" aria-selected="false">DogEsp.java</button><button class="tab" type="button" data-i="38" aria-selected="false">DogAmethyst.java</button><button class="tab" type="button" data-i="39" aria-selected="false">DogSodiumMeshingMixin.java</button><button class="tab" type="button" data-i="40" aria-selected="false">DogSodiumCullMixin.java</button><button class="tab" type="button" data-i="41" aria-selected="false">DogWardrobeModule.java</button><button class="tab" type="button" data-i="42" aria-selected="false">DogCapeMixin.java</button><button class="tab" type="button" data-i="43" aria-selected="false">DogToolSkinMixin.java</button><button class="tab" type="button" data-i="44" aria-selected="false">gen_wardrobe.py</button></div>
     <p class="srcinfo" id="srcInfo"></p>
     <pre id="srcCode" tabindex="0"></pre>
     <div class="actions">
@@ -1193,6 +1198,12 @@ Modified by doglover6900 on 2026-12-08. Changes:
 - Xray: works with Sodium. XrayModule no longer switches itself off when Sodium is installed; new mixins
   DogSodiumMeshingMixin and DogSodiumCullMixin (doglover.sodium.mixins.json, only applied when Sodium is present) hide
   non-listed blocks while Sodium builds chunks and draw every face of listed blocks; with Sodium, faded blocks are hidden
+- New Visuals module "Dog Wardrobe" (DogWardrobeModule, added to BuiltinModuleProvider.createModules): it takes over the
+  Knife and 3D Character modules (DogWardrobeModule.adopt removes them from the module list and shows their settings under
+  a Section picker; old Knife/3D Character settings are carried over once) and adds capes and pickaxe/axe/shovel/hoe skins
+  for your own player only: DogCapeMixin (AvatarRenderer.extractRenderState) swaps your cape texture, DogToolSkinMixin
+  (ItemModelResolver.appendItemLayers) swaps your tools' item models (doglover.mixins.json); the cape and tool art in
+  assets/spectre/ (textures/entity/dog_cape, textures/item/dog_*, models/item, items) is painted by dogui/gen_wardrobe.py
 - New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS
   video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled
   "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held
@@ -1565,7 +1576,7 @@ public class Patch {
         }
         if (size == null || listOf == null) throw new IllegalStateException("createModules layout changed");
         int count = size.operand;
-        String[] added = {"net/spectre/client/module/impl/render/DogPackModule", "net/spectre/client/module/impl/render/PawTrailModule", "net/spectre/client/module/impl/render/DogSightModule"};
+        String[] added = {"net/spectre/client/module/impl/render/DogPackModule", "net/spectre/client/module/impl/render/PawTrailModule", "net/spectre/client/module/impl/render/DogSightModule", "net/spectre/client/module/impl/render/DogWardrobeModule"};
         size.operand = count + added.length;
         InsnList d = new InsnList();
         for (int i = 0; i < added.length; i++) {
@@ -1575,6 +1586,8 @@ public class Patch {
             d.add(new InsnNode(Opcodes.AASTORE));
         }
         create.instructions.insertBefore(listOf, d);
+        // Dog Wardrobe adopts the Knife and 3D Character modules (they leave the list; their settings move into the wardrobe)
+        create.instructions.insert(listOf, new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/impl/render/DogWardrobeModule", "adopt", "(Ljava/util/List;)Ljava/util/List;", false));
         write(bn, out.resolve(bp));
 
         // Sus Chunk Finder: Doglover's Dark Bark, chunk squares and default settings (net/spectre/client/module/DogSusChunk).
@@ -1892,6 +1905,7 @@ CLASS_EXACT = {
 CLASS_DIR = NEW + 'classes/'
 EXTRA = {'assets/spectre/textures/gui/dog_mascot.png': NEW + 'dog_mascot.png',
          'doglover.sodium.mixins.json': NEW + 'doglover.sodium.mixins.json',
+         'doglover.mixins.json': NEW + 'doglover.mixins.json',
          'assets/spectre/textures/gui/dog_workspace_bg.png': NEW + 'dog_workspace_bg.png',
          'net/spectre/client/gui/DogDecor.class': CLASS_DIR + 'net/spectre/client/gui/DogDecor.class',
          'net/spectre/client/module/impl/render/DogPackModule.class': CLASS_DIR + 'net/spectre/client/module/impl/render/DogPackModule.class',
@@ -1910,6 +1924,11 @@ for _d, _, _fs in os.walk(NEW + 'dogsight'):
     for _f in _fs:
         _src = os.path.join(_d, _f)
         EXTRA['resourcepacks/' + os.path.relpath(_src, NEW + 'dogsight').replace(os.sep, '/')] = _src
+# the Dog Wardrobe art (dogui/gen_wardrobe.py) goes in under assets/spectre/ (tool skin item models, cape textures)
+for _d, _, _fs in os.walk(NEW + 'wardrobe'):
+    for _f in _fs:
+        _src = os.path.join(_d, _f)
+        EXTRA['assets/spectre/' + os.path.relpath(_src, NEW + 'wardrobe').replace(os.sep, '/')] = _src
 # every other new Doglover class compiled into newassets/classes (DogEsp, DogSightModule, DogloverCharacters...)
 _orig_names = set(zipfile.ZipFile(SRC).namelist())
 for _d, _, _fs in os.walk(CLASS_DIR):
@@ -2033,7 +2052,7 @@ for info in zin.infolist():
         j['name'] = 'Doglover Client'
         j['description'] = 'Doglover Client is a dog-themed build of Spectre (GPL-3.0), modified by doglover6900. Original client by cody-raves.'
         j['contributors'] = j.get('contributors', []) + ['doglover6900 (dog theme, modifications)']
-        j['mixins'] = j['mixins'] + ['doglover.sodium.mixins.json']
+        j['mixins'] = j['mixins'] + ['doglover.sodium.mixins.json', 'doglover.mixins.json']
         data = json.dumps(j, separators=(',', ':')).encode()
         changed[fn] = 1
     elif fn == 'assets/spectre/textures/gui/logo.png' or (fn.startswith('assets/spectre/icons/icon_') and fn.endswith('.png')):
@@ -2096,6 +2115,12 @@ zout.writestr('NOTICE_doglover.txt', (
     '- Xray: works with Sodium. XrayModule no longer switches itself off when Sodium is installed; new mixins\n'
     '  DogSodiumMeshingMixin and DogSodiumCullMixin (doglover.sodium.mixins.json, only applied when Sodium is present) hide\n'
     '  non-listed blocks while Sodium builds chunks and draw every face of listed blocks; with Sodium, faded blocks are hidden\n'
+    '- New Visuals module "Dog Wardrobe" (DogWardrobeModule, added to BuiltinModuleProvider.createModules): it takes over the\n'
+    '  Knife and 3D Character modules (DogWardrobeModule.adopt removes them from the module list and shows their settings under\n'
+    '  a Section picker; old Knife/3D Character settings are carried over once) and adds capes and pickaxe/axe/shovel/hoe skins\n'
+    '  for your own player only: DogCapeMixin (AvatarRenderer.extractRenderState) swaps your cape texture, DogToolSkinMixin\n'
+    '  (ItemModelResolver.appendItemLayers) swaps your tools\' item models (doglover.mixins.json); the cape and tool art in\n'
+    '  assets/spectre/ (textures/entity/dog_cape, textures/item/dog_*, models/item, items) is painted by dogui/gen_wardrobe.py\n'
     '- New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS\n'
     '  video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled\n'
     '  "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held\n'
@@ -2568,16 +2593,17 @@ $fl = (Get-ChildItem "$env:APPDATA\.minecraft\libraries\net\fabricmc\fabric-load
 $fapi = (Get-ChildItem "$env:APPDATA\.minecraft\instances\Spectre-26.2\mods\fabric-api-*.jar" | Select-Object -First 1).FullName
 $rl = "$work\fabric-resource-loader-v1.jar"; $mclibs = ((Get-Content "$env:APPDATA\.minecraft\versions\26.2\26.2.json" -Raw | ConvertFrom-Json).libraries | Where-Object { $_.downloads.artifact } | ForEach-Object { "$env:APPDATA\.minecraft\libraries\$($_.downloads.artifact.path)" } | Where-Object { Test-Path $_ }) -join ';'; Add-Type -AssemblyName System.IO.Compression.FileSystem
 $fz = [IO.Compression.ZipFile]::OpenRead($fapi); [IO.Compression.ZipFileExtensions]::ExtractToFile(($fz.Entries | Where-Object FullName -match 'fabric-resource-loader-v1-.*\.jar$'), $rl, $true); $fz.Dispose()
-& "$jdk\javac.exe" --release 25 -nowarn -cp "$ox;$mc;$fl;$rl;$mclibs" -d "$work\decor" "$tools\dogui\src\net\spectre\client\module\impl\render\DogPackModule.java" "$tools\dogui\src\net\spectre\client\module\impl\render\PawTrailModule.java" "$tools\dogui\src\net\spectre\client\module\DogSusChunk.java" "$tools\dogui\src\net\spectre\client\module\DogVanishFx.java" "$tools\dogui\src\net\spectre\client\module\DogEsp.java" "$tools\dogui\src\net\spectre\client\module\DogAmethyst.java" "$tools\dogui\src\net\spectre\client\module\impl\render\DogSightModule.java" "$tools\dogui\src\net\spectre\client\module\impl\render\character\designs\DogloverCharacters.java"; if ($LASTEXITCODE) { throw 'javac Doglover modules failed' }
+& "$jdk\javac.exe" --release 25 -nowarn -cp "$ox;$mc;$fl;$rl;$mclibs" -d "$work\decor" "$tools\dogui\src\net\spectre\client\module\impl\render\DogPackModule.java" "$tools\dogui\src\net\spectre\client\module\impl\render\DogWardrobeModule.java" "$tools\dogui\src\net\spectre\client\module\impl\render\PawTrailModule.java" "$tools\dogui\src\net\spectre\client\module\DogSusChunk.java" "$tools\dogui\src\net\spectre\client\module\DogVanishFx.java" "$tools\dogui\src\net\spectre\client\module\DogEsp.java" "$tools\dogui\src\net\spectre\client\module\DogAmethyst.java" "$tools\dogui\src\net\spectre\client\module\impl\render\DogSightModule.java" "$tools\dogui\src\net\spectre\client\module\impl\render\character\designs\DogloverCharacters.java"; if ($LASTEXITCODE) { throw 'javac Doglover modules failed' }
 & $py -I "$tools\dogui\gen_dogpack.py" $mc "$na\dogpack"; if ($LASTEXITCODE) { throw 'gen_dogpack failed' }
 & $py -I "$tools\dogui\gen_dogsight.py" $mc "$na\dogsight"; if ($LASTEXITCODE) { throw 'gen_dogsight failed' }
+& $py -I "$tools\dogui\gen_wardrobe.py" | Out-Null; if ($LASTEXITCODE) { throw 'gen_wardrobe failed' }
 & "$jdk\javac.exe" --release 25 -cp $asm -d "$work\patch" "$tools\dogui\Patch.java" "$tools\dogui\Verify.java"; if ($LASTEXITCODE) { throw 'javac Patch failed' }
 Remove-Item -Recurse -Force "$na\classes" -ErrorAction SilentlyContinue
 & "$jdk\java.exe" -cp "$asm;$work\patch" Patch $ox "$na\classes"; if ($LASTEXITCODE) { throw 'Patch failed' }
 # Xray with Sodium: two mixins compiled against Sodium (any Sodium for 26.2; the 26.2 test instance has one) and Sponge Mixin
 $sodium = (Get-ChildItem "$env:APPDATA\.minecraft\instances\Spectre-26.2-cmp\mods\sodium-*.jar", "$env:APPDATA\.minecraft\mods\sodium-*.jar" -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
 $mixinJar = (Get-ChildItem "$env:APPDATA\.minecraft\libraries\net\fabricmc\sponge-mixin" -Recurse -Filter 'sponge-mixin-*.jar' | Sort-Object Name | Select-Object -Last 1).FullName
-& "$jdk\javac.exe" --release 25 -nowarn -proc:none -cp "$ox;$mc;$fl;$mclibs;$sodium;$mixinJar" -d "$work\decor" "$tools\dogui\src\net\spectre\client\mixin\doglover\DogSodiumMeshingMixin.java" "$tools\dogui\src\net\spectre\client\mixin\doglover\DogSodiumCullMixin.java"; if ($LASTEXITCODE) { throw 'javac Sodium mixins failed' }
+& "$jdk\javac.exe" --release 25 -nowarn -proc:none -cp "$ox;$work\decor;$mc;$fl;$mclibs;$sodium;$mixinJar" -d "$work\decor" "$tools\dogui\src\net\spectre\client\mixin\doglover\DogSodiumMeshingMixin.java" "$tools\dogui\src\net\spectre\client\mixin\doglover\DogSodiumCullMixin.java" "$tools\dogui\src\net\spectre\client\mixin\doglover\DogCapeMixin.java" "$tools\dogui\src\net\spectre\client\mixin\doglover\DogToolSkinMixin.java"; if ($LASTEXITCODE) { throw 'javac Doglover mixins failed' }
 Copy-Item "$work\decor\net" "$na\classes" -Recurse -Force
 & $py -I "$tools\dogui\gen_gui.py" $na | Out-Null
 & $py -I "$tools\dogui\gen_menu.py" $na | Out-Null; if ($LASTEXITCODE) { throw 'gen_menu failed' }
@@ -6179,6 +6205,446 @@ public abstract class DogSodiumCullMixin {
     }
 }
 </script>
+<script type="text/plain" id="src41">
+package net.spectre.client.module.impl.render;
+
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.BooleanSupplier;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.ClientAsset;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.ItemOwner;
+import net.minecraft.world.entity.player.PlayerSkin;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.spectre.client.module.ClientModule;
+import net.spectre.client.module.ModuleCategory;
+import net.spectre.client.module.impl.render.character.CharacterModule;
+import net.spectre.client.module.setting.BooleanSetting;
+import net.spectre.client.module.setting.ModeSetting;
+import net.spectre.client.module.setting.Setting;
+
+/**
+ * Doglover: one module for everything you wear. It takes over the Knife and 3D Character modules (they leave the
+ * module list and their settings show up here under "Section") and adds capes and pickaxe/axe/shovel/hoe skins.
+ * Cosmetics are client-side: only you see them, and only on your own player and items.
+ */
+public final class DogWardrobeModule extends ClientModule {
+    public static volatile DogWardrobeModule active;
+
+    static final String[] CAPES = {"None", "Paw Print", "Bone", "Doglover", "Galaxy", "Sunset", "Tennis Ball", "Frost", "Royal"};
+    static final String[] SKINS = {"Default", "Bone", "Golden Paw", "Amethyst", "Ruby", "Frost", "Galaxy", "Candy"};
+    private static final String[] TOOLS = {"pickaxe", "axe", "shovel", "hoe"};
+    private static final Identifier[][] MODELS = new Identifier[TOOLS.length][SKINS.length];
+    private static final ClientAsset.Texture[] CAPE_TEXTURES = new ClientAsset.Texture[CAPES.length];
+
+    static {
+        for (int t = 0; t < TOOLS.length; t++)
+            for (int s = 1; s < SKINS.length; s++)
+                MODELS[t][s] = Identifier.fromNamespaceAndPath("spectre", "dog_" + TOOLS[t] + "_" + slug(SKINS[s]));
+        for (int c = 1; c < CAPES.length; c++)
+            CAPE_TEXTURES[c] = new ClientAsset.ResourceTexture(Identifier.fromNamespaceAndPath("spectre", "entity/dog_cape/" + slug(CAPES[c])));
+    }
+
+    private final ModeSetting section;
+    private final BooleanSetting characterOn;
+    private final BooleanSetting knifeOn;
+    private final ModeSetting cape;
+    private final ModeSetting[] tools = new ModeSetting[TOOLS.length];
+    private ClientModule knife;
+    private ClientModule character;
+
+    public DogWardrobeModule() {
+        super("dog-wardrobe", "Dog Wardrobe", "Your 3D character, knife, cape and tool skins in one place. Only you see them.", ModuleCategory.VISUALS);
+        section = addSetting("wardrobe-section", new ModeSetting("Section", "Character", "Character", "Knife", "Cape", "Tools"));
+        characterOn = addSetting("wardrobe-character", new BooleanSetting("3D Character", false));
+        characterOn.visibleWhen(() -> section.is("Character"));
+        characterOn.onChange(this::apply);
+        knifeOn = addSetting("wardrobe-knife", new BooleanSetting("Knife", false));
+        knifeOn.visibleWhen(() -> section.is("Knife"));
+        knifeOn.onChange(this::apply);
+        cape = addSetting("wardrobe-cape", new ModeSetting("Cape", "Paw Print", CAPES));
+        cape.visibleWhen(() -> section.is("Cape"));
+        String[] names = {"Pickaxe", "Axe", "Shovel", "Hoe"};
+        for (int t = 0; t < TOOLS.length; t++) {
+            tools[t] = addSetting("wardrobe-" + TOOLS[t], new ModeSetting(names[t], "Default", SKINS));
+            tools[t].visibleWhen(() -> section.is("Tools"));
+        }
+    }
+
+    /** Called at the end of BuiltinModuleProvider.createModules: the wardrobe adopts the Knife and 3D Character modules. */
+    public static List<ClientModule> adopt(List<ClientModule> modules) {
+        DogWardrobeModule wardrobe = null; ClientModule knife = null, character = null;
+        for (ClientModule m : modules) {
+            if (m instanceof DogWardrobeModule w) wardrobe = w;
+            else if (m instanceof KnifeModule) knife = m;
+            else if (m instanceof CharacterModule) character = m;
+        }
+        if (wardrobe == null || knife == null || character == null) return modules;
+        try {
+            wardrobe.take(character, wardrobe.characterOn, "Character");
+            wardrobe.take(knife, wardrobe.knifeOn, "Knife");
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            System.err.println("[Doglover] Dog Wardrobe could not take over Knife/3D Character: " + e);
+            return modules;
+        }
+        wardrobe.knife = knife; wardrobe.character = character;
+        try {
+            wardrobe.migrate();
+        } catch (Exception e) {
+            System.err.println("[Doglover] Dog Wardrobe could not read the old Knife/3D Character settings: " + e);
+        }
+        List<ClientModule> out = new ArrayList<>(modules);
+        out.remove(knife); out.remove(character);
+        return out;
+    }
+
+    @SuppressWarnings("unchecked")
+    private void take(ClientModule child, BooleanSetting toggle, String tab) throws ReflectiveOperationException {
+        Field list = ClientModule.class.getDeclaredField("settings"); list.setAccessible(true);
+        Field vis = Setting.class.getDeclaredField("visibility"); vis.setAccessible(true);
+        Field msg = ClientModule.class.getDeclaredField("toggleMessage"); msg.setAccessible(true);
+        ((BooleanSetting) msg.get(child)).set(false);
+        List<Setting> mine = (List<Setting>) list.get(this);
+        int at = mine.indexOf(toggle) + 1;
+        for (Setting s : (List<Setting>) list.get(child)) {
+            String id = s.id();
+            if (id == null || id.equals(ClientModule.SHOW_IN_HUD_SETTING) || id.equals("toggle-message") || id.equals("notifications")) continue;
+            BooleanSupplier old = (BooleanSupplier) vis.get(s);
+            s.visibleWhen(old == null ? () -> section.is(tab) : () -> section.is(tab) && old.getAsBoolean());
+            mine.add(at++, s);
+        }
+    }
+
+    private boolean migratedOn;
+
+    /** First start with the wardrobe: carry over the old Knife and 3D Character settings and on/off states. */
+    private void migrate() throws java.io.IOException {
+        java.nio.file.Path file = net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("spectre").resolve("modules.json");
+        if (!java.nio.file.Files.isRegularFile(file)) return;
+        com.google.gson.JsonElement root = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(file));
+        if (!root.isJsonObject() || !root.getAsJsonObject().has("modules")) return;
+        com.google.gson.JsonObject modules = root.getAsJsonObject().getAsJsonObject("modules");
+        if (modules.has(id())) return;
+        boolean any = false;
+        Object[][] old = {{"knife", knife, knifeOn}, {"character-3d", character, characterOn}};
+        for (Object[] o : old) {
+            if (!modules.has((String) o[0]) || !modules.get((String) o[0]).isJsonObject()) continue;
+            com.google.gson.JsonObject entry = modules.getAsJsonObject((String) o[0]);
+            com.google.gson.JsonObject values = entry.has("settings") && entry.get("settings").isJsonObject() ? entry.getAsJsonObject("settings") : new com.google.gson.JsonObject();
+            for (Setting s : ((ClientModule) o[1]).settings()) {
+                String sid = s.id();
+                if (sid == null || sid.equals(ClientModule.SHOW_IN_HUD_SETTING) || sid.equals("toggle-message") || sid.equals("notifications")) continue;
+                if (values.has(sid)) s.deserialize(values.get(sid));
+            }
+            boolean on = entry.has("enabled") && entry.get("enabled").getAsBoolean();
+            ((BooleanSetting) o[2]).set(on);
+            any |= on;
+        }
+        migratedOn = any;
+    }
+
+    @Override public boolean enabledByDefault() { return migratedOn || super.enabledByDefault(); }
+
+    private void apply() {
+        boolean on = isEnabled();
+        if (character != null && character.isEnabled() != (on && characterOn.get())) character.setEnabled(on && characterOn.get());
+        if (knife != null && knife.isEnabled() != (on && knifeOn.get())) knife.setEnabled(on && knifeOn.get());
+    }
+
+    @Override protected void onEnable() { active = this; apply(); }
+
+    @Override protected void onDisable() { active = null; apply(); }
+
+    // ---- hooks used by the Doglover mixins ----
+
+    /** Item model to draw for this stack: a Doglover skin for your own pickaxe/axe/shovel/hoe, otherwise the original. */
+    public static Identifier itemModel(Identifier original, ItemStack stack, ItemOwner owner) {
+        DogWardrobeModule w = active;
+        if (w == null || original == null || stack == null || stack.isEmpty()) return original;
+        Minecraft mc = Minecraft.getInstance();
+        if (owner != null && owner != mc.player) return original;
+        int t = toolIndex(stack);
+        if (t < 0) return original;
+        int s = w.tools[t].modes().indexOf(w.tools[t].get());
+        return s > 0 && s < SKINS.length ? MODELS[t][s] : original;
+    }
+
+    private static int toolIndex(ItemStack stack) {
+        TagKey<Item>[] tags = tagList();
+        for (int i = 0; i < tags.length; i++) if (stack.is(tags[i])) return i;
+        return -1;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static TagKey<Item>[] tagList() {
+        return new TagKey[]{ItemTags.PICKAXES, ItemTags.AXES, ItemTags.SHOVELS, ItemTags.HOES};
+    }
+
+    /** Your skin with the chosen cape (also used on an elytra), or the original skin. */
+    public static PlayerSkin capeSkin(Object avatar, PlayerSkin skin) {
+        DogWardrobeModule w = active;
+        if (w == null || skin == null || avatar != Minecraft.getInstance().player) return skin;
+        int c = w.cape.modes().indexOf(w.cape.get());
+        if (c <= 0 || c >= CAPES.length) return skin;
+        return new PlayerSkin(skin.body(), CAPE_TEXTURES[c], skin.elytra(), skin.model(), skin.secure());
+    }
+
+    static String slug(String name) {
+        return name.toLowerCase(Locale.ROOT).replace(' ', '_');
+    }
+}
+</script>
+<script type="text/plain" id="src42">
+package net.spectre.client.mixin.doglover;
+
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.world.entity.Avatar;
+import net.spectre.client.module.impl.render.DogWardrobeModule;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** Doglover Dog Wardrobe: puts the chosen cape on your own player (and on your elytra). Runs after Spectre's skin changer. */
+@Mixin(value = AvatarRenderer.class, priority = 1500)
+public abstract class DogCapeMixin {
+    @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("TAIL"))
+    private void dog$cape(Avatar avatar, AvatarRenderState state, float partialTick, CallbackInfo ci) {
+        state.skin = DogWardrobeModule.capeSkin(avatar, state.skin);
+    }
+}
+</script>
+<script type="text/plain" id="src43">
+package net.spectre.client.mixin.doglover;
+
+import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.ItemOwner;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.spectre.client.module.impl.render.DogWardrobeModule;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** Doglover Dog Wardrobe: swaps the item model of your own pickaxe/axe/shovel/hoe for the chosen skin. */
+@Mixin(ItemModelResolver.class)
+public abstract class DogToolSkinMixin {
+    @Unique private static ItemStack dog$stack;
+    @Unique private static ItemOwner dog$owner;
+
+    @Inject(method = "appendItemLayers", at = @At("HEAD"))
+    private void dog$remember(ItemStackRenderState state, ItemStack stack, ItemDisplayContext context, Level level, ItemOwner owner, int seed, CallbackInfo ci) {
+        dog$stack = stack;
+        dog$owner = owner;
+    }
+
+    @ModifyArg(method = "appendItemLayers", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/renderer/item/ItemModelResolver;getItemModel(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/item/ItemModel;"))
+    private Identifier dog$skin(Identifier id) {
+        Identifier out = DogWardrobeModule.itemModel(id, dog$stack, dog$owner);
+        dog$stack = null;
+        dog$owner = null;
+        return out;
+    }
+}
+</script>
+<script type="text/plain" id="src44">
+"""Paints the Doglover Dog Wardrobe art (original pixel art, drawn by code) into newassets/wardrobe/:
+textures/item/dog_<tool>_<skin>.png (16x16), models/item + items JSON for each, and textures/entity/dog_cape/<cape>.png (64x32).
+patch.py puts everything under assets/spectre/ in the jar. Usage: python -I gen_wardrobe.py [preview.png]"""
+import json, math, os, random, sys
+from PIL import Image
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'newassets', 'wardrobe')
+
+
+def hexc(h, a=255):
+    h = h.lstrip('#'); return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
+
+
+def mul(c, f):
+    return tuple(max(0, min(255, int(v * f))) for v in c[:3]) + (c[3],)
+
+
+def lerp(a, b, t):
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(4))
+
+
+# ---------- tool shapes: 'H' handle, 'J' joint, 'M' head ----------
+def shape(tool):
+    g = {}
+    for x in range(1, 10):                       # diagonal handle, bottom-left to top-right
+        g[(x, 15 - x)] = 'H'
+    top = {'pickaxe': 9, 'axe': 9, 'shovel': 8, 'hoe': 9}[tool]
+    for x in range(top + 1, 10): g.pop((x, 15 - x), None)
+    g[(top, 15 - top)] = 'J'
+    if tool == 'pickaxe':
+        cx, cy = 4.0, 12.0
+        for y in range(16):
+            for x in range(16):
+                r = math.hypot(x - cx, y - cy); a = math.degrees(math.atan2(y - cy, x - cx))
+                if 8.6 <= r <= 10.4 and -84 <= a <= -6: g[(x, y)] = 'M'
+    elif tool == 'axe':
+        g.pop((9, 6), None); g[(10, 5)] = 'H'; g[(11, 4)] = 'J'   # longer handle, blade flares up-left of its top
+        for y in range(16):
+            for x in range(16):
+                d = (15 - (x + y)) / math.sqrt(2); s = (x - y) - 6.5
+                if 0.6 < d <= 5.3 and abs(s) <= 1.6 + d * 0.62 and (x, y) not in g: g[(x, y)] = 'M'
+    elif tool == 'shovel':
+        cx, cy = 11.6, 3.4
+        for y in range(16):
+            for x in range(16):
+                u = ((x - cx) + (y - cy)) / math.sqrt(2); v = ((x - cx) - (y - cy)) / math.sqrt(2)
+                if abs(u) <= 2.4 and -3.0 <= v <= 2.6 and (abs(u) + max(0, v)) <= 4.2: g[(x, y)] = 'M'
+    elif tool == 'hoe':
+        for x in range(6, 13):
+            g[(x, 3)] = 'M'; g[(x, 4)] = 'M'
+        for y in (5, 6): g[(6, y)] = 'M'; g[(7, y)] = 'M'
+        g[(6, 7)] = 'M'
+    return g
+
+
+SKINS = {
+    'bone':       dict(head='#EDE6D3', light='#FFFFFF', dark='#A89F86', handle='#8A5A34', hdark='#5E3B20', joint='#C9BFA5'),
+    'golden_paw': dict(head='#F5C542', light='#FFF1A8', dark='#A87908', handle='#6A44A8', hdark='#3B2560', joint='#FF7FB0', paw='#FF7FB0'),
+    'amethyst':   dict(head='#A76BE0', light='#E2C2FF', dark='#5E3590', handle='#3A2A4A', hdark='#24182F', joint='#E2C2FF'),
+    'ruby':       dict(head='#E0314B', light='#FF9AA8', dark='#7E1024', handle='#2E2E2E', hdark='#151515', joint='#F5C542'),
+    'frost':      dict(head='#9EE6FF', light='#FFFFFF', dark='#3F94C2', handle='#DDEFF7', hdark='#8FB0C2', joint='#FFFFFF'),
+    'galaxy':     dict(head='#2E1D58', light='#8F7BFF', dark='#120A26', handle='#1A1033', hdark='#0B0618', joint='#FF7FB0', stars=True),
+    'candy':      dict(head='#FF7FB0', light='#FFD1E3', dark='#B8386E', handle='#FFFFFF', hdark='#E8344E', joint='#7FE0C8', stripes=True),
+}
+
+
+def tool_png(tool, skin):
+    p = {k: (hexc(v) if isinstance(v, str) else v) for k, v in SKINS[skin].items()}
+    g = shape(tool); img = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); px = img.load()
+    rnd = random.Random(tool + skin)
+    for (x, y), k in g.items():
+        if k == 'H':
+            c = p['handle']
+            if p.get('stripes') and (x % 2 == 0): c = p['hdark']
+        elif k == 'J':
+            c = p['joint']
+        else:
+            c = p['head']
+            if (x - 1, y - 1) not in g or (x, y - 1) not in g: c = p['light']
+            elif (x + 1, y + 1) not in g or (x, y + 1) not in g: c = p['dark']
+            if p.get('stars') and rnd.random() < 0.18: c = hexc(rnd.choice(['#FFFFFF', '#FFC8F0', '#BFE3FF']))
+        px[x, y] = c
+    if 'paw' in p:                                 # tiny paw on the head
+        heads = sorted([q for q, k in g.items() if k == 'M'], key=lambda q: (q[0] - 10) ** 2 + (q[1] - 4) ** 2)
+        if heads: px[heads[0]] = p['paw']
+    outline = mul(p['hdark'], 0.55) if not p.get('stripes') else hexc('#6E1F3B')
+    for y in range(16):                            # dark outline around everything
+        for x in range(16):
+            if (x, y) in g: continue
+            if any((x + dx, y + dy) in g for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                n = next(g[(x + dx, y + dy)] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + dx, y + dy) in g)
+                px[x, y] = mul(p['dark'], 0.6) if n == 'M' else outline
+    return img
+
+
+# ---------- capes (64x32, cape faces at (1,1) and (12,1), 10x16) ----------
+PAW = [".X.X.", "X...X", ".XXX.", ".XXX."]
+BONE = ["XX..XX", ".XXXX.", ".XXXX.", "XX..XX"]
+
+
+def stamp(px, pat, ox, oy, c):
+    for j, row in enumerate(pat):
+        for i, ch in enumerate(row):
+            if ch == 'X' and 0 <= ox + i < 64 and 0 <= oy + j < 32: px[ox + i, oy + j] = c
+
+
+def cape_png(name):
+    img = Image.new('RGBA', (64, 32), (0, 0, 0, 255)); px = img.load(); rnd = random.Random(name)
+
+    def fill(fn):
+        for y in range(32):
+            for x in range(64): px[x, y] = fn(x, y)
+
+    def faces(draw):                               # outer and inner face (mirrored) of the cape
+        for fx, mirror in ((1, False), (12, True)):
+            draw(fx, 1, mirror)
+
+    if name == 'paw_print':
+        fill(lambda x, y: hexc('#6A3FB5'))
+        faces(lambda fx, fy, m: [stamp(px, PAW, fx + 3 if not m else fx + 2, fy + 3, hexc('#FFFFFF')),
+                                 stamp(px, PAW, fx + (0 if not m else 5), fy + 10, hexc('#FFD1E3'))])
+    elif name == 'bone':
+        fill(lambda x, y: hexc('#2F5BD3'))
+        def bone(fx, fy, m):
+            for y in range(fy + 3, fy + 13): px[fx + 4, y] = px[fx + 5, y] = hexc('#F4EFE2')
+            stamp(px, ["X..X", "XXXX"], fx + 3, fy + 2, hexc('#F4EFE2'))
+            stamp(px, ["XXXX", "X..X"], fx + 3, fy + 13, hexc('#F4EFE2'))
+        faces(bone)
+    elif name == 'doglover':
+        fill(lambda x, y: lerp(hexc('#7B3FE4'), hexc('#FF6FAE'), (y % 17) / 16))
+        faces(lambda fx, fy, m: stamp(px, PAW, fx + 2 + (1 if m else 0), fy + 6, hexc('#FFFFFF')))
+    elif name == 'galaxy':
+        fill(lambda x, y: lerp(hexc('#0B0620'), hexc('#3A1C6E'), ((x * 7 + y * 13) % 17) / 40 + (y % 17) / 24))
+        for _ in range(120): px[rnd.randrange(64), rnd.randrange(32)] = hexc(rnd.choice(['#FFFFFF', '#FFC8F0', '#BFE3FF', '#FFF1A8']))
+    elif name == 'sunset':
+        fill(lambda x, y: lerp(lerp(hexc('#FFB347'), hexc('#FF5E8A'), min(1, (y % 17) / 9)), hexc('#6A3FB5'), max(0, ((y % 17) - 9) / 8)))
+        faces(lambda fx, fy, m: [px.__setitem__((fx + i, fy + 6 + j), hexc('#FFE27A')) for j in range(3) for i in range(3, 7) if not (j == 0 and i in (3, 6))])
+    elif name == 'tennis_ball':
+        fill(lambda x, y: hexc('#C8E64B') if (x * 3 + y * 5) % 7 else hexc('#B9D63E'))
+        def seam(fx, fy, m):
+            for y in range(16):
+                dx = int(round(2.6 * math.sin(y / 15 * math.pi * 2)))
+                px[fx + 4 + dx, fy + y] = hexc('#FFFFFF'); px[fx + 5 + dx, fy + y] = hexc('#F2F2F2')
+        faces(seam)
+    elif name == 'frost':
+        fill(lambda x, y: lerp(hexc('#E6F7FF'), hexc('#7CC8F0'), (y % 17) / 16))
+        flake = ["X.X.X", ".XXX.", "XXXXX", ".XXX.", "X.X.X"]
+        faces(lambda fx, fy, m: [stamp(px, flake, fx + 2, fy + 2, hexc('#FFFFFF')), stamp(px, flake, fx + 3, fy + 10, hexc('#FFFFFF'))])
+    elif name == 'royal':
+        fill(lambda x, y: hexc('#9E1B32'))
+        def trim(fx, fy, m):
+            for y in range(16): px[fx, fy + y] = px[fx + 9, fy + y] = hexc('#F5C542')
+            for x in range(10): px[fx + x, fy + 15] = hexc('#F5C542')
+            stamp(px, PAW, fx + 3 if not m else fx + 2, fy + 5, hexc('#F5C542'))
+        faces(trim)
+    return img
+
+
+def main():
+    tools = ['pickaxe', 'axe', 'shovel', 'hoe']
+    capes = ['paw_print', 'bone', 'doglover', 'galaxy', 'sunset', 'tennis_ball', 'frost', 'royal']
+    for d in ('textures/item', 'textures/entity/dog_cape', 'models/item', 'items'):
+        os.makedirs(os.path.join(OUT, d), exist_ok=True)
+    sheet = Image.new('RGBA', (16 * 8 * 4, 16 * 4 * 4 + 32 * 4 * 2 + 8), (40, 40, 48, 255))
+    for ti, t in enumerate(tools):
+        for si, s in enumerate(SKINS):
+            n = 'dog_%s_%s' % (t, s); im = tool_png(t, s)
+            im.save(os.path.join(OUT, 'textures/item', n + '.png'))
+            json.dump({'parent': 'minecraft:item/handheld', 'textures': {'layer0': 'spectre:item/' + n}},
+                      open(os.path.join(OUT, 'models/item', n + '.json'), 'w'), indent=2)
+            json.dump({'model': {'type': 'minecraft:model', 'model': 'spectre:item/' + n}},
+                      open(os.path.join(OUT, 'items', n + '.json'), 'w'), indent=2)
+            sheet.alpha_composite(im.resize((64, 64), Image.NEAREST), (si * 64, ti * 64))
+    for ci, c in enumerate(capes):
+        im = cape_png(c); im.save(os.path.join(OUT, 'textures/entity/dog_cape', c + '.png'))
+        sheet.alpha_composite(im.resize((128, 64), Image.NEAREST), ((ci % 4) * 128, 256 + 8 + (ci // 4) * 64))
+    if len(sys.argv) > 1: sheet.save(sys.argv[1])
+    print('wrote', len(tools) * len(SKINS), 'tool skins and', len(capes), 'capes')
+
+
+main()
+</script>
 <script type="text/plain" id="installerPs">
 & {
 $ErrorActionPreference = 'Stop'
@@ -6756,7 +7222,7 @@ if __name__ == "__main__":
   var DATA = {
     "Combat": ["Aim Assist","Kill Aura","Triggerbot","Auto Clicker","Hand Aura","Crystal Aura","Crystal Optimizer","Crystal Macro","Single Anchor Macro","Shield Breaker","Mace","W-Tap Recode","Spear Lunge","Trident Boost","Trident Util","Riptide","Auto Inv Totem","Hover Totem","Elytra Swap"],
     "Movement": ["Fly","Elytra Fly","Speed","Entity Speed","Sprint","Sneak","Spider","Jesus","Air Stuck","Boat Fly","Boat Noclip","Click TP","Auto Walk","Auto Jump","No Jump Delay","Freecam","Freelook","Entity Control","Donut No Fall"],
-    "Render": ["ESP","Block ESP","Storage ESP","Item ESP","Hole ESP","Light ESP","Target ESP","Shader ESP","Tracers","Nametags","Xray","Fullbright","Zoom","Time Changer","Atmosphere","Motion Blur","Color Grading","Custom Crosshair","Custom FOV","Custom Glint","Hit Particles","Jump Circles","Trajectories","Pearl Trajectory","Dog Pack","Paw Trail","Dog Sight","3D Character","Swing Animation","Slow Swing","Block Overlay","No Render","Hands","HUD"],
+    "Render": ["ESP","Block ESP","Storage ESP","Item ESP","Hole ESP","Light ESP","Target ESP","Shader ESP","Tracers","Nametags","Xray","Fullbright","Zoom","Time Changer","Atmosphere","Motion Blur","Color Grading","Custom Crosshair","Custom FOV","Custom Glint","Hit Particles","Jump Circles","Trajectories","Pearl Trajectory","Dog Pack","Paw Trail","Dog Sight","Dog Wardrobe","Swing Animation","Slow Swing","Block Overlay","No Render","Hands","HUD"],
     "World": ["Netherite Finder","Chunk Scanner","Sus Chunk Finder","Prime Chunk Finder","Region Map","Hive Map","Radar","Builder","Coord Snapper"],
     "Misc": ["Spawner Drop","Larp Blocks","Spawner Notifier","Spawner Nametags","Spawner Protect","Auto Eat","Auto Reconnect","Auto Relog","Auto Replenish","Chat Macro","Spam","Name Protect","Staff List","Anti Vanish","Anti Trap","Friend Guard","Player Detection","Weather Notifier","Low Health Warning","Fast XP","Speed Mine","Legit Auto Tool","Skin Change","Spotify HUD","Hotkeys","Performance"]
   };
@@ -6764,13 +7230,13 @@ if __name__ == "__main__":
   var D = {
     "Aim Assist":"Smoothly nudges your aim toward nearby targets.","Kill Aura":"Attacks targets around you automatically.","Triggerbot":"Attacks the moment your crosshair is on a target.","Auto Clicker":"Clicks for you at a rate you set.","Hand Aura":"Hits targets that come within reach.","Crystal Aura":"Places and breaks end crystals around a target.","Crystal Optimizer":"Tightens end crystal break timing.","Crystal Macro":"Runs a crystal combat sequence from one keybind.","Single Anchor Macro":"Runs a respawn anchor sequence from one keybind.","Shield Breaker":"Swaps to an axe to knock down shields.","Mace":"Helps time and swap for mace attacks.","W-Tap Recode":"Resets your sprint between hits for extra knockback.","Spear Lunge":"Assists spear lunge attacks.","Trident Boost":"Boosts riptide trident launches.","Trident Util":"Small helpers for using tridents.","Riptide":"Helps with riptide movement and item swaps.","Auto Inv Totem":"Moves a totem into your offhand from your inventory.","Hover Totem":"Refills totems while your cursor hovers the inventory.","Elytra Swap":"Swaps between your chestplate and elytra.",
     "Fly":"Lets you fly freely.","Elytra Fly":"Controls elytra flight with several modes.","Speed":"Raises how fast you move.","Entity Speed":"Raises the speed of the mount you ride.","Sprint":"Keeps you sprinting.","Sneak":"Controls when you sneak.","Spider":"Climb walls like a spider.","Jesus":"Walk across water and lava.","Air Stuck":"Hold your position in mid-air.","Boat Fly":"Lets a boat fly.","Boat Noclip":"Lets a boat pass through blocks.","Click TP":"Teleports you to the block you click.","Auto Walk":"Walks forward for you.","Auto Jump":"Jumps for you.","No Jump Delay":"Removes the pause between jumps.","Freecam":"Detaches the camera from your body.","Freelook":"Look around without turning your player.","Entity Control":"Steer rideable mounts.","Donut No Fall":"Cancels fall damage on DonutSMP.",
-    "ESP":"Outlines entities through walls, with tracers you can make thicker.","Dog Pack":"Switches on dog textures part by part: paw hearts, bone hunger, an optional paw crosshair, tennis balls, a dog totem and more.","Paw Trail":"Leaves fading paw prints where you walk.","Dog Sight":"Low graphics for max FPS, plus an optional PvP pack.","3D Character":"Turns your player into a 3D character: Dog, Husky, Pug, Donald Trump and more.","Block ESP":"Highlights chosen blocks through walls.","Storage ESP":"Highlights chests and other containers.","Item ESP":"Highlights dropped items.","Hole ESP":"Shows safe holes in the ground.","Light ESP":"Shows light levels on the ground.","Target ESP":"Marks the target you are fighting.","Shader ESP":"Outlines with a shader for a soft glow.","Tracers":"Draws lines from you to entities.","Nametags":"Bigger, clearer nametags with extra info.","Xray":"Hides common blocks so ore stands out. Works with Sodium.","Fullbright":"Makes dark places fully visible.","Zoom":"Zooms your view in.","Time Changer":"Sets the time of day you see.","Atmosphere":"Doglover Sky: custom skies with stars, nebulae and auroras, including the new Galaxy palette.","Motion Blur":"Adds motion blur when you turn or move.","Color Grading":"Adjusts the colors of the whole screen.","Custom Crosshair":"Draws a crosshair in your own style.","Custom FOV":"Sets your field of view.","Custom Glint":"Recolors the enchantment glint.","Hit Particles":"Adds particles when you land a hit.","Jump Circles":"Draws rings where you jump.","Trajectories":"Shows where thrown items will land.","Pearl Trajectory":"Shows where an ender pearl will land.","Swing Animation":"Changes how your swing looks.","Slow Swing":"Slows down your swing animation.","Block Overlay":"Restyles the outline on the block you look at.","No Render":"Turns off effects that clutter the screen.","Hands":"Restyles your hands in first person.","HUD":"On-screen display for modules and info.",
+    "ESP":"Outlines entities through walls, with tracers you can make thicker.","Dog Pack":"Switches on dog textures part by part: paw hearts, bone hunger, an optional paw crosshair, tennis balls, a dog totem and more.","Paw Trail":"Leaves fading paw prints where you walk.","Dog Sight":"Low graphics for max FPS, plus an optional PvP pack.","Dog Wardrobe":"Your 3D character, knife, cape and pickaxe/axe/shovel/hoe skins in one module. Only you see them.","Block ESP":"Highlights chosen blocks through walls.","Storage ESP":"Highlights chests and other containers.","Item ESP":"Highlights dropped items.","Hole ESP":"Shows safe holes in the ground.","Light ESP":"Shows light levels on the ground.","Target ESP":"Marks the target you are fighting.","Shader ESP":"Outlines with a shader for a soft glow.","Tracers":"Draws lines from you to entities.","Nametags":"Bigger, clearer nametags with extra info.","Xray":"Hides common blocks so ore stands out. Works with Sodium.","Fullbright":"Makes dark places fully visible.","Zoom":"Zooms your view in.","Time Changer":"Sets the time of day you see.","Atmosphere":"Doglover Sky: custom skies with stars, nebulae and auroras, including the new Galaxy palette.","Motion Blur":"Adds motion blur when you turn or move.","Color Grading":"Adjusts the colors of the whole screen.","Custom Crosshair":"Draws a crosshair in your own style.","Custom FOV":"Sets your field of view.","Custom Glint":"Recolors the enchantment glint.","Hit Particles":"Adds particles when you land a hit.","Jump Circles":"Draws rings where you jump.","Trajectories":"Shows where thrown items will land.","Pearl Trajectory":"Shows where an ender pearl will land.","Swing Animation":"Changes how your swing looks.","Slow Swing":"Slows down your swing animation.","Block Overlay":"Restyles the outline on the block you look at.","No Render":"Turns off effects that clutter the screen.","Hands":"Restyles your hands in first person.","HUD":"On-screen display for modules and info.",
     "Netherite Finder":"Scans for likely netherite locations.","Chunk Scanner":"Scans loaded chunks for what you pick.","Sus Chunk Finder":"Flags chunks that look unnatural and shows them as see-through squares, with an optional dark bark.","Prime Chunk Finder":"Finds chunks that match a pattern you set.","Region Map":"Shows a map of nearby regions.","Hive Map":"Shows a map view of the area around you.","Radar":"Shows nearby players on a small radar.","Builder":"Helps place blocks in patterns.","Coord Snapper":"Snaps your position to block coordinates.",
     "Spawner Drop":"Handles spawner drops on supported servers. Works on shoresmp.net, coming soon for DonutSMP.","Larp Blocks":"Block-focused module new in 0.9.24.","Spawner Notifier":"Alerts you when a spawner is nearby.","Spawner Nametags":"Labels spawners with nametags.","Spawner Protect":"Protects your spawners.","Auto Eat":"Eats when you get hungry.","Auto Reconnect":"Reconnects after a disconnect.","Auto Relog":"Logs you back in automatically.","Auto Replenish":"Refills your hotbar from your inventory.","Chat Macro":"Sends saved chat messages from a keybind.","Spam":"Sends repeated chat messages.","Name Protect":"Hides your name on screen.","Staff List":"Shows which staff are online.","Anti Vanish":"Reveals vanished players, and runs their character across your screen when it catches one.","Anti Trap":"Helps you avoid traps.","Friend Guard":"Stops you from hitting friends.","Player Detection":"Alerts you when a player comes close.","Weather Notifier":"Tells you when the weather changes.","Low Health Warning":"Warns you when your health is low.","Fast XP":"Speeds up experience use.","Speed Mine":"Mines blocks faster.","Legit Auto Tool":"Picks the best tool for the block.","Skin Change":"Changes your skin on your own screen.","Spotify HUD":"Shows your current song on screen.","Hotkeys":"Binds keys to modules.","Performance":"Options to keep your frame rate up."
   };
   var KIND = {
     "Tracers":"lines","Radar":"radar","Region Map":"map","Hive Map":"map","Chunk Scanner":"radar","Sus Chunk Finder":"radar","Prime Chunk Finder":"radar","Netherite Finder":"xray","Xray":"xray",
-    "Fullbright":"sun","Dog Pack":"sun","Paw Trail":"run","Dog Sight":"zoom","3D Character":"run","Time Changer":"sun","Atmosphere":"sun","Color Grading":"sun","Zoom":"zoom","Custom FOV":"zoom","Freecam":"zoom","Freelook":"zoom",
+    "Fullbright":"sun","Dog Pack":"sun","Paw Trail":"run","Dog Sight":"zoom","Dog Wardrobe":"run","Time Changer":"sun","Atmosphere":"sun","Color Grading":"sun","Zoom":"zoom","Custom FOV":"zoom","Freecam":"zoom","Freelook":"zoom",
     "Spawner Drop":"cube","Larp Blocks":"cube","Spawner Notifier":"cube","Spawner Nametags":"cube","Spawner Protect":"shield","Builder":"cube","Coord Snapper":"map","Block ESP":"xray","Storage ESP":"xray",
     "Chat Macro":"chat","Spam":"chat","Staff List":"chat","Weather Notifier":"chat","Auto Reconnect":"chat","Auto Relog":"chat",
     "Auto Eat":"heart","Low Health Warning":"heart","Auto Inv Totem":"heart","Hover Totem":"heart","Auto Replenish":"heart",
@@ -7074,7 +7540,7 @@ if __name__ == "__main__":
 
 <script>
 (function () {
-  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches both jars to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line, including the 26.3 port."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}, {"path": "jar-tools/port/port.ps1", "about": "Turns the 26.2 jar into the 26.3 jar: renames, fixes, then checks every Minecraft reference."}, {"path": "jar-tools/port/mc26.3.map", "about": "Classes Minecraft 26.3 moved or renamed, and the fabric.mod.json version changes."}, {"path": "jar-tools/port/mc26.3.fixes", "about": "Every code change for 26.3, one rule per line, including the features turned off."}, {"path": "jar-tools/port/Fix.java", "about": "Applies the 26.3 fixes to the compiled classes."}, {"path": "jar-tools/port/Remap.java", "about": "Applies the 26.3 renames."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/ImGuiImplSdl.java", "about": "New for 26.3: feeds keyboard, mouse and screen size to the client's menus (26.3 dropped GLFW for SDL3)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Compat.java", "about": "New for 26.3: small helpers for methods Minecraft 26.3 changed (input, swing, rendering)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/GlfwShim.java", "about": "New for 26.3: answers the client's old GLFW calls (key and mouse state) using 26.3's input."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Keys.java", "about": "New for 26.3: key code tables between GLFW, SDL and the menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatKeyboardMixin.java", "about": "New for 26.3: passes key presses and typing to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatMouseMixin.java", "about": "New for 26.3: passes clicks, scrolling and the cursor to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatWindowMixin.java", "about": "New for 26.3: puts the paw icon on the game window (26.3 sets icons through SDL)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatShotMixin.java", "about": "Test builds only: saves a screenshot for automated checks. Does nothing in normal play."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogPackModule.java", "about": "New code added to the client: the Dog Pack module, which switches each bundled dog texture pack part on and off."}, {"path": "jar-tools/dogui/gen_dogpack.py", "about": "Paints the Dog Pack textures, one small pack per part (paws, bones, paw crosshair, tennis balls, dog totem, bone bow, dog bed, dog sun...)."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/PawTrailModule.java", "about": "New code added to the client: the Paw Trail module, which leaves fading paw prints where you walk."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogSusChunk.java", "about": "New code added to the client: the Sus Chunk Finder squares look, its default settings and the Dark Bark."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogVanishFx.java", "about": "New code added to the client: the Anti Vanish screen alert that runs the vanished player's character across your screen."}, {"path": "jar-tools/dogui/gen_night.py", "about": "Paints the main menu and loading-screen backdrop: the night scene from this website (moon, stars, pines and paws)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/SkyPass.java", "about": "26.3 only: lets Doglover Sky draw inside Minecraft 26.3's single sky render pass."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatSkyMixin.java", "about": "26.3 only: hooks SkyPass into the sky renderer and Doglover Sky's meshes."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogSightModule.java", "about": "New code added to the client: the Dog Sight module (low graphics for FPS and the optional PvP pack)."}, {"path": "jar-tools/dogui/gen_dogsight.py", "about": "Makes the Dog Sight PvP pack: lower fire, smaller held items and shield, clear glass and pumpkin view."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/character/designs/DogloverCharacters.java", "about": "New code added to the client: the Dog, Husky, Pug and Donald Trump 3D characters."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogEsp.java", "about": "New code added to the client: the ESP Tracer Width setting."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogAmethyst.java", "about": "New code added to the client: Amethyst Bypass's Min Growth setting."}, {"path": "jar-tools/dogui/src/net/spectre/client/mixin/doglover/DogSodiumMeshingMixin.java", "about": "New code added to the client: Xray with Sodium (hides non-listed blocks while Sodium builds chunks)."}, {"path": "jar-tools/dogui/src/net/spectre/client/mixin/doglover/DogSodiumCullMixin.java", "about": "New code added to the client: Xray with Sodium (draws every face of listed blocks)."}];
+  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches both jars to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line, including the 26.3 port."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}, {"path": "jar-tools/port/port.ps1", "about": "Turns the 26.2 jar into the 26.3 jar: renames, fixes, then checks every Minecraft reference."}, {"path": "jar-tools/port/mc26.3.map", "about": "Classes Minecraft 26.3 moved or renamed, and the fabric.mod.json version changes."}, {"path": "jar-tools/port/mc26.3.fixes", "about": "Every code change for 26.3, one rule per line, including the features turned off."}, {"path": "jar-tools/port/Fix.java", "about": "Applies the 26.3 fixes to the compiled classes."}, {"path": "jar-tools/port/Remap.java", "about": "Applies the 26.3 renames."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/ImGuiImplSdl.java", "about": "New for 26.3: feeds keyboard, mouse and screen size to the client's menus (26.3 dropped GLFW for SDL3)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Compat.java", "about": "New for 26.3: small helpers for methods Minecraft 26.3 changed (input, swing, rendering)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/GlfwShim.java", "about": "New for 26.3: answers the client's old GLFW calls (key and mouse state) using 26.3's input."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Keys.java", "about": "New for 26.3: key code tables between GLFW, SDL and the menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatKeyboardMixin.java", "about": "New for 26.3: passes key presses and typing to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatMouseMixin.java", "about": "New for 26.3: passes clicks, scrolling and the cursor to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatWindowMixin.java", "about": "New for 26.3: puts the paw icon on the game window (26.3 sets icons through SDL)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatShotMixin.java", "about": "Test builds only: saves a screenshot for automated checks. Does nothing in normal play."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogPackModule.java", "about": "New code added to the client: the Dog Pack module, which switches each bundled dog texture pack part on and off."}, {"path": "jar-tools/dogui/gen_dogpack.py", "about": "Paints the Dog Pack textures, one small pack per part (paws, bones, paw crosshair, tennis balls, dog totem, bone bow, dog bed, dog sun...)."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/PawTrailModule.java", "about": "New code added to the client: the Paw Trail module, which leaves fading paw prints where you walk."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogSusChunk.java", "about": "New code added to the client: the Sus Chunk Finder squares look, its default settings and the Dark Bark."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogVanishFx.java", "about": "New code added to the client: the Anti Vanish screen alert that runs the vanished player's character across your screen."}, {"path": "jar-tools/dogui/gen_night.py", "about": "Paints the main menu and loading-screen backdrop: the night scene from this website (moon, stars, pines and paws)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/SkyPass.java", "about": "26.3 only: lets Doglover Sky draw inside Minecraft 26.3's single sky render pass."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatSkyMixin.java", "about": "26.3 only: hooks SkyPass into the sky renderer and Doglover Sky's meshes."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogSightModule.java", "about": "New code added to the client: the Dog Sight module (low graphics for FPS and the optional PvP pack)."}, {"path": "jar-tools/dogui/gen_dogsight.py", "about": "Makes the Dog Sight PvP pack: lower fire, smaller held items and shield, clear glass and pumpkin view."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/character/designs/DogloverCharacters.java", "about": "New code added to the client: the Dog, Husky, Pug and Donald Trump 3D characters."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogEsp.java", "about": "New code added to the client: the ESP Tracer Width setting."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogAmethyst.java", "about": "New code added to the client: Amethyst Bypass's Min Growth setting."}, {"path": "jar-tools/dogui/src/net/spectre/client/mixin/doglover/DogSodiumMeshingMixin.java", "about": "New code added to the client: Xray with Sodium (hides non-listed blocks while Sodium builds chunks)."}, {"path": "jar-tools/dogui/src/net/spectre/client/mixin/doglover/DogSodiumCullMixin.java", "about": "New code added to the client: Xray with Sodium (draws every face of listed blocks)."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogWardrobeModule.java", "about": "New code added to the client: the Dog Wardrobe module (character, knife, cape and tool skins)."}, {"path": "jar-tools/dogui/src/net/spectre/client/mixin/doglover/DogCapeMixin.java", "about": "New code added to the client: puts the Dog Wardrobe cape on your player."}, {"path": "jar-tools/dogui/src/net/spectre/client/mixin/doglover/DogToolSkinMixin.java", "about": "New code added to the client: swaps your tools' models for the Dog Wardrobe skins."}, {"path": "jar-tools/dogui/gen_wardrobe.py", "about": "Build script: paints the Dog Wardrobe cape and tool art."}];
   var RAW = "https://raw.githubusercontent.com/doglover6900/doglover-client/main/";
   var veil = document.getElementById("srcVeil"), pre = document.getElementById("srcCode"),
       info = document.getElementById("srcInfo"), raw = document.getElementById("srcRaw"),
