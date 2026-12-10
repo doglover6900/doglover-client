@@ -281,6 +281,13 @@ zout.writestr('NOTICE_doglover.txt', (
     '- Doglover Sky: AtmosphereSky.renderDome and SkyScenery.sun are renamed (dogRenderDomeFull, dogSunFull) and replaced by\n'
     '  small methods (Patch.java) that redraw the sky dome and sun corona already on the GPU, rebuilding them only 20 and\n'
     '  60 times a second instead of every frame (new class DogSky)\n'
+    '- dog21: Sus Chunk Finder gets tracers (DogSusChunk: Tracers, Tracer Color By Strength, Tracer Color). Sus Chunk, Media\n'
+    '  Base and Entity Base Finder squares get a new \"Ground\" height (the chunk\'s own ground from the heightmap), now the\n'
+    '  default under a new setting id; Media Base Finder no longer skips tracers and squares for found chunks near the edge of\n'
+    '  your view distance. Pet: runs at your speed plus a catch-up push (up to 8 blocks a tick) and finds the ground below you\n'
+    '- dog21: every module that draws tracers gets its own Tracer Width (DogEsp; was one shared slider), and modules\n'
+    '  without a tracer colour option get Custom Tracer Color + Tracer Color. Patch.java wraps their onRender3D in\n'
+    '  DogEsp.begin/end and passes the TracerEngine draw/stem colour through DogEsp.color\n'
     '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
