@@ -23,6 +23,10 @@ $fz = [IO.Compression.ZipFile]::OpenRead($fapi); [IO.Compression.ZipFileExtensio
 & "$jdk\javac.exe" --release 25 -cp $asm -d "$work\patch" "$tools\dogui\Patch.java" "$tools\dogui\Verify.java"; if ($LASTEXITCODE) { throw 'javac Patch failed' }
 Remove-Item -Recurse -Force "$na\classes" -ErrorAction SilentlyContinue
 & "$jdk\java.exe" -cp "$asm;$work\patch" Patch $ox "$na\classes"; if ($LASTEXITCODE) { throw 'Patch failed' }
+# Xray with Sodium: two mixins compiled against Sodium (any Sodium for 26.2; the 26.2 test instance has one) and Sponge Mixin
+$sodium = (Get-ChildItem "$env:APPDATA\.minecraft\instances\Spectre-26.2-cmp\mods\sodium-*.jar", "$env:APPDATA\.minecraft\mods\sodium-*.jar" -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+$mixinJar = (Get-ChildItem "$env:APPDATA\.minecraft\libraries\net\fabricmc\sponge-mixin" -Recurse -Filter 'sponge-mixin-*.jar' | Sort-Object Name | Select-Object -Last 1).FullName
+& "$jdk\javac.exe" --release 25 -nowarn -proc:none -cp "$ox;$mc;$fl;$mclibs;$sodium;$mixinJar" -d "$work\decor" "$tools\dogui\src\net\spectre\client\mixin\doglover\DogSodiumMeshingMixin.java" "$tools\dogui\src\net\spectre\client\mixin\doglover\DogSodiumCullMixin.java"; if ($LASTEXITCODE) { throw 'javac Sodium mixins failed' }
 Copy-Item "$work\decor\net" "$na\classes" -Recurse -Force
 & $py -I "$tools\dogui\gen_gui.py" $na | Out-Null
 & $py -I "$tools\dogui\gen_menu.py" $na | Out-Null; if ($LASTEXITCODE) { throw 'gen_menu failed' }

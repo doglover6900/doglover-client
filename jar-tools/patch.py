@@ -38,6 +38,7 @@ CLASS_EXACT = {
 # classes rebuilt by dogui/Patch.java (ASM) and new classes/art, under newassets/
 CLASS_DIR = NEW + 'classes/'
 EXTRA = {'assets/spectre/textures/gui/dog_mascot.png': NEW + 'dog_mascot.png',
+         'doglover.sodium.mixins.json': NEW + 'doglover.sodium.mixins.json',
          'assets/spectre/textures/gui/dog_workspace_bg.png': NEW + 'dog_workspace_bg.png',
          'net/spectre/client/gui/DogDecor.class': CLASS_DIR + 'net/spectre/client/gui/DogDecor.class',
          'net/spectre/client/module/impl/render/DogPackModule.class': CLASS_DIR + 'net/spectre/client/module/impl/render/DogPackModule.class',
@@ -179,6 +180,7 @@ for info in zin.infolist():
         j['name'] = 'Doglover Client'
         j['description'] = 'Doglover Client is a dog-themed build of Spectre (GPL-3.0), modified by doglover6900. Original client by cody-raves.'
         j['contributors'] = j.get('contributors', []) + ['doglover6900 (dog theme, modifications)']
+        j['mixins'] = j['mixins'] + ['doglover.sodium.mixins.json']
         data = json.dumps(j, separators=(',', ':')).encode()
         changed[fn] = 1
     elif fn == 'assets/spectre/textures/gui/logo.png' or (fn.startswith('assets/spectre/icons/icon_') and fn.endswith('.png')):
@@ -238,6 +240,9 @@ zout.writestr('NOTICE_doglover.txt', (
     '  Prime Chunk Finder, Player Bypass, Amethyst Bypass and Netherite Finder; all of them set the same width\n'
     '- Amethyst Bypass: new \"Min Growth\" setting (Any / Medium+ / Large+ / Full Cluster; new class DogAmethyst); its isBud and\n'
     '  isBudLight checks now skip buds that are less grown than that\n'
+    '- Xray: works with Sodium. XrayModule no longer switches itself off when Sodium is installed; new mixins\n'
+    '  DogSodiumMeshingMixin and DogSodiumCullMixin (doglover.sodium.mixins.json, only applied when Sodium is present) hide\n'
+    '  non-listed blocks while Sodium builds chunks and draw every face of listed blocks; with Sodium, faded blocks are hidden\n'
     '- New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS\n'
     '  video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled\n'
     '  "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held\n'
