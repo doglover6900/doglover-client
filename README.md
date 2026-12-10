@@ -1,7 +1,7 @@
 # Doglover Client
 
 A dog-themed build of [Spectre](https://github.com/cody-raves/Spectre) for Minecraft 26.2 and 26.3 (Fabric), by doglover6900.
-Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, adds two modules, **Dog Pack** and **Paw Trail** (Visuals), gives Spectre's **Sus Chunk Finder** a dog bark and a new chunk-square look, adds a **Galaxy** sky, and gives **Anti Vanish** a screen alert. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
+Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, adds three modules, **Dog Pack**, **Paw Trail** and **Dog Sight** (Visuals), gives Spectre's **Sus Chunk Finder** a dog bark and a new chunk-square look, adds a **Galaxy** sky, gives **Anti Vanish** a screen alert, adds four 3D characters, thicker ESP tracers and a dog loading bar. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
 
 ## Install
 
@@ -20,7 +20,13 @@ Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "
 
 **Anti Vanish** (Donut) has a new **Screen Alert** setting: when it catches a player vanishing, their character (with their skin) runs across your screen with their name, and a dog barks.
 
-The main menu and loading screens show the night scene from the website (moon, stars, pines and floating paws).
+**Dog Sight** (Visuals) is low graphics for the most FPS: fast leaves, no clouds, minimal particles, no smooth lighting and a shorter render distance (each one can be switched off in its settings). It also turns on the optional **Dog Sight PvP Pack**: lower fire, smaller held items and shield, clear glass and a clear pumpkin view. Turn it off and your own video settings come back.
+
+**3D Character** has four new characters: **Dog**, **Husky**, **Pug** and a cartoon **Donald Trump**. Detail now starts on High.
+
+**ESP** tracers are thicker (2.5 pixels) with a new **Tracer Width** setting, so they're easy to see on big fullscreen windows.
+
+The main menu and loading screens show the night scene from the website (moon, stars, pines and floating paws), and the loading bar is a paw-print trail with a dog chasing a dog bone.
 
 All of this works the same in 26.2 and 26.3.
 
@@ -39,7 +45,7 @@ Other installers: `Doglover6900Installer.ps1` (paste into PowerShell) and `Doglo
 | `Doglover-Launcher.py` | Source of Doglover-Launcher.exe (Tk app with Install and Play buttons) |
 | `Doglover6900Installer.py` / `.ps1` | Console installers |
 | `jar-tools/gen.py`, `jar-tools/patch.py`, `jar-tools/build.ps1` | Scripts that turn the original Spectre 0.9.24 jar into this build |
-| `jar-tools/dogui/` | The dog GUI art, the ASM patcher (`Patch.java`), the Dog Pack, Paw Trail, Sus Chunk and Anti Vanish extras source, the script that paints the Dog Pack (`gen_dogpack.py`) and the one that paints the menu night scene (`gen_night.py`) |
+| `jar-tools/dogui/` | The dog GUI art, the ASM patcher (`Patch.java`), the Dog Pack, Paw Trail, Dog Sight, 3D character, ESP, Sus Chunk and Anti Vanish extras source, the script that paints the Dog Pack (`gen_dogpack.py`), the one that makes the Dog Sight PvP pack (`gen_dogsight.py`) and the one that paints the menu night scene (`gen_night.py`) |
 | `jar-tools/port/` | Tools and rules that turn the 26.2 jar into the 26.3 jar, plus the source of the new 26.3 classes (`compat/src`) |
 | `website/index.html` | The Doglover Client website |
 | `.github/workflows/build.yml` | Builds the .exe files and attaches them and the jar to each published release |
