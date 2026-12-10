@@ -39,6 +39,7 @@ CLASS_EXACT = {
 CLASS_DIR = NEW + 'classes/'
 EXTRA = {'assets/spectre/textures/gui/dog_mascot.png': NEW + 'dog_mascot.png',
          'doglover.sodium.mixins.json': NEW + 'doglover.sodium.mixins.json',
+         'doglover.mixins.json': NEW + 'doglover.mixins.json',
          'assets/spectre/textures/gui/dog_workspace_bg.png': NEW + 'dog_workspace_bg.png',
          'net/spectre/client/gui/DogDecor.class': CLASS_DIR + 'net/spectre/client/gui/DogDecor.class',
          'net/spectre/client/module/impl/render/DogPackModule.class': CLASS_DIR + 'net/spectre/client/module/impl/render/DogPackModule.class',
@@ -57,6 +58,11 @@ for _d, _, _fs in os.walk(NEW + 'dogsight'):
     for _f in _fs:
         _src = os.path.join(_d, _f)
         EXTRA['resourcepacks/' + os.path.relpath(_src, NEW + 'dogsight').replace(os.sep, '/')] = _src
+# the Dog Wardrobe art (dogui/gen_wardrobe.py) goes in under assets/spectre/ (tool skin item models, cape textures)
+for _d, _, _fs in os.walk(NEW + 'wardrobe'):
+    for _f in _fs:
+        _src = os.path.join(_d, _f)
+        EXTRA['assets/spectre/' + os.path.relpath(_src, NEW + 'wardrobe').replace(os.sep, '/')] = _src
 # every other new Doglover class compiled into newassets/classes (DogEsp, DogSightModule, DogloverCharacters...)
 _orig_names = set(zipfile.ZipFile(SRC).namelist())
 for _d, _, _fs in os.walk(CLASS_DIR):
@@ -180,7 +186,7 @@ for info in zin.infolist():
         j['name'] = 'Doglover Client'
         j['description'] = 'Doglover Client is a dog-themed build of Spectre (GPL-3.0), modified by doglover6900. Original client by cody-raves.'
         j['contributors'] = j.get('contributors', []) + ['doglover6900 (dog theme, modifications)']
-        j['mixins'] = j['mixins'] + ['doglover.sodium.mixins.json']
+        j['mixins'] = j['mixins'] + ['doglover.sodium.mixins.json', 'doglover.mixins.json']
         data = json.dumps(j, separators=(',', ':')).encode()
         changed[fn] = 1
     elif fn == 'assets/spectre/textures/gui/logo.png' or (fn.startswith('assets/spectre/icons/icon_') and fn.endswith('.png')):
@@ -243,6 +249,12 @@ zout.writestr('NOTICE_doglover.txt', (
     '- Xray: works with Sodium. XrayModule no longer switches itself off when Sodium is installed; new mixins\n'
     '  DogSodiumMeshingMixin and DogSodiumCullMixin (doglover.sodium.mixins.json, only applied when Sodium is present) hide\n'
     '  non-listed blocks while Sodium builds chunks and draw every face of listed blocks; with Sodium, faded blocks are hidden\n'
+    '- New Visuals module "Dog Wardrobe" (DogWardrobeModule, added to BuiltinModuleProvider.createModules): it takes over the\n'
+    '  Knife and 3D Character modules (DogWardrobeModule.adopt removes them from the module list and shows their settings under\n'
+    '  a Section picker; old Knife/3D Character settings are carried over once) and adds capes and pickaxe/axe/shovel/hoe skins\n'
+    '  for your own player only: DogCapeMixin (AvatarRenderer.extractRenderState) swaps your cape texture, DogToolSkinMixin\n'
+    '  (ItemModelResolver.appendItemLayers) swaps your tools\' item models (doglover.mixins.json); the cape and tool art in\n'
+    '  assets/spectre/ (textures/entity/dog_cape, textures/item/dog_*, models/item, items) is painted by dogui/gen_wardrobe.py\n'
     '- New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS\n'
     '  video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled\n'
     '  "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held\n'
