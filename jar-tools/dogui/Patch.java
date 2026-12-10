@@ -365,6 +365,19 @@ public class Patch {
                 trets++;
             }
             if (trets == 0) throw new IllegalStateException(cn + ".<init> has no return");
+            // onRender3D tells DogEsp which module is drawing, so its tracers use that module's width and colour.
+            MethodNode trm = method(tcn, "onRender3D", "(Lnet/spectre/client/event/impl/Render3DEvent;)V");
+            int rrets = 0;
+            for (AbstractInsnNode rn0 : trm.instructions.toArray()) {
+                if (rn0.getOpcode() != Opcodes.RETURN) continue;
+                trm.instructions.insertBefore(rn0, new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "end", "()V", false));
+                rrets++;
+            }
+            if (rrets == 0) throw new IllegalStateException(cn + ".onRender3D has no return");
+            InsnList rbeg = new InsnList();
+            rbeg.add(new VarInsnNode(Opcodes.ALOAD, 0));
+            rbeg.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "begin", cmd, false));
+            trm.instructions.insert(rbeg);
             if (cn.equals(amb)) {
                 // Spectre's isBud / isBudLight now just ask DogAmethyst (they are also used through method references).
                 for (String[] bm : new String[][]{{"isBud", "(Lnet/minecraft/world/level/block/state/BlockState;)Z", "bud"},
@@ -409,6 +422,20 @@ public class Patch {
             }
         }
         if (widths != 2) throw new IllegalStateException("TracerEngine line widths changed: " + widths);
+        // draw(Vec3, int colour) and stem(Vec3, double, int colour): the colour goes through DogEsp.color first.
+        int tcols = 0;
+        for (MethodNode tm : tn.methods) {
+            int slot = tm.name.equals("draw") && tm.desc.equals("(Lnet/minecraft/world/phys/Vec3;I)V") ? 1
+                    : tm.name.equals("stem") && tm.desc.equals("(Lnet/minecraft/world/phys/Vec3;DI)V") ? 3 : -1;
+            if (slot < 0) continue;
+            InsnList tcl = new InsnList();
+            tcl.add(new VarInsnNode(Opcodes.ILOAD, slot));
+            tcl.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "color", "(I)I", false));
+            tcl.add(new VarInsnNode(Opcodes.ISTORE, slot));
+            tm.instructions.insert(tcl);
+            tcols++;
+        }
+        if (tcols != 2) throw new IllegalStateException("TracerEngine draw/stem changed: " + tcols);
         // Tracers also draw while the module menu / HUD editor is open (Spectre only allowed chat).
         int screens = 0;
         MethodNode bf = method(tn, "beginFrame", "(Lorg/joml/Matrix4fc;Lorg/joml/Matrix4fc;)V");
