@@ -308,6 +308,19 @@ public class Patch {
             }
             write(tcn, out.resolve(cn + ".class"));
         }
+        // Xray: no longer switches itself off when Sodium is installed (doglover.sodium.mixins.json does the Sodium side).
+        String xr = "net/spectre/client/module/impl/render/XrayModule";
+        ClassNode xn = read(in.resolve(xr + ".class"));
+        int sod = 0;
+        for (AbstractInsnNode n : method(xn, "onEnable", "()V").instructions.toArray()) {
+            if (n instanceof FieldInsnNode fi && fi.getOpcode() == Opcodes.GETSTATIC && fi.owner.equals(xr) && fi.name.equals("SODIUM")) {
+                method(xn, "onEnable", "()V").instructions.set(n, new InsnNode(Opcodes.ICONST_0));
+                sod++;
+            }
+        }
+        if (sod != 1) throw new IllegalStateException("XrayModule Sodium check changed: " + sod);
+        write(xn, out.resolve(xr + ".class"));
+
         String te = "net/spectre/client/util/TracerEngine";
         ClassNode tn = read(in.resolve(te + ".class"));
         int widths = 0;
