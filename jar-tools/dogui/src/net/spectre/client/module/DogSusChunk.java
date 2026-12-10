@@ -39,6 +39,9 @@ public final class DogSusChunk {
     private static final int STRONG = 0xFF2A2A, MID = 0xB34DFF, WEAK = 0x2E6BFF;
 
     private static BooleanSetting bark;
+    private static BooleanSetting alert;
+    private static long lastAlert;
+    private static final long ALERT_GAP_MS = 3000;
     private static BooleanSetting squares;
     private static ModeSetting height;
     private static BooleanSetting byStrength;
@@ -64,6 +67,7 @@ public final class DogSusChunk {
             }
         }
         bark = module.addSetting("dog-bark", new BooleanSetting("Dark Bark", true));
+        alert = module.addSetting("dog-screen-alert", new BooleanSetting("Screen Alert", true));
         squares = module.addSetting("dog-squares", new BooleanSetting("Chunk Squares", true));
         height = module.addSetting("dog-square-height", new ModeSetting("Square Height", "Below Me", "Below Me", "At My Feet", "Sea Level"));
         alpha = module.addSetting("dog-square-alpha", new NumberSetting("Alpha", 80.0F, 10.0F, 255.0F));
@@ -87,8 +91,19 @@ public final class DogSusChunk {
         // the finder empties its map when it is switched off or rescans; chunks found again then bark again
         if (visible.isEmpty()) known.clear();
         boolean fresh = false;
-        for (LongIterator it = visible.keySet().iterator(); it.hasNext(); ) if (known.add(it.nextLong())) fresh = true;
+        long freshKey = 0;
+        for (LongIterator it = visible.keySet().iterator(); it.hasNext(); ) {
+            long k = it.nextLong();
+            if (known.add(k)) { fresh = true; freshKey = k; }
+        }
         long now = System.currentTimeMillis();
+        if (fresh && alert.get() && mc.player != null && now - lastAlert > ALERT_GAP_MS) {
+            lastAlert = now;
+            // a small pop-up in the corner of the screen with where the chunk is
+            net.spectre.client.gui.ChallengeToast.addOrUpdate(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BONE),
+                    "Sus Chunk Found", net.minecraft.network.chat.Component.literal("Chunk at "
+                            + ((ChunkPos.getX(freshKey) << 4) + 8) + ", " + ((ChunkPos.getZ(freshKey) << 4) + 8)), false);
+        }
         if (fresh && bark.get() && mc.player != null && now - lastBark > BARK_GAP_MS) {
             lastBark = now;
             // a deep (slowed-down) big-wolf bark over a low growl
