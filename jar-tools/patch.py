@@ -278,6 +278,9 @@ zout.writestr('NOTICE_doglover.txt', (
     '  client-only copy of a vanilla animal (dog, cat, fox, parrot, bee, allay, axolotl, frog, rabbit, pig, chicken, panda,\n'
     '  armadillo, copper golem, turtle, sniffer) added to the client level with a negative entity id; it can\'t be clicked,\n'
     '  hit or pushed, the server never sees it, and Entity Base Finder ignores it\n'
+    '- Doglover Sky: AtmosphereSky.renderDome and SkyScenery.sun are renamed (dogRenderDomeFull, dogSunFull) and replaced by\n'
+    '  small methods (Patch.java) that redraw the sky dome and sun corona already on the GPU, rebuilding them only 20 and\n'
+    '  60 times a second instead of every frame (new class DogSky)\n'
     '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
