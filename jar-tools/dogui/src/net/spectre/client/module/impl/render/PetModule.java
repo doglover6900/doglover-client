@@ -78,6 +78,8 @@ public final class PetModule extends ClientModule {
     private String shownName = "";
     /** Set when the pet code hits an error (for example a Minecraft version with different methods): the pet is removed instead of crashing the game. */
     private volatile boolean broken;
+    /** Where you were last pet tick (for your speed). */
+    private double lastX = Double.NaN, lastZ = Double.NaN;
 
     public PetModule() {
         super("pet", "Pet", "A pet that follows you around. Pick a dog, cat, fox, parrot and more. Only you see it.", ModuleCategory.VISUALS);
@@ -143,7 +145,7 @@ public final class PetModule extends ClientModule {
         double yaw = Math.toRadians(p.getYRot());
         double x = p.getX() + Math.sin(yaw) * 1.5, z = p.getZ() - Math.cos(yaw) * 1.5;   // just behind you
         e.setId(PET_ID);
-        e.setPos(x, flies(e) ? p.getY() + 1.4 : groundY(level, x, p.getY(), z), z);
+        e.setPos(x, flies(e) ? p.getY() + 1.4 : groundY(level, x, p.getY(), z, 7), z);
         e.setOldPosAndRot();
         e.setSilent(true);
         if (e instanceof AgeableMob a) a.setBaby(baby.get());
@@ -264,18 +266,24 @@ public final class PetModule extends ClientModule {
         double dx = p.getX() - e.getX(), dz = p.getZ() - e.getZ();
         double d = Math.sqrt(dx * dx + dz * dz);
         float keep = m.distance.get();
-        if (d > 24 || Math.abs(p.getY() - e.getY()) > 12) {               // fell far behind (teleport, elytra...): pop back next to you
+        if (d > 64 || Math.abs(p.getY() - e.getY()) > 16) {               // really far behind (teleport, nether portal...): pop back next to you
             double yaw = Math.toRadians(p.getYRot());
             double x = p.getX() + Math.sin(yaw) * keep, z = p.getZ() - Math.cos(yaw) * keep;
-            e.setPos(x, fly ? p.getY() + 1.4 : groundY(e.level(), x, p.getY(), z), z);
+            e.setPos(x, fly ? p.getY() + 1.4 : groundY(e.level(), x, p.getY(), z, 7), z);
             e.setOldPosAndRot();
             return;
         }
-        double speed = d > keep ? Math.min(1.2, Math.max(0.12, (d - keep) * 0.3)) : 0;
+        // run at your own speed plus a catch-up push, so it keeps up with sprinting, horses, boats on ice and elytra
+        // your speed from where you were last tick (works for teleports from the server too, where the game's own old position isn't kept)
+        double yourSpeed = 0;
+        if (!Double.isNaN(m.lastX)) { double mx = p.getX() - m.lastX, mz = p.getZ() - m.lastZ; yourSpeed = Math.sqrt(mx * mx + mz * mz); if (yourSpeed > 10) yourSpeed = 0; }
+        m.lastX = p.getX(); m.lastZ = p.getZ();
+        double speed = d > keep ? Math.min(Math.min(8.0, d - keep), Math.max(0.12, yourSpeed + (d - keep) * 0.35)) : 0;
         double nx = e.getX(), nz = e.getZ();
         if (speed > 0) { nx += dx / d * speed; nz += dz / d * speed; }
-        double ty = fly ? p.getY() + 1.3 + 0.15 * Math.sin(e.tickCount * 0.15) : groundY(e.level(), nx, Math.max(p.getY(), e.getY()), nz);
-        double ny = e.getY() + Mth.clamp(ty - e.getY(), fly ? -0.25 : -0.7, fly ? 0.25 : 0.7);
+        double ty = fly ? p.getY() + 1.3 + 0.15 * Math.sin(e.tickCount * 0.15) : groundY(e.level(), nx, Math.max(p.getY(), e.getY()), nz, 7 + (int) Math.ceil(Math.abs(p.getY() - e.getY())));
+        double climb = Math.max(fly ? 0.25 : 0.7, speed);     // faster pets may also climb and drop faster
+        double ny = e.getY() + Mth.clamp(ty - e.getY(), -climb, climb);
         e.setPos(nx, ny, nz);
         e.setOnGround(!fly);
 
@@ -295,10 +303,10 @@ public final class PetModule extends ClientModule {
         if (e instanceof Panda pa && pa.isSitting() != sitting) pa.sit(sitting);
     }
 
-    /** Top of the first solid block at or below y + 1 (up to 6 blocks down), or y if there is none. */
-    static double groundY(Level level, double x, double y, double z) {
+    /** Top of the first solid block at or below y + 1 (up to {@code depth} blocks down), or y if there is none. */
+    static double groundY(Level level, double x, double y, double z, int depth) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(Mth.floor(x), Mth.floor(y) + 1, Mth.floor(z));
-        for (int i = 0; i < 7; i++, pos.move(Direction.DOWN)) {
+        for (int i = 0; i < depth; i++, pos.move(Direction.DOWN)) {
             VoxelShape s = level.getBlockState(pos).getCollisionShape(level, pos);
             if (!s.isEmpty()) {
                 double top = pos.getY() + s.max(Direction.Axis.Y);

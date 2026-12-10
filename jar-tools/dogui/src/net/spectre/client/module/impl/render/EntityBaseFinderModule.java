@@ -104,7 +104,8 @@ public final class EntityBaseFinderModule extends ClientModule {
         minScore = addSetting("min-score", new NumberSetting("Min Score", 10.0F, 1.0F, 100.0F));
         minScore.step(1.0F);
         minScore.onChange(this::clear);
-        height = addSetting("square-height", new ModeSetting("Square Height", "Below Me", "Below Me", "At My Feet", "At The Entities", "Sea Level"));
+        // new id: the old "Below Me" choice followed your height around; "Ground" is now the default for everyone
+        height = addSetting("square-level", new ModeSetting("Square Height", "Ground", "Ground", "At My Feet", "At The Entities", "Sea Level"));
         alpha = addSetting("square-alpha", new NumberSetting("Alpha", 80.0F, 10.0F, 255.0F));
         alpha.step(1.0F);
         byStrength = addSetting("square-strength", new BooleanSetting("Color By Strength", true));
@@ -242,11 +243,11 @@ public final class EntityBaseFinderModule extends ClientModule {
             double y = height.is("Sea Level") ? level.getSeaLevel() - 0.98
                     : height.is("At My Feet") ? feet - 0.98
                     : height.is("At The Entities") ? foundY.get(key) - 0.98
-                    : feet - 6.0;
+                    : net.spectre.client.module.DogSusChunk.groundY(level, x0, z0, feet - 0.98);
             float t = max > min ? (e.getIntValue() - min) / (float) (max - min) : 1.0F;
             int strength = t < 0.5F ? mix(WEAK, MID, t * 2.0F) : mix(MID, STRONG, (t - 0.5F) * 2.0F);
             if (tracers.get())
-                TracerEngine.draw(new Vec3(x0 + 8, y, z0 + 8), ARGB.opaque(tracerByStrength.get() ? strength : tracerColor.argb()));
+                DogEsp.begin(this); TracerEngine.draw(new Vec3(x0 + 8, y, z0 + 8), ARGB.opaque(tracerByStrength.get() ? strength : tracerColor.argb())); DogEsp.end();
             AABB box = new AABB(x0, y, z0, x0 + 16, y + 0.06, z0 + 16);
             if (event.frustum != null && !event.frustum.isVisible(box)) continue;
             int rgb = byStrength.get() ? strength : color.argb() & 0xFFFFFF;

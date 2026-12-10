@@ -143,7 +143,8 @@ public final class MediaBaseFinderModule extends ClientModule {
         minY = addSetting("min-y", new NumberSetting("Ignore Below Y", -64.0F, -64.0F, 320.0F));
         minY.step(1.0F);
         minY.onChange(this::rescan);
-        height = addSetting("square-height", new ModeSetting("Square Height", "Below Me", "Below Me", "At My Feet", "At The Blocks", "Sea Level"));
+        // new id: the old "Below Me" choice followed your height around; "Ground" is now the default for everyone
+        height = addSetting("square-level", new ModeSetting("Square Height", "Ground", "Ground", "At My Feet", "At The Blocks", "Sea Level"));
         alpha = addSetting("square-alpha", new NumberSetting("Alpha", 80.0F, 10.0F, 255.0F));
         alpha.step(1.0F);
         byStrength = addSetting("square-strength", new BooleanSetting("Color By Strength", true));
@@ -303,8 +304,6 @@ public final class MediaBaseFinderModule extends ClientModule {
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
         if (level == null || mc.player == null) return;
-        Vec3 eye = mc.gameRenderer.mainCamera().position();
-        double range = (mc.options.getEffectiveRenderDistance() + 1) * 16.0;
         double feet = Math.floor(mc.player.getY());
         int a = Mth.clamp(Math.round(alpha.get()), 10, 255);
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
@@ -316,16 +315,14 @@ public final class MediaBaseFinderModule extends ClientModule {
             long key = e.getLongKey();
             int x0 = ChunkPos.getX(key) << 4;
             int z0 = ChunkPos.getZ(key) << 4;
-            double dx = x0 + 8 - eye.x, dz = z0 + 8 - eye.z;
-            if (dx * dx + dz * dz > range * range) continue;
             double y = height.is("Sea Level") ? level.getSeaLevel() - 0.98
                     : height.is("At My Feet") ? feet - 0.98
                     : height.is("At The Blocks") ? foundY.get(key) - 0.98
-                    : feet - 6.0;
+                    : net.spectre.client.module.DogSusChunk.groundY(level, x0, z0, feet - 0.98);
             float t = max > min ? (e.getIntValue() - min) / (float) (max - min) : 1.0F;
             int strength = t < 0.5F ? mix(WEAK, MID, t * 2.0F) : mix(MID, STRONG, (t - 0.5F) * 2.0F);
             if (tracers.get())
-                TracerEngine.draw(new Vec3(x0 + 8, y, z0 + 8), ARGB.opaque(tracerByStrength.get() ? strength : tracerColor.argb()));
+                DogEsp.begin(this); TracerEngine.draw(new Vec3(x0 + 8, y, z0 + 8), ARGB.opaque(tracerByStrength.get() ? strength : tracerColor.argb())); DogEsp.end();
             AABB box = new AABB(x0, y, z0, x0 + 16, y + 0.06, z0 + 16);
             if (event.frustum != null && !event.frustum.isVisible(box)) continue;
             int rgb = byStrength.get() ? strength : color.argb() & 0xFFFFFF;
