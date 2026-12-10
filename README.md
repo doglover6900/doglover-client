@@ -24,7 +24,7 @@ Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "
 
 **3D Character** has four new characters: **Dog**, **Husky**, **Pug** and a cartoon **Donald Trump**. Detail now starts on High.
 
-**Amethyst Bypass** has a new **Min Growth** setting (Any, Medium+, Large+ or Full Cluster) so it only picks up buds that are grown that much.
+**Amethyst Bypass** has a new **Min Growth** setting (Any, Medium+, Large+ or Full Cluster) so it only picks up buds that are grown that much. **Xray** now works with Sodium too (Spectre used to switch it off); with Sodium the blocks you don't list are hidden instead of faded.
 
 Tracers in every module that has them (ESP, Tracers, Storage ESP, Item ESP, Block ESP, the chunk and ore finders) are thicker (2.5 pixels; every one of those modules has a **Tracer Width** slider, and they all set the same width), and they keep drawing while the module menu or HUD editor is open.
 

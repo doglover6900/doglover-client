@@ -45,6 +45,9 @@ Modified by doglover6900 on 2026-12-08. Changes:
   Prime Chunk Finder, Player Bypass, Amethyst Bypass and Netherite Finder; all of them set the same width
 - Amethyst Bypass: new "Min Growth" setting (Any / Medium+ / Large+ / Full Cluster; new class DogAmethyst); its isBud and
   isBudLight checks now skip buds that are less grown than that
+- Xray: works with Sodium. XrayModule no longer switches itself off when Sodium is installed; new mixins
+  DogSodiumMeshingMixin and DogSodiumCullMixin (doglover.sodium.mixins.json, only applied when Sodium is present) hide
+  non-listed blocks while Sodium builds chunks and draw every face of listed blocks; with Sodium, faded blocks are hidden
 - New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS
   video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled
   "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held
