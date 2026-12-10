@@ -327,7 +327,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <article class="card dogcard">
           <div class="tags"><span class="tag new">New</span><span class="tag">Look</span></div>
           <h3>Dog loading bar</h3>
-          <p>When you load into the game, a server or your own world, the loading bar is a trail of paw prints with a running dog chasing a dog bone. ESP tracers are also thicker now, with a <b>Tracer Width</b> setting, so they're easy to see on big screens.</p>
+          <p>When you load into the game, a server or your own world, the loading bar is a trail of paw prints with a running dog chasing a dog bone. Tracers in every module (ESP, Tracers, Storage ESP, Item ESP, the chunk and ore finders) are thicker now, with a <b>Tracer Width</b> setting in ESP, and they keep drawing while the module menu is open, so you can see them as you set them up.</p>
         </article>
         <article class="card">
           <div class="tags"><span class="tag new">New</span><span class="tag">Misc</span></div>
@@ -432,11 +432,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <a class="btn" href="https://github.com/doglover6900/doglover-client" target="_blank" rel="noopener">Open on GitHub</a>
       </div>
       <div class="hash">
-        <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog12):</span>
+        <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog13):</span>
         <span>Minecraft 26.2, <b>doglover-client.jar</b>:</span>
-        <code>37ad54e8edcf1ed2dbad320cbe1e9e2e740bb0835102dbf53c8c9d1f430b5376</code>
+        <code>fc45f31e267a0e19998b7c7add4debdba33381fe0f4d88ee018b8e7a5a265abb</code>
         <span>Minecraft 26.3, <b>doglover-client-26.3.jar</b>:</span>
-        <code>e634fe8a486d49a9c713bfba05ee0f44d3b0900e6432078637a499ef8a1d9be0</code>
+        <code>ac7551bf2ee7d09ae0d7fd1a5bbc74c1adf401686d61d95505f0a962d016d1f8</code>
         <span>To check one, open PowerShell in the folder with the jar and run <code>(Get-FileHash .\doglover-client.jar).Hash</code> (use the file's own name). The letters should match (capitals don't matter). The current fingerprints are always in <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client.jar.sha256</a> and <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client-26.3.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client-26.3.jar.sha256</a>. The installers put the jar in your mods folder as <code>doglover-client-0.9.24+mc26.2.jar</code> or <code>doglover-client-0.9.24+mc26.3.jar</code>; the fingerprint is the same.</span>
       </div>
     </div>
@@ -1183,7 +1183,9 @@ Modified by doglover6900 on 2026-12-08. Changes:
 - Loading screens (LoadingScreens.draw; ASM by dogui/Patch.java): the progress bar is drawn by DogDecor as a trail of
   paw prints with a running dog chasing a dog bone at the end of the bar
 - ESP: new "Tracer Width" setting (new class DogEsp, called from EspModule's constructor); TracerEngine draws tracer
-  lines that many pixels wide (default 2.5) instead of exactly 1 pixel
+  lines that many pixels wide (default 2.5) instead of exactly 1 pixel, for every module's tracers
+- Tracers (all modules): TracerEngine.beginFrame also draws tracers while the module menu or HUD editor is open
+  (DogEsp.screenOk); Spectre only allowed the chat screen
 - New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS
   video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled
   "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held
@@ -1737,6 +1739,17 @@ public class Patch {
             }
         }
         if (widths != 2) throw new IllegalStateException("TracerEngine line widths changed: " + widths);
+        // Tracers also draw while the module menu / HUD editor is open (Spectre only allowed chat).
+        int screens = 0;
+        MethodNode bf = method(tn, "beginFrame", "(Lorg/joml/Matrix4fc;Lorg/joml/Matrix4fc;)V");
+        for (AbstractInsnNode n : bf.instructions.toArray()) {
+            if (n instanceof TypeInsnNode ti && ti.getOpcode() == Opcodes.INSTANCEOF && ti.desc.equals("net/minecraft/client/gui/screens/ChatScreen")) {
+                bf.instructions.set(n,
+                        new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "screenOk", "(Ljava/lang/Object;)Z", false));
+                screens++;
+            }
+        }
+        if (screens != 1) throw new IllegalStateException("TracerEngine screen check changed: " + screens);
         write(tn, out.resolve(te + ".class"));
 
         // 3D Character: four new built-in characters (DogloverCharacters) and High detail by default.
@@ -2027,7 +2040,9 @@ zout.writestr('NOTICE_doglover.txt', (
     '- Loading screens (LoadingScreens.draw; ASM by dogui/Patch.java): the progress bar is drawn by DogDecor as a trail of\n'
     '  paw prints with a running dog chasing a dog bone at the end of the bar\n'
     '- ESP: new "Tracer Width" setting (new class DogEsp, called from EspModule\'s constructor); TracerEngine draws tracer\n'
-    '  lines that many pixels wide (default 2.5) instead of exactly 1 pixel\n'
+    '  lines that many pixels wide (default 2.5) instead of exactly 1 pixel, for every module\'s tracers\n'
+    '- Tracers (all modules): TracerEngine.beginFrame also draws tracers while the module menu or HUD editor is open\n'
+    '  (DogEsp.screenOk); Spectre only allowed the chat screen\n'
     '- New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS\n'
     '  video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled\n'
     '  "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held\n'
@@ -5945,6 +5960,17 @@ public final class DogEsp {
     public static float width() {
         NumberSetting w = width;
         return w == null ? 2.5F : Math.max(1.0F, w.get());
+    }
+
+    /**
+     * Whether tracers may draw while this screen is open. Spectre only allowed the chat screen, so every tracer
+     * (ESP, Tracers, Storage ESP, Xray, finders...) vanished while the module menu or HUD editor was open, which
+     * made them look broken while you turned them on. Patch.java calls this from TracerEngine.beginFrame.
+     */
+    public static boolean screenOk(Object screen) {
+        return screen instanceof net.minecraft.client.gui.screens.ChatScreen
+                || screen instanceof net.spectre.client.gui.ImGuiScreen
+                || screen instanceof net.spectre.client.gui.HudEditorScreen;
     }
 }
 </script>
