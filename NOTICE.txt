@@ -59,6 +59,10 @@ Modified by doglover6900 on 2026-12-08. Changes:
   loaded chunks for a pickable list of popular base-building blocks and marks chunks with enough of them with the same
   see-through chunk squares as Sus Chunk Finder, plus optional tracers, bark and a "Screen Alert" pop-up;
   valuable blocks (netherite/diamond/emerald/gold/lapis blocks, beacons, ender chests, shulker boxes...) count extra
+- New Base Raid module "Entity Base Finder" (EntityBaseFinderModule, added to BuiltinModuleProvider.createModules): scores
+  each chunk from the entities your client can see (item frames, armor stands, paintings, packed villagers, tamed pets,
+  name-tagged mobs, crowded animal pens, hopper/furnace/TNT minecarts, chest donkeys/llamas, allays, display entities)
+  and marks chunks over "Min Score" with the same chunk squares, tracers, bark and "Screen Alert" as Media Base Finder
 - Larp Blocks module removed from the module list (DogWardrobeModule.adopt drops it; the class is still in the jar)
 - New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS
   video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled
