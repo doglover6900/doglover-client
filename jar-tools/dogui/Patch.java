@@ -119,7 +119,7 @@ public class Patch {
         }
         if (size == null || listOf == null) throw new IllegalStateException("createModules layout changed");
         int count = size.operand;
-        String[] added = {"net/spectre/client/module/impl/render/DogPackModule", "net/spectre/client/module/impl/render/PawTrailModule"};
+        String[] added = {"net/spectre/client/module/impl/render/DogPackModule", "net/spectre/client/module/impl/render/PawTrailModule", "net/spectre/client/module/impl/render/DogSightModule"};
         size.operand = count + added.length;
         InsnList d = new InsnList();
         for (int i = 0; i < added.length; i++) {
@@ -267,6 +267,91 @@ public class Patch {
         method(avn, "reportHidden", "(Ljava/util/UUID;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;I)V").instructions.insert(rh);
         write(avn, out.resolve(avm + ".class"));
         write(mn, out.resolve(skm + ".class"));
+
+        // ESP tracers: EspModule gets a "Tracer Width" setting (DogEsp.init) and TracerEngine draws its lines that wide
+        // instead of exactly 1 pixel (nearly invisible on big fullscreen windows).
+        String esp = "net/spectre/client/module/impl/render/EspModule";
+        ClassNode en2 = read(in.resolve(esp + ".class"));
+        int espReturns = 0;
+        MethodNode espCtor = method(en2, "<init>", "()V");
+        for (AbstractInsnNode n : espCtor.instructions.toArray()) {
+            if (n.getOpcode() != Opcodes.RETURN) continue;
+            InsnList i = new InsnList();
+            i.add(new VarInsnNode(Opcodes.ALOAD, 0));
+            i.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "init", cmd, false));
+            espCtor.instructions.insertBefore(n, i);
+            espReturns++;
+        }
+        if (espReturns == 0) throw new IllegalStateException("EspModule.<init> has no return");
+        write(en2, out.resolve(esp + ".class"));
+        String te = "net/spectre/client/util/TracerEngine";
+        ClassNode tn = read(in.resolve(te + ".class"));
+        int widths = 0;
+        for (String mname : new String[]{"draw", "stem"}) {
+            for (MethodNode tm : tn.methods) {
+                if (!tm.name.equals(mname)) continue;
+                for (AbstractInsnNode n : tm.instructions.toArray()) {
+                    if (n instanceof MethodInsnNode mi && mi.name.equals("line") && mi.owner.equals("net/spectre/client/util/FoglessLines")
+                            && mi.getPrevious().getOpcode() == Opcodes.FCONST_1) {
+                        tm.instructions.set(mi.getPrevious(), new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "width", "()F", false));
+                        widths++;
+                    }
+                }
+            }
+        }
+        if (widths != 2) throw new IllegalStateException("TracerEngine line widths changed: " + widths);
+        write(tn, out.resolve(te + ".class"));
+
+        // 3D Character: four new built-in characters (DogloverCharacters) and High detail by default.
+        String cc = "net/spectre/client/module/impl/render/character/CharacterCatalog";
+        String dsg = "net/spectre/client/module/impl/render/character/designs/DogloverCharacters$";
+        String[] newChars = {dsg + "GoldenDog", dsg + "Husky", dsg + "Pug", dsg + "DonaldTrump"};
+        ClassNode ccn = read(in.resolve(cc + ".class"));
+        MethodNode clinit = method(ccn, "<clinit>", "()V");
+        IntInsnNode csize = null; AbstractInsnNode clist = null;
+        for (AbstractInsnNode n : clinit.instructions) {
+            if (csize == null && n instanceof IntInsnNode ii && n.getNext() instanceof TypeInsnNode tt && tt.getOpcode() == Opcodes.ANEWARRAY) csize = ii;
+            if (clist == null && n instanceof MethodInsnNode mi && mi.owner.equals("java/util/List") && mi.name.equals("of")) clist = n;
+        }
+        if (csize == null || clist == null) throw new IllegalStateException("CharacterCatalog layout changed");
+        int ccount = csize.operand;
+        csize.operand = ccount + newChars.length;
+        InsnList ci = new InsnList();
+        for (int i = 0; i < newChars.length; i++) {
+            ci.add(new InsnNode(Opcodes.DUP)); ci.add(new IntInsnNode(Opcodes.BIPUSH, ccount + i));
+            ci.add(new TypeInsnNode(Opcodes.NEW, newChars[i])); ci.add(new InsnNode(Opcodes.DUP));
+            ci.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, newChars[i], "<init>", "()V", false));
+            ci.add(new InsnNode(Opcodes.AASTORE));
+        }
+        clinit.instructions.insertBefore(clist, ci);
+        write(ccn, out.resolve(cc + ".class"));
+        String chm = "net/spectre/client/module/impl/render/character/CharacterModule";
+        String det = "net/spectre/client/module/impl/render/character/kit/Detail";
+        ClassNode chn = read(in.resolve(chm + ".class"));
+        boolean high = false;
+        for (AbstractInsnNode n : method(chn, "<init>", "()V").instructions) {
+            if (n instanceof FieldInsnNode fi && fi.owner.equals(det) && fi.name.equals("MEDIUM")) { fi.name = "HIGH"; high = true; break; }
+        }
+        if (!high) throw new IllegalStateException("CharacterModule detail default changed");
+        write(chn, out.resolve(chm + ".class"));
+
+        // Loading screens: the progress bar becomes a paw-print trail with a dog chasing a bone (DogDecor.gauge*).
+        String ls = "net/spectre/client/gui/LoadingScreens";
+        ClassNode lsn = read(in.resolve(ls + ".class"));
+        MethodNode lsd = method(lsn, "draw", "(FFLjava/lang/String;J)V");
+        int lines = 0, quads = 0;
+        for (AbstractInsnNode n : lsd.instructions.toArray()) {
+            if (!(n instanceof MethodInsnNode mi) || !mi.owner.equals("imgui/ImDrawList")) continue;
+            if (mi.name.equals("addLine") && mi.desc.equals("(FFFFIF)V") && lines < 2) {
+                lsd.instructions.set(mi, new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, lines == 0 ? "gaugeTrack" : "gaugeFill", "(" + DL + "FFFFIF)V", false));
+                lines++;
+            } else if (mi.name.equals("addQuadFilled") && mi.desc.equals("(FFFFFFFFI)V")) {
+                lsd.instructions.set(mi, new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "gaugeHead", "(" + DL + "FFFFFFFFI)V", false));
+                quads++;
+            }
+        }
+        if (lines != 2 || quads != 1) throw new IllegalStateException("LoadingScreens.draw gauge changed: " + lines + " lines, " + quads + " quads");
+        write(lsn, out.resolve(ls + ".class"));
         System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card, SusChunkFinderModule (bark + chunk squares), BuiltinModuleProvider.createModules (" + count + " -> " + (count + added.length) + " modules)");
     }
 }
