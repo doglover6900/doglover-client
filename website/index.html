@@ -406,11 +406,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <a class="btn" href="https://github.com/doglover6900/doglover-client" target="_blank" rel="noopener">Open on GitHub</a>
       </div>
       <div class="hash">
-        <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog17):</span>
+        <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog18):</span>
         <span>Minecraft 26.2, <b>doglover-client.jar</b>:</span>
-        <code>3c85839a20290b801d9ab7c95426592bdc527dee352e8eaf178fcd359a8c7fae</code>
+        <code>80e6202fe6c65b1c67cf341eed5c23bb192f71ba76c4207774e826f01080dba0</code>
         <span>Minecraft 26.3, <b>doglover-client-26.3.jar</b>:</span>
-        <code>6be2d2dd5293ba537f4d839897ff94eed44315394b9b7b0d28e89768f7b0fb29</code>
+        <code>814878228c025151429e8d2bb96aebea2e7485b6b292f2ec77fb9d5f86bd450d</code>
         <span>To check one, open PowerShell in the folder with the jar and run <code>(Get-FileHash .\doglover-client.jar).Hash</code> (use the file's own name). The letters should match (capitals don't matter). The current fingerprints are always in <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client.jar.sha256</a> and <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client-26.3.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client-26.3.jar.sha256</a>. The installers put the jar in your mods folder as <code>doglover-client-0.9.24+mc26.2.jar</code> or <code>doglover-client-0.9.24+mc26.3.jar</code>; the fingerprint is the same.</span>
       </div>
     </div>
@@ -1170,7 +1170,7 @@ Modified by doglover6900 on 2026-12-08. Changes:
   non-listed blocks while Sodium builds chunks and draw every face of listed blocks; with Sodium, faded blocks are hidden
 - New Visuals module "Dog Wardrobe" (DogWardrobeModule, added to BuiltinModuleProvider.createModules): it takes over the
   Knife and 3D Character modules (DogWardrobeModule.adopt removes them from the module list and shows their settings under
-  a Section picker; old Knife/3D Character settings are carried over once) and adds capes and pickaxe/axe/shovel/hoe skins
+  a Section picker; old Knife/3D Character settings are carried over once) and adds capes and pickaxe/axe/shovel/hoe/sword skins
   for your own player only: DogCapeMixin (AvatarRenderer.extractRenderState) swaps your cape texture, DogToolSkinMixin
   (ItemModelResolver.appendItemLayers) swaps your tools' item models (doglover.mixins.json); the cape and tool art in
   assets/spectre/ (textures/entity/dog_cape, textures/item/dog_*, models/item, items) is painted by dogui/gen_wardrobe.py
@@ -1189,6 +1189,9 @@ Modified by doglover6900 on 2026-12-08. Changes:
   items and shield, clear glass, almost clear pumpkin and underwater overlays
 - 3D Character: four new built-in characters made with Spectre's character kit (new class DogloverCharacters, added to
   CharacterCatalog with ASM): Dog, Husky, Pug and a cartoon Donald Trump; the Detail setting now defaults to High
+- dog18: seven more built-in characters (Corgi, Dalmatian, Robo Dog, Hot Dog, Astronaut, Frog, Alien), ten more capes
+  (Lava, Rainbow, Matrix, Pizza, Camo, Lightning, Ocean, Checkered, Watermelon, Neon), seven more tool skins (Lava,
+  Emerald, Rainbow, Toxic, Obsidian, Neon, Pure Gold) and a Sword slot in Dog Wardrobe's Tools section
 - "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"
 The mod id, Java packages, config folder and share-code prefixes are unchanged.
 These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.
@@ -1788,10 +1791,11 @@ public class Patch {
         if (screens != 1) throw new IllegalStateException("TracerEngine screen check changed: " + screens);
         write(tn, out.resolve(te + ".class"));
 
-        // 3D Character: four new built-in characters (DogloverCharacters) and High detail by default.
+        // 3D Character: eleven new built-in characters (DogloverCharacters) and High detail by default.
         String cc = "net/spectre/client/module/impl/render/character/CharacterCatalog";
         String dsg = "net/spectre/client/module/impl/render/character/designs/DogloverCharacters$";
-        String[] newChars = {dsg + "GoldenDog", dsg + "Husky", dsg + "Pug", dsg + "DonaldTrump"};
+        String[] newChars = {dsg + "GoldenDog", dsg + "Husky", dsg + "Pug", dsg + "DonaldTrump",
+                dsg + "Corgi", dsg + "Dalmatian", dsg + "RoboDog", dsg + "HotDog", dsg + "Astronaut", dsg + "Frog", dsg + "Alien"};
         ClassNode ccn = read(in.resolve(cc + ".class"));
         MethodNode clinit = method(ccn, "<clinit>", "()V");
         IntInsnNode csize = null; AbstractInsnNode clist = null;
@@ -2097,7 +2101,7 @@ zout.writestr('NOTICE_doglover.txt', (
     '  non-listed blocks while Sodium builds chunks and draw every face of listed blocks; with Sodium, faded blocks are hidden\n'
     '- New Visuals module "Dog Wardrobe" (DogWardrobeModule, added to BuiltinModuleProvider.createModules): it takes over the\n'
     '  Knife and 3D Character modules (DogWardrobeModule.adopt removes them from the module list and shows their settings under\n'
-    '  a Section picker; old Knife/3D Character settings are carried over once) and adds capes and pickaxe/axe/shovel/hoe skins\n'
+    '  a Section picker; old Knife/3D Character settings are carried over once) and adds capes and pickaxe/axe/shovel/hoe/sword skins\n'
     '  for your own player only: DogCapeMixin (AvatarRenderer.extractRenderState) swaps your cape texture, DogToolSkinMixin\n'
     '  (ItemModelResolver.appendItemLayers) swaps your tools\' item models (doglover.mixins.json); the cape and tool art in\n'
     '  assets/spectre/ (textures/entity/dog_cape, textures/item/dog_*, models/item, items) is painted by dogui/gen_wardrobe.py\n'
@@ -2116,6 +2120,9 @@ zout.writestr('NOTICE_doglover.txt', (
     '  items and shield, clear glass, almost clear pumpkin and underwater overlays\n'
     '- 3D Character: four new built-in characters made with Spectre\'s character kit (new class DogloverCharacters, added to\n'
     '  CharacterCatalog with ASM): Dog, Husky, Pug and a cartoon Donald Trump; the Detail setting now defaults to High\n'
+    '- dog18: seven more built-in characters (Corgi, Dalmatian, Robo Dog, Hot Dog, Astronaut, Frog, Alien), ten more capes\n'
+    '  (Lava, Rainbow, Matrix, Pizza, Camo, Lightning, Ocean, Checkered, Watermelon, Neon), seven more tool skins (Lava,\n'
+    '  Emerald, Rainbow, Toxic, Obsidian, Neon, Pure Gold) and a Sword slot in Dog Wardrobe\'s Tools section\n'
     '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
@@ -5821,6 +5828,7 @@ if __name__ == '__main__':
 // built with Spectre's own character kit. dogui/Patch.java adds them to CharacterCatalog's built-in list.
 //  - Dog (golden retriever), Husky and Pug: standing dogs with floppy / pointed / folded ears, a wagging tail and paws
 //  - Donald Trump: a cartoon of the president in a navy suit, white shirt and long red tie, with swept blond hair
+//  - dog18: Corgi, Dalmatian (3D spot field), Robo Dog (glowing eyes, antenna), Hot Dog, Astronaut, Frog and Alien
 // Model units are Minecraft player-model pixels: feet at y 0, head from y 24 to 32, the face looks toward +z.
 package net.spectre.client.module.impl.render.character.designs;
 
@@ -5888,7 +5896,7 @@ public final class DogloverCharacters {
             rig.part(Bone.HEAD).pivot(0, 24, 0)
                     .shape(Shapes.union(head, nose, tongue, earR, earL))
                     .detail(1.3F).resolution(1.1F)
-                    .decal(eyes(eye, sz));
+                    .decal(eyeDecal(eye, sz));
 
             // body with a lighter chest
             Shape torso = Shapes.box(0, 18.2F, 0, 3.7F, 5.9F, 2.3F, 1.4F).paint(f);
@@ -5916,9 +5924,15 @@ public final class DogloverCharacters {
                             Shapes.ellipsoid(-2.0F, 1.0F, 0.9F, 2.0F, 1.0F, 2.6F).paint(c)))
                     .detail(0.9F).swing(0.6F, 35.0F);
             rig.part(Bone.LEFT_LEG).mirrorOf(leg);
+            extras(rig);
         }
 
-        private static Decal eyes(int iris, float sz) {
+        /** Extra parts for a breed (Robo Dog's antenna). */
+        void extras(Rig rig) {}
+
+        Decal eyeDecal(int iris, float sz) { return eyes(iris, sz); }
+
+        static Decal eyes(int iris, float sz) {
             Canvas cv = new Canvas(256, 112);
             for (int side = -1; side <= 1; side += 2) {
                 float cx = 128 + side * 62;
@@ -6021,8 +6035,287 @@ public final class DogloverCharacters {
             return Decal.front(cv, 0, 27.6F, 5.0F, 6.4F, 5.2F).depth(3.0F, 1.6F).maxAngle(70.0F).flatLight(1.0F).occlusion(0.0F);
         }
     }
-}
-</script>
+
+    // ---------------- dog18: more dogs ----------------
+
+    public static final class Corgi extends Dog {
+        public Corgi() {
+            super("doglover_corgi", "Corgi", 0xFFE3893A, 0xFFB8612A, 0xFFFFF6EA, 0xFF2B1A10, 0xFF3B200E, Ears.POINTED, 1.0F, true, false);
+        }
+    }
+
+    /** White with round black spots (a 3D spot field, so the spots wrap around the whole body). */
+    public static final class Dalmatian extends Dog {
+        public Dalmatian() {
+            super("doglover_dalmatian", "Dalmatian", 0xFFF7F5F0, 0xFF1A1A1A, 0xFFFFFFFF, 0xFF3A2414, 0xFF1A1A1A, Ears.FLOPPY, 1.1F, false, false);
+        }
+
+        @Override Paint furPaint() { return Paint.field(Dalmatian::spot).grain(0.2F, 0.03F); }
+
+        static int spot(float x, float y, float z) {
+            float s = 2.1F;
+            int cx = (int) Math.floor(x / s), cy = (int) Math.floor(y / s), cz = (int) Math.floor(z / s);
+            int h = cx * 73856093 ^ cy * 19349663 ^ cz * 83492791;
+            h ^= h >>> 13; h *= 0x5bd1e995; h ^= h >>> 15;
+            if ((h & 3) == 0) return 0xFFF7F5F0;                       // a quarter of the cells have no spot
+            float px = (cx + 0.3F + ((h >>> 4) & 255) / 255F * 0.4F) * s;
+            float py = (cy + 0.3F + ((h >>> 12) & 255) / 255F * 0.4F) * s;
+            float pz = (cz + 0.3F + ((h >>> 20) & 255) / 255F * 0.4F) * s;
+            float r = (0.22F + ((h >>> 28) & 3) * 0.03F) * s;
+            float dx = x - px, dy = y - py, dz = z - pz;
+            return dx * dx + dy * dy + dz * dz < r * r ? 0xFF161616 : 0xFFF7F5F0;
+        }
+    }
+
+    /** A metal dog with glowing cyan eyes and an antenna with a blinking red tip. */
+    public static final class RoboDog extends Dog {
+        public RoboDog() {
+            super("doglover_robo_dog", "Robo Dog", 0xFFA9B4C2, 0xFF4A5260, 0xFF6A7584, 0xFF35E8FF, 0xFF15181E, Ears.POINTED, 1.0F, false, false);
+        }
+
+        @Override Paint furPaint() { return Paint.of(fur).noise(0xFFD5DCE6, 1.4F, 0.22F).grain(0.15F, 0.03F); }
+        @Override Paint creamPaint() { return Paint.of(cream).grain(0.2F, 0.03F); }
+        @Override Decal eyeDecal(int iris, float sz) { return eyes(iris, sz).glow(); }
+
+        @Override
+        void extras(Rig rig) {
+            rig.extra("antenna", Bone.HEAD).pivot(0, 31.4F, -0.8F)
+                    .shape(Shapes.union(
+                            Shapes.capsule(0, 31.4F, -0.8F, 0, 34.6F, -0.8F, 0.22F).color(0xFF4A5260),
+                            Shapes.sphere(0, 35.1F, -0.8F, 0.65F).paint(Paint.of(0xFFFF3040).glow())))
+                    .motion(Motion.hair());
+        }
+    }
+
+    // ---------------- dog18: random cool ones ----------------
+
+    /** A walking hot dog: sausage with a mustard zig-zag, bun halves, noodle arms, white gloves and red sneakers. */
+    public static final class HotDog extends CharacterDesign {
+        static final int SAUSAGE = 0xFFC0503A, SAUSAGE_DARK = 0xFF8A2E1E, BUN = 0xFFE6A85A, BUN_DARK = 0xFFC07A32,
+                MUSTARD = 0xFFFFD21A, LIMB = 0xFF2A1A12;
+
+        public HotDog() { super("doglover_hot_dog", "Hot Dog"); }
+
+        @Override
+        protected void define(Rig rig) {
+            rig.scale(1.0F).outline(0xFF2A140C, 0.1F).occlusion(0.3F).flatLight(0.1F);
+            Paint sausage = Paint.of(SAUSAGE).noise(SAUSAGE_DARK, 2.0F, 0.18F).grain(0.2F, 0.03F);
+            Paint bun = Paint.of(BUN).noise(BUN_DARK, 2.6F, 0.25F).grain(0.35F, 0.05F);
+
+            Shape top = Shapes.capsule(0, 23.0F, 0, 0, 30.6F, 0, 3.3F).paint(sausage);
+            Shape mustard = Shapes.union(                                  // zig-zag lying on the sausage's front, above the face
+                    Shapes.capsule(-2.0F, 30.3F, 2.62F, -0.7F, 31.3F, 3.15F, 0.32F).color(MUSTARD),
+                    Shapes.capsule(-0.7F, 31.3F, 3.15F, 0.7F, 30.3F, 3.22F, 0.32F).color(MUSTARD),
+                    Shapes.capsule(0.7F, 30.3F, 3.22F, 2.0F, 31.3F, 2.52F, 0.32F).color(MUSTARD));
+            rig.part(Bone.HEAD).pivot(0, 24, 0).shape(Shapes.union(top, mustard))
+                    .detail(1.2F).resolution(1.1F).decal(face());
+
+            Shape middle = Shapes.capsule(0, 12.6F, 0, 0, 24.0F, 0, 3.0F).paint(sausage);
+            Shape bunR = Shapes.ellipsoid(-2.9F, 18.2F, 0, 1.9F, 7.0F, 3.4F).paint(bun);
+            Shape bunL = Shapes.ellipsoid(2.9F, 18.2F, 0, 1.9F, 7.0F, 3.4F).paint(bun);
+            rig.part(Bone.BODY).shape(Shapes.union(middle, bunR, bunL)).detail(1.0F);
+
+            Part arm = rig.part(Bone.RIGHT_ARM).pivot(-5.0F, 21.0F, 0)
+                    .shape(Shapes.union(
+                            Shapes.capsule(-4.6F, 21.0F, 0, -6.2F, 14.6F, 0.2F, 0.6F).color(LIMB),
+                            Shapes.ellipsoid(-6.3F, 13.6F, 0.3F, 1.35F, 1.3F, 1.3F).color(0xFFF8F8F8)))
+                    .detail(0.9F);
+            rig.part(Bone.LEFT_ARM).mirrorOf(arm);
+
+            Part leg = rig.part(Bone.RIGHT_LEG).pivot(-1.8F, 12.0F, 0)
+                    .shape(Shapes.union(
+                            Shapes.capsule(-1.8F, 11.8F, 0, -1.8F, 2.4F, 0, 0.65F).color(LIMB),
+                            Shapes.ellipsoid(-1.8F, 1.1F, 0.8F, 1.7F, 1.1F, 2.5F).color(0xFFE0303A),
+                            Shapes.ellipsoid(-1.8F, 0.4F, 0.8F, 1.75F, 0.4F, 2.55F).color(0xFFF8F8F8)))
+                    .detail(0.9F).swing(0.6F, 38.0F);
+            rig.part(Bone.LEFT_LEG).mirrorOf(leg);
+        }
+
+        private static Decal face() {
+            Canvas cv = new Canvas(256, 160);
+            for (int side = -1; side <= 1; side += 2) {
+                float cx = 128 + side * 50;
+                cv.fill(Shape2D.circle(cx, 52, 26), 0xFFFFFFFF);
+                cv.fill(Shape2D.circle(cx + 4, 56, 13), 0xFF140C0A);
+                cv.fill(Shape2D.circle(cx - 2, 49, 5), 0xFFFFFFFF);
+            }
+            cv.fill(Shape2D.ellipse(128, 104, 46, 30).subtract(Shape2D.ellipse(128, 88, 52, 28)), 0xFF3A0E0A);
+            cv.fill(Shape2D.ellipse(128, 124, 18, 8), 0xFFE86A7A);
+            return Decal.front(cv, 0, 27.1F, 5.0F, 6.0F, 3.75F).depth(3.0F, 1.6F).maxAngle(70.0F).flatLight(1.0F).occlusion(0.0F);
+        }
+    }
+
+    /** A space suit with a dark glass visor (glowing eyes inside), a backpack, a control panel and an antenna. */
+    public static final class Astronaut extends CharacterDesign {
+        static final int SUIT = 0xFFF2F4F7, SUIT_DARK = 0xFFC9CED6, GREY = 0xFF8D96A3, VISOR = 0xFF141E40, ORANGE = 0xFFFF7A1A;
+
+        public Astronaut() { super("doglover_astronaut", "Astronaut"); }
+
+        @Override
+        protected void define(Rig rig) {
+            rig.scale(1.0F).outline(0xFF1A1E26, 0.1F).occlusion(0.3F).flatLight(0.1F);
+            Paint suit = Paint.of(SUIT).noise(SUIT_DARK, 2.2F, 0.15F).grain(0.25F, 0.03F);
+
+            Shape helmet = Shapes.sphere(0, 28.2F, 0, 4.6F).paint(suit);
+            Shape visor = Shapes.ellipsoid(0, 28.0F, 2.8F, 3.4F, 2.6F, 2.1F).color(VISOR);
+            Shape ring = Shapes.torus(0, 0, 0, 3.3F, 0.55F).move(0, 23.9F, 0).color(GREY);
+            Shape antenna = Shapes.union(
+                    Shapes.capsule(3.4F, 30.6F, -1.2F, 4.1F, 34.2F, -1.2F, 0.2F).color(GREY),
+                    Shapes.sphere(4.15F, 34.6F, -1.2F, 0.5F).paint(Paint.of(0xFFFF3040).glow()));
+            rig.part(Bone.HEAD).pivot(0, 24, 0).shape(Shapes.union(helmet, visor, ring, antenna))
+                    .detail(1.2F).resolution(1.1F).decal(visorDecal());
+
+            Shape torso = Shapes.box(0, 18.0F, 0, 3.9F, 6.0F, 2.4F, 1.2F).paint(suit);
+            Shape panel = Shapes.box(0, 20.2F, 2.45F, 1.7F, 1.4F, 0.3F, 0.2F).color(GREY);
+            Shape lights = Shapes.union(
+                    Shapes.sphere(-0.9F, 20.5F, 2.8F, 0.32F).paint(Paint.of(0xFFFF3040).glow()),
+                    Shapes.sphere(0, 20.5F, 2.8F, 0.32F).paint(Paint.of(0xFF40FF70).glow()),
+                    Shapes.sphere(0.9F, 20.5F, 2.8F, 0.32F).paint(Paint.of(0xFF40B0FF).glow()));
+            Shape patch = Shapes.box(2.4F, 22.4F, 2.45F, 0.8F, 0.5F, 0.2F, 0.1F).color(ORANGE);
+            Shape pack = Shapes.box(0, 19.0F, -3.4F, 3.2F, 4.4F, 1.4F, 0.6F).paint(Paint.of(SUIT_DARK).grain(0.2F, 0.03F));
+            Shape belt = Shapes.box(0, 12.9F, 0, 4.0F, 0.5F, 2.5F, 0.3F).color(GREY);
+            rig.part(Bone.BODY).shape(Shapes.union(torso, panel, lights, patch, pack, belt)).detail(1.1F);
+
+            Part arm = rig.part(Bone.RIGHT_ARM).pivot(-5.0F, 22.0F, 0)
+                    .shape(Shapes.union(
+                            Shapes.capsule(-5.9F, 22.6F, 0, -6.1F, 14.4F, 0, 2.0F).paint(suit),
+                            Shapes.cylinder(-6.1F, 14.6F, 0, 2.05F, -6.1F, 13.9F, 0, 2.05F).color(ORANGE),
+                            Shapes.ellipsoid(-6.1F, 12.6F, 0.2F, 1.6F, 1.5F, 1.6F).color(GREY)))
+                    .detail(0.9F);
+            rig.part(Bone.LEFT_ARM).mirrorOf(arm);
+
+            Part leg = rig.part(Bone.RIGHT_LEG).pivot(-1.9F, 12.0F, 0)
+                    .shape(Shapes.union(
+                            Shapes.capsule(-2.0F, 11.6F, 0, -2.0F, 2.6F, 0, 2.05F).paint(suit),
+                            Shapes.ellipsoid(-2.0F, 1.2F, 0.6F, 2.15F, 1.2F, 2.7F).color(GREY)))
+                    .detail(0.9F).swing(0.5F, 30.0F);
+            rig.part(Bone.LEFT_LEG).mirrorOf(leg);
+        }
+
+        private static Decal visorDecal() {
+            Canvas cv = new Canvas(256, 192);
+            for (int side = -1; side <= 1; side += 2) {
+                float cx = 128 + side * 46;
+                cv.fill(Shape2D.ellipse(cx, 100, 22, 30), 0x6035E8FF);
+                cv.fill(Shape2D.ellipse(cx, 100, 12, 18), 0xFF9CF6FF);
+            }
+            cv.fill(Shape2D.ellipse(70, 40, 40, 12), 0xB0FFFFFF);          // glass reflection
+            cv.fill(Shape2D.circle(200, 150, 8), 0x90FFFFFF);
+            return Decal.front(cv, 0, 28.0F, 6.0F, 6.6F, 5.0F).depth(3.0F, 1.6F).maxAngle(65.0F).glow().flatLight(1.0F).occlusion(0.0F);
+        }
+    }
+
+    /** A big-eyed green frog with a wide smile, a pale belly and huge flat feet. */
+    public static final class Frog extends CharacterDesign {
+        static final int GREEN = 0xFF5DBB3F, GREEN_DARK = 0xFF3B8A2A, BELLY = 0xFFE4EEB0;
+
+        public Frog() { super("doglover_frog", "Frog"); }
+
+        @Override
+        protected void define(Rig rig) {
+            rig.scale(1.0F).outline(0xFF173A12, 0.11F).occlusion(0.3F).flatLight(0.1F);
+            Paint skin = Paint.of(GREEN).noise(GREEN_DARK, 2.2F, 0.22F).grain(0.25F, 0.04F);
+
+            Shape head = Shapes.ellipsoid(0, 27.4F, 0.3F, 4.6F, 3.2F, 4.0F).paint(skin);
+            Shape bulbs = Shapes.union(
+                    Shapes.sphere(-2.3F, 30.2F, 1.0F, 1.6F).paint(skin),
+                    Shapes.sphere(2.3F, 30.2F, 1.0F, 1.6F).paint(skin));
+            Shape whites = Shapes.union(
+                    Shapes.sphere(-2.3F, 30.5F, 1.9F, 1.15F).color(0xFFFFFFFF),
+                    Shapes.sphere(2.3F, 30.5F, 1.9F, 1.15F).color(0xFFFFFFFF));
+            Shape pupils = Shapes.union(
+                    Shapes.sphere(-2.3F, 30.6F, 2.85F, 0.55F).color(0xFF101010),
+                    Shapes.sphere(2.3F, 30.6F, 2.85F, 0.55F).color(0xFF101010));
+            Shape cheeks = Shapes.union(
+                    Shapes.ellipsoid(-3.2F, 26.4F, 3.0F, 0.8F, 0.5F, 0.4F).color(0xFFFF8FA8),
+                    Shapes.ellipsoid(3.2F, 26.4F, 3.0F, 0.8F, 0.5F, 0.4F).color(0xFFFF8FA8));
+            rig.part(Bone.HEAD).pivot(0, 24, 0)
+                    .shape(Shapes.union(Shapes.blend(0.8F, head, bulbs), whites, pupils, cheeks))
+                    .detail(1.25F).resolution(1.1F).decal(smile());
+
+            Shape torso = Shapes.ellipsoid(0, 18.4F, 0, 4.0F, 6.0F, 2.8F).paint(skin);
+            Shape belly = Shapes.ellipsoid(0, 18.0F, 1.6F, 3.0F, 4.6F, 1.4F).color(BELLY);
+            rig.part(Bone.BODY).shape(Shapes.blend(0.6F, torso, belly)).detail(1.0F);
+
+            Part arm = rig.part(Bone.RIGHT_ARM).pivot(-5.0F, 22.0F, 0)
+                    .shape(Shapes.union(
+                            Shapes.capsule(-5.2F, 22.0F, 0, -6.0F, 14.0F, 0.3F, 1.3F).paint(skin),
+                            Shapes.ellipsoid(-6.1F, 13.0F, 0.6F, 1.7F, 0.8F, 1.6F).paint(skin)))
+                    .detail(0.9F);
+            rig.part(Bone.LEFT_ARM).mirrorOf(arm);
+
+            Part leg = rig.part(Bone.RIGHT_LEG).pivot(-2.0F, 12.0F, 0)
+                    .shape(Shapes.union(
+                            Shapes.capsule(-2.2F, 11.8F, 0, -2.2F, 1.8F, 0, 1.7F).paint(skin),
+                            Shapes.ellipsoid(-2.3F, 0.6F, 1.5F, 2.4F, 0.6F, 3.2F).paint(skin)))
+                    .detail(0.9F).swing(0.6F, 34.0F);
+            rig.part(Bone.LEFT_LEG).mirrorOf(leg);
+        }
+
+        private static Decal smile() {
+            Canvas cv = new Canvas(256, 96);
+            cv.fill(Shape2D.ellipse(128, 40, 104, 34).subtract(Shape2D.ellipse(128, 26, 112, 32)), 0xFF173A12);
+            return Decal.front(cv, 0, 25.9F, 5.5F, 8.0F, 3.0F).depth(3.0F, 1.6F).maxAngle(75.0F).flatLight(1.0F).occlusion(0.0F);
+        }
+    }
+
+    /** A little green alien: big head, huge black eyes, glowing antennae and a silver suit with a glowing core. */
+    public static final class Alien extends CharacterDesign {
+        static final int SKIN = 0xFF8BE07A, SKIN_DARK = 0xFF55A84A, SUIT = 0xFFB8C0CC, SUIT_DARK = 0xFF6E7684, GLOW = 0xFFB8FF6A;
+
+        public Alien() { super("doglover_alien", "Alien"); }
+
+        @Override
+        protected void define(Rig rig) {
+            rig.scale(0.98F).outline(0xFF16301A, 0.11F).occlusion(0.3F).flatLight(0.1F);
+            Paint skin = Paint.of(SKIN).noise(SKIN_DARK, 2.4F, 0.18F).grain(0.2F, 0.03F);
+            Paint suit = Paint.of(SUIT).noise(0xFFE4E9F0, 1.6F, 0.2F).grain(0.15F, 0.03F);
+
+            Shape dome = Shapes.ellipsoid(0, 29.0F, 0, 4.2F, 4.2F, 3.8F).paint(skin);
+            Shape chin = Shapes.ellipsoid(0, 25.6F, 0.9F, 2.0F, 1.6F, 2.1F).paint(skin);
+            Shape antennae = Shapes.union(
+                    Shapes.capsule(-1.4F, 32.6F, -0.3F, -2.7F, 35.6F, -0.3F, 0.22F).paint(skin),
+                    Shapes.capsule(1.4F, 32.6F, -0.3F, 2.7F, 35.6F, -0.3F, 0.22F).paint(skin),
+                    Shapes.sphere(-2.8F, 36.0F, -0.3F, 0.6F).paint(Paint.of(GLOW).glow()),
+                    Shapes.sphere(2.8F, 36.0F, -0.3F, 0.6F).paint(Paint.of(GLOW).glow()));
+            rig.part(Bone.HEAD).pivot(0, 24, 0)
+                    .shape(Shapes.union(Shapes.blend(1.2F, dome, chin), antennae))
+                    .detail(1.25F).resolution(1.1F).decal(eyes());
+
+            Shape torso = Shapes.box(0, 18.0F, 0, 3.4F, 6.0F, 2.0F, 1.3F).paint(suit);
+            Shape collar = Shapes.torus(0, 0, 0, 1.8F, 0.45F).move(0, 24.0F, 0).color(SUIT_DARK);
+            Shape core = Shapes.sphere(0, 20.4F, 1.95F, 0.85F).paint(Paint.of(GLOW).glow());
+            Shape stripe = Shapes.box(0, 16.0F, 2.0F, 3.0F, 0.3F, 0.15F, 0.1F).color(SUIT_DARK);
+            rig.part(Bone.BODY).shape(Shapes.union(torso, collar, core, stripe)).detail(1.0F);
+
+            Part arm = rig.part(Bone.RIGHT_ARM).pivot(-4.6F, 22.0F, 0)
+                    .shape(Shapes.union(
+                            Shapes.capsule(-5.0F, 22.2F, 0, -5.7F, 14.4F, 0, 1.45F).paint(suit),
+                            Shapes.ellipsoid(-5.8F, 13.2F, 0.2F, 1.2F, 1.4F, 1.1F).paint(skin)))
+                    .detail(0.9F);
+            rig.part(Bone.LEFT_ARM).mirrorOf(arm);
+
+            Part leg = rig.part(Bone.RIGHT_LEG).pivot(-1.8F, 12.0F, 0)
+                    .shape(Shapes.union(
+                            Shapes.capsule(-1.8F, 11.8F, 0, -1.8F, 2.4F, 0, 1.6F).paint(suit),
+                            Shapes.ellipsoid(-1.8F, 1.0F, 0.6F, 1.7F, 1.0F, 2.3F).color(SUIT_DARK)))
+                    .detail(0.9F).swing(0.55F, 32.0F);
+            rig.part(Bone.LEFT_LEG).mirrorOf(leg);
+        }
+
+        private static Decal eyes() {
+            Canvas cv = new Canvas(256, 144);
+            for (int side = -1; side <= 1; side += 2) {
+                float cx = 128 + side * 58;
+                cv.fill(Shape2D.ellipse(cx, 64, 40, 26), 0xFF0A0A10);
+                cv.fill(Shape2D.ellipse(cx - side * 10, 50, 10, 6), 0xD0FFFFFF);
+                cv.fill(Shape2D.circle(cx + side * 12, 76, 4), 0x90FFFFFF);
+            }
+            cv.fill(Shape2D.ellipse(128, 132, 16, 3), 0xFF2E5A28);
+            return Decal.front(cv, 0, 27.6F, 5.5F, 7.2F, 4.0F).depth(3.0F, 1.6F).maxAngle(70.0F).flatLight(1.0F).occlusion(0.0F);
+        }
+    }
+}</script>
 <script type="text/plain" id="src37">
 // Doglover Client (new file, not part of Spectre): thicker ESP tracers.
 // Spectre's TracerEngine drew every tracer exactly 1 pixel wide, which is almost invisible on a large fullscreen
@@ -6236,15 +6529,17 @@ import net.spectre.client.module.setting.Setting;
 
 /**
  * Doglover: one module for everything you wear. It takes over the Knife and 3D Character modules (they leave the
- * module list and their settings show up here under "Section") and adds capes and pickaxe/axe/shovel/hoe skins.
+ * module list and their settings show up here under "Section") and adds capes and pickaxe/axe/shovel/hoe/sword skins.
  * Cosmetics are client-side: only you see them, and only on your own player and items.
  */
 public final class DogWardrobeModule extends ClientModule {
     public static volatile DogWardrobeModule active;
 
-    static final String[] CAPES = {"None", "Paw Print", "Bone", "Doglover", "Galaxy", "Sunset", "Tennis Ball", "Frost", "Royal"};
-    static final String[] SKINS = {"Default", "Bone", "Golden Paw", "Amethyst", "Ruby", "Frost", "Galaxy", "Candy"};
-    private static final String[] TOOLS = {"pickaxe", "axe", "shovel", "hoe"};
+    static final String[] CAPES = {"None", "Paw Print", "Bone", "Doglover", "Galaxy", "Sunset", "Tennis Ball", "Frost", "Royal",
+            "Lava", "Rainbow", "Matrix", "Pizza", "Camo", "Lightning", "Ocean", "Checkered", "Watermelon", "Neon"};
+    static final String[] SKINS = {"Default", "Bone", "Golden Paw", "Amethyst", "Ruby", "Frost", "Galaxy", "Candy",
+            "Lava", "Emerald", "Rainbow", "Toxic", "Obsidian", "Neon", "Pure Gold"};
+    private static final String[] TOOLS = {"pickaxe", "axe", "shovel", "hoe", "sword"};
     private static final Identifier[][] MODELS = new Identifier[TOOLS.length][SKINS.length];
     private static final ClientAsset.Texture[] CAPE_TEXTURES = new ClientAsset.Texture[CAPES.length];
 
@@ -6275,7 +6570,7 @@ public final class DogWardrobeModule extends ClientModule {
         knifeOn.onChange(this::apply);
         cape = addSetting("wardrobe-cape", new ModeSetting("Cape", "Paw Print", CAPES));
         cape.visibleWhen(() -> section.is("Cape"));
-        String[] names = {"Pickaxe", "Axe", "Shovel", "Hoe"};
+        String[] names = {"Pickaxe", "Axe", "Shovel", "Hoe", "Sword"};
         for (int t = 0; t < TOOLS.length; t++) {
             tools[t] = addSetting("wardrobe-" + TOOLS[t], new ModeSetting(names[t], "Default", SKINS));
             tools[t].visibleWhen(() -> section.is("Tools"));
@@ -6392,7 +6687,7 @@ public final class DogWardrobeModule extends ClientModule {
 
     @SuppressWarnings("unchecked")
     private static TagKey<Item>[] tagList() {
-        return new TagKey[]{ItemTags.PICKAXES, ItemTags.AXES, ItemTags.SHOVELS, ItemTags.HOES};
+        return new TagKey[]{ItemTags.PICKAXES, ItemTags.AXES, ItemTags.SHOVELS, ItemTags.HOES, ItemTags.SWORDS};
     }
 
     /** Your skin with the chosen cape (also used on an elytra), or the original skin. */
@@ -6497,6 +6792,14 @@ def shape(tool):
     g = {}
     for x in range(1, 10):                       # diagonal handle, bottom-left to top-right
         g[(x, 15 - x)] = 'H'
+    if tool == 'sword':                          # pommel, grip, cross guard and a two-pixel blade
+        g = {(1, 14): 'J', (2, 13): 'H', (3, 12): 'H', (4, 11): 'H'}
+        for q in ((3, 8), (4, 9), (5, 10), (6, 11), (7, 12)): g[q] = 'J'
+        for x in range(6, 14):
+            g[(x, 15 - x)] = 'M'
+            if x < 13: g[(x, 14 - x)] = 'M'
+        g[(14, 1)] = 'M'
+        return g
     top = {'pickaxe': 9, 'axe': 9, 'shovel': 8, 'hoe': 9}[tool]
     for x in range(top + 1, 10): g.pop((x, 15 - x), None)
     g[(top, 15 - top)] = 'J'
@@ -6534,7 +6837,20 @@ SKINS = {
     'frost':      dict(head='#9EE6FF', light='#FFFFFF', dark='#3F94C2', handle='#DDEFF7', hdark='#8FB0C2', joint='#FFFFFF'),
     'galaxy':     dict(head='#2E1D58', light='#8F7BFF', dark='#120A26', handle='#1A1033', hdark='#0B0618', joint='#FF7FB0', stars=True),
     'candy':      dict(head='#FF7FB0', light='#FFD1E3', dark='#B8386E', handle='#FFFFFF', hdark='#E8344E', joint='#7FE0C8', stripes=True),
+    'lava':       dict(head='#7A1408', light='#FFB020', dark='#3A0804', handle='#2A2220', hdark='#120E0C', joint='#FF6A00', lava=True),
+    'emerald':    dict(head='#2FD27A', light='#B8FFD6', dark='#0E7A40', handle='#5A3A22', hdark='#33200F', joint='#FFE27A'),
+    'rainbow':    dict(head='#FF0000', light='#FFFFFF', dark='#444444', handle='#FFFFFF', hdark='#9A9AB0', joint='#FFE27A', rainbow=True),
+    'toxic':      dict(head='#9CFF2E', light='#E8FFB0', dark='#3E8A00', handle='#1C1C1C', hdark='#0A0A0A', joint='#FFE600', drip=True),
+    'obsidian':   dict(head='#2A1840', light='#9B6BFF', dark='#0C0614', handle='#1A1424', hdark='#08050C', joint='#C77DFF'),
+    'neon':       dict(head='#21F0FF', light='#E0FFFF', dark='#0A8CA0', handle='#FF2BD6', hdark='#8A0A72', joint='#FFFFFF'),
+    'pure_gold':  dict(head='#FFD23A', light='#FFF6C2', dark='#B07D00', handle='#FFD23A', hdark='#8A6200', joint='#FF4F7A'),
 }
+
+
+def hue(h):
+    import colorsys
+    r, g, b = colorsys.hsv_to_rgb(h % 1.0, 0.85, 1.0)
+    return (int(r * 255), int(g * 255), int(b * 255), 255)
 
 
 def tool_png(tool, skin):
@@ -6552,6 +6868,11 @@ def tool_png(tool, skin):
             if (x - 1, y - 1) not in g or (x, y - 1) not in g: c = p['light']
             elif (x + 1, y + 1) not in g or (x, y + 1) not in g: c = p['dark']
             if p.get('stars') and rnd.random() < 0.18: c = hexc(rnd.choice(['#FFFFFF', '#FFC8F0', '#BFE3FF']))
+            if p.get('rainbow'): c = mul(hue((x - y) / 14.0), 1.15 if c == p['light'] else 0.7 if c == p['dark'] else 1.0)
+            if p.get('lava') and c == p['head'] and rnd.random() < 0.45: c = hexc(rnd.choice(['#FF6A00', '#FF9A1A', '#FFD040']))
+            if p.get('drip') and c == p['head'] and rnd.random() < 0.2: c = hexc('#E8FF6A')
+        if k == 'H' and p.get('rainbow'):
+            c = hexc('#FFFFFF') if (x % 2) else hexc('#E0E0F0')
         px[x, y] = c
     if 'paw' in p:                                 # tiny paw on the head
         heads = sorted([q for q, k in g.items() if k == 'M'], key=lambda q: (q[0] - 10) ** 2 + (q[1] - 4) ** 2)
@@ -6626,15 +6947,71 @@ def cape_png(name):
             for x in range(10): px[fx + x, fy + 15] = hexc('#F5C542')
             stamp(px, PAW, fx + 3 if not m else fx + 2, fy + 5, hexc('#F5C542'))
         faces(trim)
+    elif name == 'lava':
+        def lava(x, y):
+            v = math.sin(x * 0.9 + y * 0.35) + math.sin(y * 0.8 - x * 0.4) + rnd.random() * 0.8
+            return hexc('#FFD040') if v > 1.6 else hexc('#FF6A00') if v > 0.8 else hexc('#B32200') if v > -0.2 else hexc('#3A0804')
+        fill(lava)
+    elif name == 'rainbow':
+        fill(lambda x, y: hue((y % 17) / 16.0 * 0.85))
+        faces(lambda fx, fy, m: stamp(px, PAW, fx + 2 + (1 if m else 0), fy + 6, hexc('#FFFFFF')))
+    elif name == 'matrix':
+        fill(lambda x, y: hexc('#020A04'))
+        for x in range(64):
+            head = rnd.randrange(32); ln = rnd.randrange(4, 12)
+            for k in range(ln):
+                y = (head - k) % 32
+                px[x, y] = hexc('#D8FFD8') if k == 0 else lerp(hexc('#22FF55'), hexc('#06400F'), k / ln)
+    elif name == 'pizza':
+        fill(lambda x, y: hexc('#F4C04A') if (y % 17) > 2 else hexc('#B86A1E'))
+        for _ in range(34):
+            cx, cy = rnd.randrange(64), rnd.randrange(32)
+            for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+                if (cy % 17) > 2 and 0 <= cx + dx < 64 and 0 <= cy + dy < 32: px[cx + dx, cy + dy] = hexc('#C0262A' if (dx + dy) % 2 == 0 else '#9C1A1E')
+        for _ in range(40): px[rnd.randrange(64), rnd.randrange(32)] = hexc('#2E7A2A')
+    elif name == 'camo':
+        cols = [hexc('#4B5A2A'), hexc('#6E7B3A'), hexc('#3A2E1E'), hexc('#8A8A5A')]
+        seeds = [(rnd.uniform(0, 64), rnd.uniform(0, 32), rnd.choice(cols)) for _ in range(46)]
+        fill(lambda x, y: min(seeds, key=lambda s: (s[0] - x) ** 2 + ((s[1] - y) * 1.4) ** 2)[2])
+    elif name == 'lightning':
+        fill(lambda x, y: lerp(hexc('#141432'), hexc('#2A2A6A'), (y % 17) / 16))
+        bolt = ["...XX", "..XX.", ".XX..", "XXXXX", "..XX.", ".XX..", "XX...", "X...."]
+        faces(lambda fx, fy, m: [stamp(px, bolt, fx + 3, fy + 4, hexc('#FFE600')),
+                                 stamp(px, ["X"], fx + 1, fy + 2, hexc('#FFFFFF')), stamp(px, ["X"], fx + 8, fy + 13, hexc('#FFFFFF'))])
+    elif name == 'ocean':
+        def wave(x, y):
+            t = (y % 17) / 16 + 0.08 * math.sin(x * 0.8)
+            c = lerp(hexc('#7FE8FF'), hexc('#0A3A8A'), max(0, min(1, t)))
+            return hexc('#FFFFFF') if abs(((y % 17) - 4 - 1.5 * math.sin(x * 0.9))) < 0.5 else c
+        fill(wave)
+    elif name == 'checkered':
+        fill(lambda x, y: hexc('#F2F2F2') if ((x // 2) + (y // 2)) % 2 else hexc('#151515'))
+    elif name == 'watermelon':
+        def melon(x, y):
+            r = y % 17
+            if r >= 14: return hexc('#2E9A3A')
+            if r == 13: return hexc('#C8F2B0')
+            return hexc('#FF4F6A')
+        fill(melon)
+        for _ in range(30):
+            x, y = rnd.randrange(64), rnd.randrange(32)
+            if y % 17 < 12: px[x, y] = hexc('#1A1010')
+    elif name == 'neon':
+        fill(lambda x, y: hexc('#0A0614'))
+        for y in range(32):
+            for x in range(64):
+                if x % 4 == 0: px[x, y] = hexc('#FF2BD6')
+                if (y % 17) % 4 == 0: px[x, y] = hexc('#21F0FF')
     return img
 
 
 def main():
-    tools = ['pickaxe', 'axe', 'shovel', 'hoe']
-    capes = ['paw_print', 'bone', 'doglover', 'galaxy', 'sunset', 'tennis_ball', 'frost', 'royal']
+    tools = ['pickaxe', 'axe', 'shovel', 'hoe', 'sword']
+    capes = ['paw_print', 'bone', 'doglover', 'galaxy', 'sunset', 'tennis_ball', 'frost', 'royal',
+             'lava', 'rainbow', 'matrix', 'pizza', 'camo', 'lightning', 'ocean', 'checkered', 'watermelon', 'neon']
     for d in ('textures/item', 'textures/entity/dog_cape', 'models/item', 'items'):
         os.makedirs(os.path.join(OUT, d), exist_ok=True)
-    sheet = Image.new('RGBA', (16 * 8 * 4, 16 * 4 * 4 + 32 * 4 * 2 + 8), (40, 40, 48, 255))
+    sheet = Image.new('RGBA', (64 * len(SKINS), 64 * len(tools) + 8 + 64 * ((len(capes) + 3) // 4)), (40, 40, 48, 255))
     for ti, t in enumerate(tools):
         for si, s in enumerate(SKINS):
             n = 'dog_%s_%s' % (t, s); im = tool_png(t, s)
@@ -6646,7 +7023,7 @@ def main():
             sheet.alpha_composite(im.resize((64, 64), Image.NEAREST), (si * 64, ti * 64))
     for ci, c in enumerate(capes):
         im = cape_png(c); im.save(os.path.join(OUT, 'textures/entity/dog_cape', c + '.png'))
-        sheet.alpha_composite(im.resize((128, 64), Image.NEAREST), ((ci % 4) * 128, 256 + 8 + (ci // 4) * 64))
+        sheet.alpha_composite(im.resize((128, 64), Image.NEAREST), ((ci % 4) * 128, 64 * len(tools) + 8 + (ci // 4) * 64))
     if len(sys.argv) > 1: sheet.save(sys.argv[1])
     print('wrote', len(tools) * len(SKINS), 'tool skins and', len(capes), 'capes')
 
@@ -7831,7 +8208,7 @@ if __name__ == "__main__":
     "Misc": ["Spawner Drop", "Spawner Notifier", "Spawner Nametags", "Spawner Protect", "Auto Eat", "Auto Reconnect", "Auto Relog", "Auto Replenish", "Chat Macro", "Spam", "Name Protect", "Staff List", "Anti Vanish", "Anti Trap", "Friend Guard", "Player Detection", "Weather Notifier", "Low Health Warning", "Fast XP", "Speed Mine", "Legit Auto Tool", "Skin Change", "Media Player", "Hotkeys", "Performance"]
   };
   var NEW = { "Spawner Drop": 1, "Anti Vanish": 1 };
-  var INFO = {"Aim Assist": {"s": "Gently pulls your aim toward the nearest target.", "b": ["Only moves your aim while a target is inside the FOV circle and range you set.", "Choose the body part to aim at and which weapons turn it on: sword, axe, mace, spear or trident."], "set": ["Target Mode", "Range", "FOV", "Speed", "Aim Part", "Through Walls", "Sword", "Axe", "Mace", "Spear/Trident", "Everything"]}, "Kill Aura": {"s": "Attacks nearby targets without moving your camera.", "b": ["Pick whether it hits players, hostile mobs or both, and skip your friends.", "Wait Charge holds each hit until your weapon is fully charged."], "set": ["Vehicle Range", "Players", "Hostiles", "Skip Friends", "Wait Charge"]}, "Triggerbot": {"s": "Hits whatever is under your crosshair as soon as your swing is charged.", "b": ["You still aim; it only clicks, with a reaction delay and jitter so it looks human.", "Filter by players, hostiles, passives or invisible mobs, and by the weapon you hold."], "set": ["Reaction", "Jitter", "Crits", "Hold Attack", "Skip Shielding", "Players", "Hostiles", "Passives", "Invisible", "Skip Friends", "Any Item", "Swords", "Axes", "Mace"]}, "Auto Clicker": {"s": "Clicks left and/or right for you at a random, human-looking speed.", "b": ["Set a minimum and maximum CPS for each mouse button.", "Only While Held clicks while you hold the button; Break Blocks lets left-click still mine."], "set": ["Left", "Left Min CPS", "Left Max CPS", "Right", "Right Min CPS", "Right Max CPS", "Randomization", "Only While Held", "Break Blocks"]}, "Crystal Aura": {"s": "Places and breaks end crystals around your target for the most damage.", "b": ["Picks the spot that hurts them most and you least (Min Damage and Max Self Damage).", "Set place and break delays and ranges, face-place, and skip your friends."], "set": ["Require Hold", "Hold Key", "Break Delay", "Place Delay", "Break Range", "Place Range", "Target Range", "Min Damage", "Max Self Damage", "Face Place", "Skip Friends", "Ignore Terrain", "Damage Mode", "Min Place Ratio", "Min Explode", "Max Explode", "Min Explode Ratio", "Force Pop", "Anti Self Pop", "Anti Friend Pop", "Max Friend Place", "Max Friend Explode", "Min Friend Ratio", "Slow Damage", "Slow Place Delay", "Auto Obsidian", "Obsidian Delay", "Jitter", "Switch Back", "AC Profile"]}, "Crystal Optimizer": {"s": "Makes crystals disappear the moment your hit breaks them.", "b": ["Removes the crystal on your side right away instead of waiting for the server, so the next one goes down faster.", "Nothing to set up: just switch it on."], "set": []}, "Crystal Macro": {"s": "Breaks and places crystals for you while you hold right-click.", "b": ["Set the break and place delays and the break range.", "Auto Obsidian puts obsidian down first if there is none; Switch Back returns you to your old slot."], "set": ["Break Delay", "Place Delay", "Break Range", "Auto Obsidian", "Obsidian Delay", "Jitter", "Switch Back", "AC Profile"]}, "Anchor Macro": {"s": "Places, charges and blows up respawn anchors with one right-click.", "b": ["Choose single or double anchor and the delay between each step.", "Safe Anchor and Guard Slot put a block between you and the blast."], "set": ["Mode", "Safety Slot", "Switch Delay", "Charge Delay", "Explode Delay", "Cycle Delay", "Place Delay", "Double Anchor", "Safe Anchor", "Guard Slot", "If Unguarded", "Switch Back", "Switch Back Delay", "Jitter"]}, "Shield Breaker": {"s": "Swaps to an axe and hits when your target is blocking with a shield.", "b": ["Breaks their shield, then Switch Back takes you back to your weapon.", "Set the hit delay and add jitter so the timing looks natural."], "set": ["Hit Delay", "Switch Back", "Back Delay", "Jitter", "From Weapons Only", "Hold Attack", "Skip Friends"]}, "Mace": {"s": "Swaps to your mace for smash hits while you fall.", "b": ["Auto Swap pulls the mace out once you have fallen far enough (Min Fall).", "Smash Assist helps land the hit; choose which targets count and skip friends."], "set": ["Auto Swap", "Prefer", "From Weapons Only", "Swap Back", "Back Delay", "Smash Assist", "Smash Mode", "Min Fall", "Players", "Hostiles", "Passives", "Invisible", "Skip Friends"]}, "W-Tap Recode": {"s": "Taps your movement keys right after a hit for extra knockback.", "b": ["Resets your sprint between hits, like W-tapping by hand.", "Set the mode, how long the tap lasts, the delay, and ground-only."], "set": ["Mode", "Duration", "Delay", "Only Ground"]}, "Spear Swap": {"s": "Swaps to your Lunge spear, lunges and swaps back with one key.", "b": ["Bind a Lunge Key and it does the whole swap for you.", "Set a cooldown and how fast it switches back."], "set": ["Lunge Key", "Cooldown", "Switch Back", "Back Delay", "Jitter"]}, "Trident Boost": {"s": "Launches you further when you use a riptide trident.", "b": ["Set how big the boost is.", "Out Of Water lets riptide work outside water and rain."], "set": ["Boost", "Out Of Water"]}, "Trident Util": {"s": "Use tridents out of water and charge them faster.", "b": ["Charge Scale shortens the charge-up time.", "No Water lets riptide work on dry land."], "set": ["Charge Scale", "No Water"]}, "Riptide": {"s": "Uses your riptide trident for you while you hold right-click.", "b": ["Hold right-click and it keeps launching you.", "Nothing to set up."], "set": []}, "Auto Inv Totem": {"s": "Puts a new totem in your offhand right after one pops.", "b": ["Grabs it from your inventory or swaps it in from your hotbar.", "Set reaction and swap delays so it moves like a real player."], "set": ["Mode", "Hotbar Refill", "Hotbar Slot", "Reaction Delay", "Swap Delay", "Close Delay", "Switch Back Delay", "Jitter"]}, "Hover Totem": {"s": "Moves the totem your mouse is over into your offhand.", "b": ["Open your inventory and hover a totem; it gets swapped in.", "Hotbar Refill can fill a hotbar slot you pick, too."], "set": ["Hotbar Refill", "Hotbar Slot"]}, "Elytra Swap": {"s": "Swaps between your chestplate and elytra with one key.", "b": ["Press the key in mid-air to put your elytra on.", "Swap Back on Landing puts your chestplate back on when you land."], "set": ["Key", "Swap Back on Landing", "Landing Delay"]}, "Fly": {"s": "Lets you fly like in creative mode.", "b": ["Choose a mode and set your flying and vertical speed.", "Anti Kick dips you down now and then so servers are less likely to kick you."], "set": ["Mode", "Speed", "Vertical Speed Match", "No Sneak", "Anti Kick Mode", "Anti Kick Delay", "Anti Kick Off Time"]}, "Elytra Fly": {"s": "Gives you full control of your elytra.", "b": ["Fly any direction at the speed you set, hover in place, and take off automatically.", "No Crash looks ahead and stops you flying into walls."], "set": ["Mode", "Auto Take Off", "Fall Multiplier", "Horizontal Speed", "Vertical Speed", "Acceleration", "Acceleration Step", "Acceleration Start", "Stop In Water", "No Unloaded Chunks", "Auto Hover", "No Crash", "Crash Look Ahead", "Insta Drop", "Pitch40 Lower Bounds", "Pitch40 Upper Bounds", "Pitch40 Rotate Speed Up", "Pitch40 Rotate Speed Down", "Auto Jump", "Yaw Lock", "Yaw", "Pitch Lock", "Pitch", "Restart", "Restart Delay", "Sprint Constantly", "Manual Takeoff", "Elytra Replace", "Replace Durability", "Chest Swap", "Replenish Fireworks", "Replenish Slot", "Auto Pilot", "Use Fireworks", "Firework Delay", "Minimum Height"]}, "Speed": {"s": "Makes you move faster on the ground.", "b": ["Pick a mode, such as Vanilla or Strafe, and a speed limit.", "Choose whether it works in water, while sneaking or only on the ground."], "set": ["Mode", "Vanilla Speed", "Strafe Speed", "Speed Limit", "Timer", "In Liquids", "When Sneaking", "Only On Ground"]}, "Entity Speed": {"s": "Makes horses, boats and other rides go faster.", "b": ["Set the horizontal speed.", "Choose whether it works only on the ground or in water too."], "set": ["Horizontal Speed", "Only On Ground", "In Water"]}, "Sprint": {"s": "Keeps you sprinting so you never double-tap W.", "b": ["Keep Sprint stops hits from slowing you down.", "Choose whether to stop sprinting when you hit or swim."], "set": ["Sprint Mode", "Keep Sprint", "Unsprint On Hit", "Unsprint In Water", "Sprint While Stationary"]}, "Sneak": {"s": "Sneaks for you.", "b": ["Pick when it sneaks with the Mode setting.", "Handy for bridging without holding Shift."], "set": ["Mode"]}, "Spider": {"s": "Climb straight up walls like a spider.", "b": ["Walk into a wall to climb it.", "Set how fast you climb."], "set": ["Climb Speed"]}, "Jesus": {"s": "Walk on water, lava and powder snow.", "b": ["Separate modes for water and lava.", "Dip under when you sneak, fall or are on fire, if you want."], "set": ["Powder Snow", "NCP Bypass", "Slow Down", "Water Mode", "Dip If Burning", "Water Dip On Sneak", "Water Dip On Fall", "Water Dip Fall Height", "Lava Mode", "Dip If Resistant", "Lava Dip On Sneak", "Lava Dip On Fall", "Lava Dip Fall Height"]}, "Air Stuck": {"s": "Freezes you in place, even in mid-air.", "b": ["You stay put until you switch it off.", "Nothing to set up."], "set": []}, "Boat Fly": {"s": "Turns your boat, or anything you ride, into a plane.", "b": ["Set the flying, climbing and falling speeds.", "Anti Fly Kick helps keep you from being kicked."], "set": ["Speed", "Vertical Speed", "Fall Speed", "Anti Fly Kick", "Delay", "Cancel Server Packets"]}, "Boat Noclip": {"s": "Fly your boat straight through blocks and mobs.", "b": ["Separate speeds for open air and inside blocks.", "Uses the same controls as Boat Fly."], "set": ["Speed", "Speed Inside Blocks", "Vertical Speed", "Fall Speed", "Anti Fly Kick", "Delay"]}, "Click TP": {"s": "Teleports you to the block you click.", "b": ["Look at a block and click to go there.", "Nothing to set up."], "set": []}, "Auto Walk": {"s": "Walks forward for you.", "b": ["Can stop when you press a key or your height changes.", "No Unloaded Chunks stops you walking into chunks that haven't loaded."], "set": ["Simple Direction", "Disable On Input", "Disable On Y Change", "No Unloaded Chunks"]}, "Auto Jump": {"s": "Jumps for you.", "b": ["Choose when it jumps (Jump If) and how high."], "set": ["Mode", "Jump If", "Velocity Height"]}, "No Jump Delay": {"s": "Removes the short wait between jumps.", "b": ["Hold space to bunny-hop with no pause.", "Add a small cooldown and variance to keep it natural."], "set": ["Cooldown", "Variance"]}, "Freecam": {"s": "Fly your camera away from your body.", "b": ["Look around corners while your player stays where it is.", "Set the speed and smoothness, and whether your body keeps walking."], "set": ["Speed", "Vertical", "Smooth", "Body", "Hands", "Keys Move Body", "Keep Walking", "Scroll Speed", "Chunks"]}, "Freelook": {"s": "Turn your camera without turning your player.", "b": ["Look behind you while you keep walking forward.", "Choose the mode and the camera sensitivity."], "set": ["Mode", "Toggle Perspective", "Camera Sensitivity", "Arrows Control Opposite", "Arrow Speed"]}, "Entity Control": {"s": "Ride and steer horses, pigs, striders and more without a saddle.", "b": ["Pick which rides it works on, including boats, camels and happy ghasts.", "Set the max jump and lock your view direction."], "set": ["Boats", "Horses", "Camels", "Pigs", "Striders", "Nautiluses", "Happy Ghasts", "Spoof Saddle", "Max Jump", "Lock Yaw", "Cancel Server Packets"]}, "Donut No Fall": {"s": "Takes away fall damage on DonutSMP.", "b": ["Made for DonutSMP.", "Nothing to set up."], "set": []}, "ESP": {"s": "Shows players and mobs through walls.", "b": ["Outlines or boxes players, hostile mobs and passive mobs, each in its own colour.", "Add tracer lines, make them thicker with Tracer Width, and highlight friends."], "set": ["Players", "Hostile Mobs", "Passive Mobs", "Ignore Self", "Box", "Tracers", "Custom Tracer Color", "Tracer Color", "Shape", "Range", "Max Entities", "Player Color", "Highlight Friends", "Friend Color", "Hostile Color", "Passive Color", "Fill Alpha", "Line Width"]}, "Block ESP": {"s": "Highlights the blocks you pick, even through walls.", "b": ["Touching blocks merge into one clean shape.", "Add tracers to find them faster."], "set": ["Tracers"]}, "Storage ESP": {"s": "Highlights chests, shulkers, spawners and other storage.", "b": ["Each type gets its own colour, so you can tell a chest from a barrel at a glance.", "Add tracers that lead you to them."], "set": ["Tracers"]}, "Item ESP": {"s": "Highlights dropped items on the ground.", "b": ["Outlines the item models and can draw tracers to them.", "Set how far away it looks."], "set": ["Range", "Outline", "Tracers"]}, "Hole ESP": {"s": "Shows holes, tunnels and staircases dug into the ground.", "b": ["Spots hand-dug holes, tunnels and stairs, which often lead to bases.", "Set how big a hole or tunnel has to be to show."], "set": ["Detection", "Scan Radius", "Chunks/Tick", "Scan Budget ms", "Only Air Blocks", "Min Y Offset", "Max Y Offset", "Min Hole Depth", "Min Tunnel Length", "Min Tunnel Height", "Max Tunnel Height", "Min Stair Length", "Min Stair Height", "Max Stair Height", "Fill", "Outline", "Line Width", "1x1 Line", "1x1 Fill", "3x1 Line", "3x1 Fill", "Tunnel Line", "Tunnel Fill", "Stair Line", "Stair Fill"]}, "Light Debug": {"s": "Highlights artificial light underground.", "b": ["Torches and lamps deep underground usually mean a player has been there.", "Set the radius, minimum light level and colour."], "set": ["Render Radius", "Min Light", "Denoise", "Color"]}, "Target ESP": {"s": "Draws a spinning mark on the player you are fighting.", "b": ["Choose the style, colours, size and speed.", "Flashes when you land a hit."], "set": ["Style", "Color", "Main Color", "Second Color", "Hit Color", "Scale", "Tempo", "Opacity", "Memory", "Crosshair Pick", "Players Only", "Hit Flash", "Through Walls"]}, "Glow ESP": {"s": "Gives players, mobs, items and crystals a soft glow through walls.", "b": ["Pick colours for players, friends, mobs, items and crystals.", "Add an aura, fill, sheen or a breathing glow."], "set": ["Players", "Passives", "Items", "Crystals", "Mark Target", "Color", "Player Color", "Friend Color", "Passive Color", "Item Color", "Crystal Color", "Target Color", "Stroke", "Aura", "Aura Reach", "Fill", "Sheen", "Sheen Color", "Breathe", "Distance", "Limit"]}, "Tracers": {"s": "Draws lines from you to players and mobs.", "b": ["Pick which kinds of entity get a line, and skip friends.", "Targets off-screen show as arrows at the edge of your screen."], "set": ["Players", "Animals", "Water Animals", "Monsters", "Ambient", "Misc", "Ignore Self", "Ignore Friends", "Show Invisible", "Style", "Target", "Stem", "Max Distance", "Distance Offscreen", "Size Offscreen", "Blink Offscreen", "Blink Offscreen Speed", "Distance Colors", "Show Friend Colors", "Team Colors", "Friend Color", "Players Color", "Animals Color", "Water Animals Color", "Monsters Color", "Ambient Color", "Misc Color"]}, "Nametags": {"s": "Bigger nametags with health, ping, armour and held items.", "b": ["See a player's gear and health at a glance.", "Set the range, size and background; can tag dropped items too."], "set": ["Ping", "Held Items", "Armor", "Durability", "Health", "Hide Vanilla", "Dropped Items", "Range", "Max Tags", "Scale", "Min Scale", "Background Alpha"]}, "Xray": {"s": "Hides everything except the blocks you pick, so ores stand out.", "b": ["Choose the block list, or fade the rest instead of hiding it.", "Exposed Only shows only ores touching air. Works with Sodium."], "set": ["Blocks", "Opacity", "Exposed Only"]}, "Fullbright": {"s": "Makes dark places fully bright.", "b": ["No torches or night vision needed.", "Set the brightness with Gamma."], "set": ["Gamma"]}, "Zoom": {"s": "Hold a key to zoom in.", "b": ["Scroll to zoom further.", "Smooth zoom, and lower mouse sensitivity while zoomed."], "set": ["Zoom", "Smoothness", "Scroll", "Lower Sensitivity", "Cinematic Camera"]}, "Time Changer": {"s": "Sets the time of day you see.", "b": ["Keep it day forever, or always night.", "Only changes your screen."], "set": ["Time"]}, "Doglover Sky": {"s": "Custom skies with nebulae, auroras and shooting stars.", "b": ["Pick a palette like Galaxy, and switch on satellites or UFO sightings.", "Choose your own night, sunset and aurora colours."], "set": ["Sky palette", "Sky style", "Satellites", "UFO sightings", "Sky object density", "Ghost moon", "Glow sun", "Sun corona", "Ghost moon glow", "Always night sky", "Night Sky Color", "Sunset Color", "Aurora Color", "Aurora Top Color", "Gradient Sky", "Keep In Rain", "Sun & Moon Glow", "Stars", "Star Brightness", "Milky Way", "Milky Way Brightness", "Shooting Stars", "Aurora", "Aurora Brightness", "Aurora Speed", "Cloud Colors", "End Sky", "Nether Colors"]}, "Motion Blur": {"s": "Adds motion blur when you turn.", "b": ["Set how strong it is."], "set": ["Strength"]}, "Color Grading": {"s": "Adds colour, contrast and a vignette to the world.", "b": ["Adjust vibrance, contrast, brightness and warmth.", "Add a vignette to darken the screen edges."], "set": ["Vibrance", "Contrast", "Brightness", "Warmth", "Vignette"]}, "Custom Crosshair": {"s": "Draws a crosshair in your own style.", "b": ["Pick the style, size, gap, thickness and colour.", "Can change colour when you aim at a target."], "set": ["Style", "Size", "Gap", "Thickness", "Center Dot", "Outline", "Color", "Custom Color", "Target Tint", "Target Color", "Dynamic Gap", "Spread"]}, "Custom FOV": {"s": "Sets your field of view beyond the normal slider.", "b": ["Set any FOV you like."], "set": ["FOV"]}, "Custom Glint": {"s": "Recolours the enchantment glint.", "b": ["Separate colours for items and armour.", "Change the glint speed and pattern size."], "set": ["Color", "Item Color", "Separate Armor", "Armor Color", "Intensity", "Speed", "Pattern Size"]}, "Hit Particles": {"s": "Spawns particles where your hits land.", "b": ["Pick the particle type, amount and colour.", "Only Crits shows them only on critical hits."], "set": ["Type", "Amount", "Spread", "Origin", "Only Crits", "Targets", "Color", "Custom Color", "Dust Size"]}, "Jump Circles": {"s": "Draws a fading Doglover ring where you jump.", "b": ["Set the colour, size and how long it lasts.", "Can show rings for other players too."], "set": ["Color", "Custom Color", "Size", "Duration", "Logo", "Others"]}, "Trajectories": {"s": "Shows where arrows, tridents, pearls and potions will land.", "b": ["Draws the flight path before you shoot or throw.", "Can show other players' shots too."], "set": ["Aim Preview", "Ghost Arc", "In Flight", "Others' Shots", "Range", "Bows & Crossbows", "Tridents", "Throwables", "Ender Pearls", "Path", "Flow", "Color", "Path Color", "Thickness", "Halo", "Through Walls", "Marker", "Marker Scale", "Target Box", "Hit Color", "Flight Time"]}, "Pearl Trajectory": {"s": "Shows where your ender pearl will land.", "b": ["Predicts the landing spot before you throw, and traces pearls in flight.", "Can show other players' pearls too."], "set": ["Predict", "Trail", "Others' Pearls", "Landing", "Landing Info", "Glow", "Gradient", "Color", "End Color", "Hit Color", "Line Width"]}, "Dog Pack": {"s": "Dog textures you switch on part by part.", "b": ["Paw hearts, a bone hunger bar, tennis balls, a dog totem, an optional paw crosshair and more.", "Every part has its own switch, so you only change what you want."], "set": []}, "Paw Trail": {"s": "Leaves fading paw prints where you walk.", "b": ["Set the colour, size and how long they last.", "Can show paw prints for other players too."], "set": ["Color", "Duration", "Size", "Others"]}, "Dog Sight": {"s": "Low graphics for the most FPS, plus an optional PvP pack.", "b": ["Fast leaves, no clouds, fewer particles, no smooth lighting and no shadows.", "Switch on the PvP Pack for cleaner textures in fights."], "set": ["PvP Pack", "Max Render Distance", "Minimal Particles", "No Clouds", "Fast Leaves", "No Smooth Lighting", "No Entity Shadows", "No Mipmaps", "No Vignette"]}, "Dog Wardrobe": {"s": "Your 3D character, knife, cape and tool skins in one place.", "b": ["Pick a 3D character such as Dog, Husky or Pug.", "Only you see them."], "set": ["3D Character", "Knife", "Cape"]}, "Hand Aura": {"s": "Adds a glowing outline to your hand and the item you hold.", "b": ["Pick the outline and glow colours, rim and sheen.", "Breathe makes the glow slowly pulse."], "set": ["Color", "Glow Color", "Aura", "Reach", "Rim", "Sheen", "Sheen Color", "Breathe"]}, "Swing Animation": {"s": "Changes how your first-person swing looks.", "b": ["Choose the style, tempo and intensity.", "Can apply to your offhand, or only in combat."], "set": ["Style", "Tempo", "Intensity", "Offhand Too", "Combat Only"]}, "Slow Swing": {"s": "Slows down your hand swing animation.", "b": ["Set the speed."], "set": ["Speed"]}, "Block Overlay": {"s": "A smooth, animated outline on the block you look at.", "b": ["Choose the style, colours, glow and fill.", "Can show your mining progress on the block."], "set": ["Style", "Color Mode", "Color", "Second Color", "Flow", "Fill Opacity", "Width", "Glow", "Smooth", "Smooth Speed", "Mining Progress", "Face Only", "See Through"]}, "No Render": {"s": "Hides overlays and effects that get in your way.", "b": ["Turn off fire, the totem animation, pumpkin blur, nausea, blindness, weather and more.", "Each one has its own switch."], "set": ["Fire Overlay", "Totem Animation", "Pumpkin & Powder Snow", "Nausea & Portal", "Blindness & Darkness", "Spawner Mob", "Falling Blocks", "Weather", "Lava Fog", "Entity Fire"]}, "Hand Pose": {"s": "Moves, rotates and resizes your first-person hands.", "b": ["Set the position, angle and size of each hand.", "Link Hands changes both at once."], "set": ["Link Hands", "Glide", "Offset X", "Offset Y", "Offset Z", "Pitch", "Yaw", "Roll", "Scale"]}, "HUD": {"s": "Your on-screen info: module list, coordinates, FPS, ping and more.", "b": ["Shows Overworld and Nether coords, a clock, potions and armour.", "Target HUD shows the health of the player you are fighting."], "set": ["HUD Bar Mascot", "Overworld Coords", "Nether Coords", "Ping", "FPS", "Clock", "Logo", "Module List", "Potions", "Target HUD", "Players Only", "Show On Look", "Show Gear", "Armor HUD", "Armor Layout", "Wear As", "Include Hands", "Cooldown", "Cooldown Dial", "Toast Style", "Shadow", "Custom Accent", "Accent Color"]}, "Netherite Finder": {"s": "Boxes Nether chunk sections that are likely hiding ancient debris.", "b": ["Colours go from near to far, so you know where to dig first.", "Adds tracers to the best chunks."], "set": ["Near Color", "Far Color", "Fade Distance", "Range", "Chunk Tracers", "Tracer Count", "Advanced Finder", "Show Probes", "Probe Style", "Mark Missing From %"]}, "Chunk Scanner": {"s": "Marks chunks with signs of player activity.", "b": ["Advanced Scanner can use the world seed for better results.", "Set the sensitivity, chunk colour, tracers and sound."], "set": ["Advanced Scanner", "Seed", "Sensitivity", "Spread Radius", "Chunk Color", "Tracers", "Sound"]}, "Sus Chunk Finder": {"s": "Flags chunks that look lived-in and shows them as see-through squares.", "b": ["Looks for clues that take a long time to grow near players: long kelp, vines, bamboo, grown amethyst and more.", "Optional dark bark and a Screen Alert pop-up when it finds one."], "set": ["Method", "Bee clue points", "Include short / immature growth", "Minimum kelp length", "Minimum vine length", "Minimum cave vine length", "Minimum bamboo height", "Minimum mature crystals", "Minimum mature crystal %", "Simulation Distance", "Sensitivity", "Object / inspect range", "Look-to-inspect panel"]}, "Media Base Finder": {"s": "Finds chunks full of popular base-building blocks.", "b": ["Counts concrete, quartz, glass, shulkers and more; netherite, diamond and gold blocks count extra.", "Hits get a see-through square, tracers, a bark and a Screen Alert pop-up."], "set": ["Blocks", "Min Blocks", "Valuable Block Weight", "Ignore Below Y", "Square Height", "Alpha", "Color By Strength", "Square Color", "Tracers", "Tracer Color By Strength", "Tracer Color", "Dark Bark", "Screen Alert"]}, "Entity Base Finder": {"s": "Finds bases from the entities players leave around them.", "b": ["Item frames, armor stands, trading halls, tamed pets, farms, hopper minecarts and more, each with its own switch.", "Hits get a see-through square, tracers, a bark and a Screen Alert pop-up."], "set": ["Item Frames", "Armor Stands", "Paintings", "Trading Halls", "Tamed Pets", "Named Mobs", "Animal Pens", "Hopper/Furnace/TNT Minecarts", "Chest Minecarts", "Chest Donkeys/Llamas", "Allays", "Display Entities", "Min Score", "Square Height", "Alpha", "Color By Strength", "Square Color", "Tracers", "Tracer Color By Strength", "Tracer Color", "Dark Bark", "Screen Alert"]}, "Prime Chunk Finder": {"s": "Flags chunks with light and redstone changes below Y 0.", "b": ["Activity that deep usually means a hidden base.", "Set the colour, tracers and sound."], "set": ["Chunk Color", "Tracers", "Sound"]}, "Region Map": {"s": "A DonutSMP region map with an arrow showing where you are.", "b": ["Shows region IDs, a legend and your coordinates.", "Set the size, spacing and opacity."], "set": ["Cell Size", "Cell Gap", "Player Scale", "Text Scale", "Opacity", "Shadow", "Show Region IDs", "Show Legend", "Show Coordinates", "Player Indicator"]}, "Hive Map": {"s": "Explore nearby chunks in a 3D map.", "b": ["Switch to underground and Y-slice views to see what is below you."], "set": []}, "Radar": {"s": "A round radar of the players around you.", "b": ["Set the range, size and colour, and whether it turns with you."], "set": ["Range", "Size", "Rotate", "Player Color"]}, "Base Builder": {"s": "Load a schematic and plan your build.", "b": ["Preview where it goes in the world.", "Works out the materials and shulker boxes you need."], "set": []}, "Coord Snapper": {"s": "Copies the coordinates you look at or stand on with one key.", "b": ["Pick the format and whether to include the dimension.", "Confirms in chat when it copies."], "set": ["Key", "Target", "Range", "Stop at Fluids", "Format", "Include Dimension", "Chat Confirmation"]}, "Spawner Drop": {"s": "Empties spawner loot for you on supported servers.", "b": ["Opens each spawner's storage and clicks Drop Page on every page.", "Works on shoresmp.net; DonutSMP coming soon."], "set": ["Authorized Server IPs", "Spawner open interval", "Wait after all pages", "Delay between page actions"]}, "Spawner Notifier": {"s": "Finds mob spawners in loaded chunks and highlights them.", "b": ["Plays a sound when it finds one.", "Pick the highlight colour."], "set": ["Sound", "Render", "Color"]}, "Spawner Nametags": {"s": "Shows each spawner's mob and activation range above it.", "b": ["Know what a spawner makes without opening it."], "set": ["Range", "Activation Radius"]}, "Spawner Protect": {"s": "Mines your spawners into an ender chest when someone comes close.", "b": ["Set how close a player has to get, and whitelist your friends.", "Can also react to nearby block changes."], "set": ["Stack To Deposit", "Trigger Range", "Rotation Speed", "Detect Block Updates", "Whitelist", "Break Range", "Block Update Threshold", "Block Update Window"]}, "Auto Eat": {"s": "Eats food from your hotbar or offhand when you get hungry.", "b": ["Set the hunger and health levels that make it eat."], "set": ["Hunger", "Health"]}, "Auto Reconnect": {"s": "Rejoins the server after you get disconnected.", "b": ["Set how long it waits before rejoining."], "set": ["Delay"]}, "Auto Relog": {"s": "Relogs once when you go down to deepslate level.", "b": ["Set the Y level and the delay."], "set": ["Y Level", "Delay"]}, "Auto Replenish": {"s": "Refills a hotbar or offhand slot from your inventory when it runs low.", "b": ["Set how low a stack gets before it refills."], "set": ["Mode", "Delay", "Threshold", "Offhand"]}, "Chat Macro": {"s": "Sends saved chat messages or commands with a key.", "b": ["Set up several slots, each with its own key and cooldown."], "set": ["Slots", "On Press", "Cooldown"]}, "Spam": {"s": "Sends your messages in chat again and again.", "b": ["Separate messages with |, set the delay and shuffle the order.", "Stops when you leave or disconnect, if you want."], "set": ["Messages", "Delay", "Disable On Leave", "Disable On Disconnect", "Randomise", "Auto Split Messages", "Split Length", "Split Delay", "Bypass", "Include Uppercase Characters", "Length"]}, "Name Protect": {"s": "Shows nicknames instead of real player names on your screen.", "b": ["Hide your own name and other players' names, great for videos."], "set": ["Your Alias", "Extra Names", "Others", "Others Label"]}, "Staff List": {"s": "Lists DonutSMP staff who are online.", "b": ["Region Alert warns you when staff are in your region."], "set": ["Region Alert"]}, "Anti Vanish": {"s": "Reveals players who go into vanish.", "b": ["When it catches one, their character, wearing their skin, runs across your screen.", "Optional Screen Alert pop-up."], "set": []}, "Anti Trap": {"s": "Gets you out of armor stand and chest minecart traps.", "b": ["Removes trap entities around you and stops new ones showing up on your side."], "set": ["Remove Existing", "Prevent Spawn", "Armor Stands", "Chest Minecarts"]}, "Friend Guard": {"s": "Stops you from hitting players on your friends list.", "b": ["Nothing to set up."], "set": []}, "Player Detection": {"s": "Warns you when a player shows up in your world.", "b": ["Can disconnect you, switch modules on or off, or show a notification.", "Whitelist players you don't want warnings for."], "set": ["Modules To Toggle", "Disconnect", "Notification Mode", "Toggle On Detect", "User Whitelist", "Enable Panic Pay", "Target Player", "Amount"]}, "Weather Notifier": {"s": "Shows a pop-up when it starts raining.", "b": ["Plays a sound too, if you want."], "set": ["Sound"]}, "Low Health Warning": {"s": "Flashes the edges of your screen when your health is low.", "b": ["Set the health level, colour and how strong the pulse is."], "set": ["Warn Below", "Count Absorption", "Pulse", "Intensity", "Reach", "Edge Line", "Color", "Glow Color", "Edge Color"]}, "Fast XP": {"s": "Throws experience bottles every 100 ms while you hold right-click.", "b": ["Mend your gear much faster."], "set": []}, "Speed Mine": {"s": "Finishes breaking blocks before the full break time.", "b": ["Set when the break finishes, and skip the wait between blocks."], "set": ["Break At", "Skip Break Delay", "Keep Instant Delay"]}, "Legit Auto Tool": {"s": "Switches to the best tool for the block, the way a player would.", "b": ["Only changes hotbar slots, never your inventory."], "set": ["Drill Instabreak", "Delay"]}, "Skin Change": {"s": "Wear any player's skin on your screen.", "b": ["Change your own skin or other players' skins. Only you see it."], "set": ["Self Player", "Others Player"]}, "Media Player": {"s": "Watch YouTube and play SoundCloud in-game.", "b": ["Shows the song, artist, album art and lyrics on screen."], "set": ["Show Artist", "Show Album Art", "Show Progress", "Scroll Long Titles", "Show Lyrics", "Lyric Lines", "Lyric Motion", "Lyric Highlight", "Lyrics Online", "Card Width", "Title Color", "Artist Color", "Lyrics Color", "Upcoming Lyrics Color", "Highlight Color", "Show When Idle", "Media Keys", "Play / Pause", "Next Track", "Previous Track", "Open player", "Stop player"]}, "Hotkeys": {"s": "Lists the modules you have bound to keys.", "b": ["A quick reminder of every keybind you set."], "set": []}, "Performance": {"s": "Render settings for the client's own effects.", "b": ["Frustum Culling skips drawing things you can't see."], "set": ["Frustum Culling", "Scan Budget ms"]}};
+  var INFO = {"Aim Assist": {"s": "Gently pulls your aim toward the nearest target.", "b": ["Only moves your aim while a target is inside the FOV circle and range you set.", "Choose the body part to aim at and which weapons turn it on: sword, axe, mace, spear or trident."], "set": ["Target Mode", "Range", "FOV", "Speed", "Aim Part", "Through Walls", "Sword", "Axe", "Mace", "Spear/Trident", "Everything"]}, "Kill Aura": {"s": "Attacks nearby targets without moving your camera.", "b": ["Pick whether it hits players, hostile mobs or both, and skip your friends.", "Wait Charge holds each hit until your weapon is fully charged."], "set": ["Vehicle Range", "Players", "Hostiles", "Skip Friends", "Wait Charge"]}, "Triggerbot": {"s": "Hits whatever is under your crosshair as soon as your swing is charged.", "b": ["You still aim; it only clicks, with a reaction delay and jitter so it looks human.", "Filter by players, hostiles, passives or invisible mobs, and by the weapon you hold."], "set": ["Reaction", "Jitter", "Crits", "Hold Attack", "Skip Shielding", "Players", "Hostiles", "Passives", "Invisible", "Skip Friends", "Any Item", "Swords", "Axes", "Mace"]}, "Auto Clicker": {"s": "Clicks left and/or right for you at a random, human-looking speed.", "b": ["Set a minimum and maximum CPS for each mouse button.", "Only While Held clicks while you hold the button; Break Blocks lets left-click still mine."], "set": ["Left", "Left Min CPS", "Left Max CPS", "Right", "Right Min CPS", "Right Max CPS", "Randomization", "Only While Held", "Break Blocks"]}, "Crystal Aura": {"s": "Places and breaks end crystals around your target for the most damage.", "b": ["Picks the spot that hurts them most and you least (Min Damage and Max Self Damage).", "Set place and break delays and ranges, face-place, and skip your friends."], "set": ["Require Hold", "Hold Key", "Break Delay", "Place Delay", "Break Range", "Place Range", "Target Range", "Min Damage", "Max Self Damage", "Face Place", "Skip Friends", "Ignore Terrain", "Damage Mode", "Min Place Ratio", "Min Explode", "Max Explode", "Min Explode Ratio", "Force Pop", "Anti Self Pop", "Anti Friend Pop", "Max Friend Place", "Max Friend Explode", "Min Friend Ratio", "Slow Damage", "Slow Place Delay", "Auto Obsidian", "Obsidian Delay", "Jitter", "Switch Back", "AC Profile"]}, "Crystal Optimizer": {"s": "Makes crystals disappear the moment your hit breaks them.", "b": ["Removes the crystal on your side right away instead of waiting for the server, so the next one goes down faster.", "Nothing to set up: just switch it on."], "set": []}, "Crystal Macro": {"s": "Breaks and places crystals for you while you hold right-click.", "b": ["Set the break and place delays and the break range.", "Auto Obsidian puts obsidian down first if there is none; Switch Back returns you to your old slot."], "set": ["Break Delay", "Place Delay", "Break Range", "Auto Obsidian", "Obsidian Delay", "Jitter", "Switch Back", "AC Profile"]}, "Anchor Macro": {"s": "Places, charges and blows up respawn anchors with one right-click.", "b": ["Choose single or double anchor and the delay between each step.", "Safe Anchor and Guard Slot put a block between you and the blast."], "set": ["Mode", "Safety Slot", "Switch Delay", "Charge Delay", "Explode Delay", "Cycle Delay", "Place Delay", "Double Anchor", "Safe Anchor", "Guard Slot", "If Unguarded", "Switch Back", "Switch Back Delay", "Jitter"]}, "Shield Breaker": {"s": "Swaps to an axe and hits when your target is blocking with a shield.", "b": ["Breaks their shield, then Switch Back takes you back to your weapon.", "Set the hit delay and add jitter so the timing looks natural."], "set": ["Hit Delay", "Switch Back", "Back Delay", "Jitter", "From Weapons Only", "Hold Attack", "Skip Friends"]}, "Mace": {"s": "Swaps to your mace for smash hits while you fall.", "b": ["Auto Swap pulls the mace out once you have fallen far enough (Min Fall).", "Smash Assist helps land the hit; choose which targets count and skip friends."], "set": ["Auto Swap", "Prefer", "From Weapons Only", "Swap Back", "Back Delay", "Smash Assist", "Smash Mode", "Min Fall", "Players", "Hostiles", "Passives", "Invisible", "Skip Friends"]}, "W-Tap Recode": {"s": "Taps your movement keys right after a hit for extra knockback.", "b": ["Resets your sprint between hits, like W-tapping by hand.", "Set the mode, how long the tap lasts, the delay, and ground-only."], "set": ["Mode", "Duration", "Delay", "Only Ground"]}, "Spear Swap": {"s": "Swaps to your Lunge spear, lunges and swaps back with one key.", "b": ["Bind a Lunge Key and it does the whole swap for you.", "Set a cooldown and how fast it switches back."], "set": ["Lunge Key", "Cooldown", "Switch Back", "Back Delay", "Jitter"]}, "Trident Boost": {"s": "Launches you further when you use a riptide trident.", "b": ["Set how big the boost is.", "Out Of Water lets riptide work outside water and rain."], "set": ["Boost", "Out Of Water"]}, "Trident Util": {"s": "Use tridents out of water and charge them faster.", "b": ["Charge Scale shortens the charge-up time.", "No Water lets riptide work on dry land."], "set": ["Charge Scale", "No Water"]}, "Riptide": {"s": "Uses your riptide trident for you while you hold right-click.", "b": ["Hold right-click and it keeps launching you.", "Nothing to set up."], "set": []}, "Auto Inv Totem": {"s": "Puts a new totem in your offhand right after one pops.", "b": ["Grabs it from your inventory or swaps it in from your hotbar.", "Set reaction and swap delays so it moves like a real player."], "set": ["Mode", "Hotbar Refill", "Hotbar Slot", "Reaction Delay", "Swap Delay", "Close Delay", "Switch Back Delay", "Jitter"]}, "Hover Totem": {"s": "Moves the totem your mouse is over into your offhand.", "b": ["Open your inventory and hover a totem; it gets swapped in.", "Hotbar Refill can fill a hotbar slot you pick, too."], "set": ["Hotbar Refill", "Hotbar Slot"]}, "Elytra Swap": {"s": "Swaps between your chestplate and elytra with one key.", "b": ["Press the key in mid-air to put your elytra on.", "Swap Back on Landing puts your chestplate back on when you land."], "set": ["Key", "Swap Back on Landing", "Landing Delay"]}, "Fly": {"s": "Lets you fly like in creative mode.", "b": ["Choose a mode and set your flying and vertical speed.", "Anti Kick dips you down now and then so servers are less likely to kick you."], "set": ["Mode", "Speed", "Vertical Speed Match", "No Sneak", "Anti Kick Mode", "Anti Kick Delay", "Anti Kick Off Time"]}, "Elytra Fly": {"s": "Gives you full control of your elytra.", "b": ["Fly any direction at the speed you set, hover in place, and take off automatically.", "No Crash looks ahead and stops you flying into walls."], "set": ["Mode", "Auto Take Off", "Fall Multiplier", "Horizontal Speed", "Vertical Speed", "Acceleration", "Acceleration Step", "Acceleration Start", "Stop In Water", "No Unloaded Chunks", "Auto Hover", "No Crash", "Crash Look Ahead", "Insta Drop", "Pitch40 Lower Bounds", "Pitch40 Upper Bounds", "Pitch40 Rotate Speed Up", "Pitch40 Rotate Speed Down", "Auto Jump", "Yaw Lock", "Yaw", "Pitch Lock", "Pitch", "Restart", "Restart Delay", "Sprint Constantly", "Manual Takeoff", "Elytra Replace", "Replace Durability", "Chest Swap", "Replenish Fireworks", "Replenish Slot", "Auto Pilot", "Use Fireworks", "Firework Delay", "Minimum Height"]}, "Speed": {"s": "Makes you move faster on the ground.", "b": ["Pick a mode, such as Vanilla or Strafe, and a speed limit.", "Choose whether it works in water, while sneaking or only on the ground."], "set": ["Mode", "Vanilla Speed", "Strafe Speed", "Speed Limit", "Timer", "In Liquids", "When Sneaking", "Only On Ground"]}, "Entity Speed": {"s": "Makes horses, boats and other rides go faster.", "b": ["Set the horizontal speed.", "Choose whether it works only on the ground or in water too."], "set": ["Horizontal Speed", "Only On Ground", "In Water"]}, "Sprint": {"s": "Keeps you sprinting so you never double-tap W.", "b": ["Keep Sprint stops hits from slowing you down.", "Choose whether to stop sprinting when you hit or swim."], "set": ["Sprint Mode", "Keep Sprint", "Unsprint On Hit", "Unsprint In Water", "Sprint While Stationary"]}, "Sneak": {"s": "Sneaks for you.", "b": ["Pick when it sneaks with the Mode setting.", "Handy for bridging without holding Shift."], "set": ["Mode"]}, "Spider": {"s": "Climb straight up walls like a spider.", "b": ["Walk into a wall to climb it.", "Set how fast you climb."], "set": ["Climb Speed"]}, "Jesus": {"s": "Walk on water, lava and powder snow.", "b": ["Separate modes for water and lava.", "Dip under when you sneak, fall or are on fire, if you want."], "set": ["Powder Snow", "NCP Bypass", "Slow Down", "Water Mode", "Dip If Burning", "Water Dip On Sneak", "Water Dip On Fall", "Water Dip Fall Height", "Lava Mode", "Dip If Resistant", "Lava Dip On Sneak", "Lava Dip On Fall", "Lava Dip Fall Height"]}, "Air Stuck": {"s": "Freezes you in place, even in mid-air.", "b": ["You stay put until you switch it off.", "Nothing to set up."], "set": []}, "Boat Fly": {"s": "Turns your boat, or anything you ride, into a plane.", "b": ["Set the flying, climbing and falling speeds.", "Anti Fly Kick helps keep you from being kicked."], "set": ["Speed", "Vertical Speed", "Fall Speed", "Anti Fly Kick", "Delay", "Cancel Server Packets"]}, "Boat Noclip": {"s": "Fly your boat straight through blocks and mobs.", "b": ["Separate speeds for open air and inside blocks.", "Uses the same controls as Boat Fly."], "set": ["Speed", "Speed Inside Blocks", "Vertical Speed", "Fall Speed", "Anti Fly Kick", "Delay"]}, "Click TP": {"s": "Teleports you to the block you click.", "b": ["Look at a block and click to go there.", "Nothing to set up."], "set": []}, "Auto Walk": {"s": "Walks forward for you.", "b": ["Can stop when you press a key or your height changes.", "No Unloaded Chunks stops you walking into chunks that haven't loaded."], "set": ["Simple Direction", "Disable On Input", "Disable On Y Change", "No Unloaded Chunks"]}, "Auto Jump": {"s": "Jumps for you.", "b": ["Choose when it jumps (Jump If) and how high."], "set": ["Mode", "Jump If", "Velocity Height"]}, "No Jump Delay": {"s": "Removes the short wait between jumps.", "b": ["Hold space to bunny-hop with no pause.", "Add a small cooldown and variance to keep it natural."], "set": ["Cooldown", "Variance"]}, "Freecam": {"s": "Fly your camera away from your body.", "b": ["Look around corners while your player stays where it is.", "Set the speed and smoothness, and whether your body keeps walking."], "set": ["Speed", "Vertical", "Smooth", "Body", "Hands", "Keys Move Body", "Keep Walking", "Scroll Speed", "Chunks"]}, "Freelook": {"s": "Turn your camera without turning your player.", "b": ["Look behind you while you keep walking forward.", "Choose the mode and the camera sensitivity."], "set": ["Mode", "Toggle Perspective", "Camera Sensitivity", "Arrows Control Opposite", "Arrow Speed"]}, "Entity Control": {"s": "Ride and steer horses, pigs, striders and more without a saddle.", "b": ["Pick which rides it works on, including boats, camels and happy ghasts.", "Set the max jump and lock your view direction."], "set": ["Boats", "Horses", "Camels", "Pigs", "Striders", "Nautiluses", "Happy Ghasts", "Spoof Saddle", "Max Jump", "Lock Yaw", "Cancel Server Packets"]}, "Donut No Fall": {"s": "Takes away fall damage on DonutSMP.", "b": ["Made for DonutSMP.", "Nothing to set up."], "set": []}, "ESP": {"s": "Shows players and mobs through walls.", "b": ["Outlines or boxes players, hostile mobs and passive mobs, each in its own colour.", "Add tracer lines, make them thicker with Tracer Width, and highlight friends."], "set": ["Players", "Hostile Mobs", "Passive Mobs", "Ignore Self", "Box", "Tracers", "Custom Tracer Color", "Tracer Color", "Shape", "Range", "Max Entities", "Player Color", "Highlight Friends", "Friend Color", "Hostile Color", "Passive Color", "Fill Alpha", "Line Width"]}, "Block ESP": {"s": "Highlights the blocks you pick, even through walls.", "b": ["Touching blocks merge into one clean shape.", "Add tracers to find them faster."], "set": ["Tracers"]}, "Storage ESP": {"s": "Highlights chests, shulkers, spawners and other storage.", "b": ["Each type gets its own colour, so you can tell a chest from a barrel at a glance.", "Add tracers that lead you to them."], "set": ["Tracers"]}, "Item ESP": {"s": "Highlights dropped items on the ground.", "b": ["Outlines the item models and can draw tracers to them.", "Set how far away it looks."], "set": ["Range", "Outline", "Tracers"]}, "Hole ESP": {"s": "Shows holes, tunnels and staircases dug into the ground.", "b": ["Spots hand-dug holes, tunnels and stairs, which often lead to bases.", "Set how big a hole or tunnel has to be to show."], "set": ["Detection", "Scan Radius", "Chunks/Tick", "Scan Budget ms", "Only Air Blocks", "Min Y Offset", "Max Y Offset", "Min Hole Depth", "Min Tunnel Length", "Min Tunnel Height", "Max Tunnel Height", "Min Stair Length", "Min Stair Height", "Max Stair Height", "Fill", "Outline", "Line Width", "1x1 Line", "1x1 Fill", "3x1 Line", "3x1 Fill", "Tunnel Line", "Tunnel Fill", "Stair Line", "Stair Fill"]}, "Light Debug": {"s": "Highlights artificial light underground.", "b": ["Torches and lamps deep underground usually mean a player has been there.", "Set the radius, minimum light level and colour."], "set": ["Render Radius", "Min Light", "Denoise", "Color"]}, "Target ESP": {"s": "Draws a spinning mark on the player you are fighting.", "b": ["Choose the style, colours, size and speed.", "Flashes when you land a hit."], "set": ["Style", "Color", "Main Color", "Second Color", "Hit Color", "Scale", "Tempo", "Opacity", "Memory", "Crosshair Pick", "Players Only", "Hit Flash", "Through Walls"]}, "Glow ESP": {"s": "Gives players, mobs, items and crystals a soft glow through walls.", "b": ["Pick colours for players, friends, mobs, items and crystals.", "Add an aura, fill, sheen or a breathing glow."], "set": ["Players", "Passives", "Items", "Crystals", "Mark Target", "Color", "Player Color", "Friend Color", "Passive Color", "Item Color", "Crystal Color", "Target Color", "Stroke", "Aura", "Aura Reach", "Fill", "Sheen", "Sheen Color", "Breathe", "Distance", "Limit"]}, "Tracers": {"s": "Draws lines from you to players and mobs.", "b": ["Pick which kinds of entity get a line, and skip friends.", "Targets off-screen show as arrows at the edge of your screen."], "set": ["Players", "Animals", "Water Animals", "Monsters", "Ambient", "Misc", "Ignore Self", "Ignore Friends", "Show Invisible", "Style", "Target", "Stem", "Max Distance", "Distance Offscreen", "Size Offscreen", "Blink Offscreen", "Blink Offscreen Speed", "Distance Colors", "Show Friend Colors", "Team Colors", "Friend Color", "Players Color", "Animals Color", "Water Animals Color", "Monsters Color", "Ambient Color", "Misc Color"]}, "Nametags": {"s": "Bigger nametags with health, ping, armour and held items.", "b": ["See a player's gear and health at a glance.", "Set the range, size and background; can tag dropped items too."], "set": ["Ping", "Held Items", "Armor", "Durability", "Health", "Hide Vanilla", "Dropped Items", "Range", "Max Tags", "Scale", "Min Scale", "Background Alpha"]}, "Xray": {"s": "Hides everything except the blocks you pick, so ores stand out.", "b": ["Choose the block list, or fade the rest instead of hiding it.", "Exposed Only shows only ores touching air. Works with Sodium."], "set": ["Blocks", "Opacity", "Exposed Only"]}, "Fullbright": {"s": "Makes dark places fully bright.", "b": ["No torches or night vision needed.", "Set the brightness with Gamma."], "set": ["Gamma"]}, "Zoom": {"s": "Hold a key to zoom in.", "b": ["Scroll to zoom further.", "Smooth zoom, and lower mouse sensitivity while zoomed."], "set": ["Zoom", "Smoothness", "Scroll", "Lower Sensitivity", "Cinematic Camera"]}, "Time Changer": {"s": "Sets the time of day you see.", "b": ["Keep it day forever, or always night.", "Only changes your screen."], "set": ["Time"]}, "Doglover Sky": {"s": "Custom skies with nebulae, auroras and shooting stars.", "b": ["Pick a palette like Galaxy, and switch on satellites or UFO sightings.", "Choose your own night, sunset and aurora colours."], "set": ["Sky palette", "Sky style", "Satellites", "UFO sightings", "Sky object density", "Ghost moon", "Glow sun", "Sun corona", "Ghost moon glow", "Always night sky", "Night Sky Color", "Sunset Color", "Aurora Color", "Aurora Top Color", "Gradient Sky", "Keep In Rain", "Sun & Moon Glow", "Stars", "Star Brightness", "Milky Way", "Milky Way Brightness", "Shooting Stars", "Aurora", "Aurora Brightness", "Aurora Speed", "Cloud Colors", "End Sky", "Nether Colors"]}, "Motion Blur": {"s": "Adds motion blur when you turn.", "b": ["Set how strong it is."], "set": ["Strength"]}, "Color Grading": {"s": "Adds colour, contrast and a vignette to the world.", "b": ["Adjust vibrance, contrast, brightness and warmth.", "Add a vignette to darken the screen edges."], "set": ["Vibrance", "Contrast", "Brightness", "Warmth", "Vignette"]}, "Custom Crosshair": {"s": "Draws a crosshair in your own style.", "b": ["Pick the style, size, gap, thickness and colour.", "Can change colour when you aim at a target."], "set": ["Style", "Size", "Gap", "Thickness", "Center Dot", "Outline", "Color", "Custom Color", "Target Tint", "Target Color", "Dynamic Gap", "Spread"]}, "Custom FOV": {"s": "Sets your field of view beyond the normal slider.", "b": ["Set any FOV you like."], "set": ["FOV"]}, "Custom Glint": {"s": "Recolours the enchantment glint.", "b": ["Separate colours for items and armour.", "Change the glint speed and pattern size."], "set": ["Color", "Item Color", "Separate Armor", "Armor Color", "Intensity", "Speed", "Pattern Size"]}, "Hit Particles": {"s": "Spawns particles where your hits land.", "b": ["Pick the particle type, amount and colour.", "Only Crits shows them only on critical hits."], "set": ["Type", "Amount", "Spread", "Origin", "Only Crits", "Targets", "Color", "Custom Color", "Dust Size"]}, "Jump Circles": {"s": "Draws a fading Doglover ring where you jump.", "b": ["Set the colour, size and how long it lasts.", "Can show rings for other players too."], "set": ["Color", "Custom Color", "Size", "Duration", "Logo", "Others"]}, "Trajectories": {"s": "Shows where arrows, tridents, pearls and potions will land.", "b": ["Draws the flight path before you shoot or throw.", "Can show other players' shots too."], "set": ["Aim Preview", "Ghost Arc", "In Flight", "Others' Shots", "Range", "Bows & Crossbows", "Tridents", "Throwables", "Ender Pearls", "Path", "Flow", "Color", "Path Color", "Thickness", "Halo", "Through Walls", "Marker", "Marker Scale", "Target Box", "Hit Color", "Flight Time"]}, "Pearl Trajectory": {"s": "Shows where your ender pearl will land.", "b": ["Predicts the landing spot before you throw, and traces pearls in flight.", "Can show other players' pearls too."], "set": ["Predict", "Trail", "Others' Pearls", "Landing", "Landing Info", "Glow", "Gradient", "Color", "End Color", "Hit Color", "Line Width"]}, "Dog Pack": {"s": "Dog textures you switch on part by part.", "b": ["Paw hearts, a bone hunger bar, tennis balls, a dog totem, an optional paw crosshair and more.", "Every part has its own switch, so you only change what you want."], "set": []}, "Paw Trail": {"s": "Leaves fading paw prints where you walk.", "b": ["Set the colour, size and how long they last.", "Can show paw prints for other players too."], "set": ["Color", "Duration", "Size", "Others"]}, "Dog Sight": {"s": "Low graphics for the most FPS, plus an optional PvP pack.", "b": ["Fast leaves, no clouds, fewer particles, no smooth lighting and no shadows.", "Switch on the PvP Pack for cleaner textures in fights."], "set": ["PvP Pack", "Max Render Distance", "Minimal Particles", "No Clouds", "Fast Leaves", "No Smooth Lighting", "No Entity Shadows", "No Mipmaps", "No Vignette"]}, "Dog Wardrobe": {"s": "Your 3D character, knife, cape and tool skins in one place.", "b": ["Pick a 3D character: Dog, Husky, Pug, Corgi, Dalmatian, Robo Dog, Hot Dog, Astronaut, Frog, Alien and more.", "18 capes (Lava, Rainbow, Matrix, Pizza, Camo, Neon...) and 14 skins for your pickaxe, axe, shovel, hoe and sword.", "Only you see them."], "set": ["3D Character", "Knife", "Cape"]}, "Hand Aura": {"s": "Adds a glowing outline to your hand and the item you hold.", "b": ["Pick the outline and glow colours, rim and sheen.", "Breathe makes the glow slowly pulse."], "set": ["Color", "Glow Color", "Aura", "Reach", "Rim", "Sheen", "Sheen Color", "Breathe"]}, "Swing Animation": {"s": "Changes how your first-person swing looks.", "b": ["Choose the style, tempo and intensity.", "Can apply to your offhand, or only in combat."], "set": ["Style", "Tempo", "Intensity", "Offhand Too", "Combat Only"]}, "Slow Swing": {"s": "Slows down your hand swing animation.", "b": ["Set the speed."], "set": ["Speed"]}, "Block Overlay": {"s": "A smooth, animated outline on the block you look at.", "b": ["Choose the style, colours, glow and fill.", "Can show your mining progress on the block."], "set": ["Style", "Color Mode", "Color", "Second Color", "Flow", "Fill Opacity", "Width", "Glow", "Smooth", "Smooth Speed", "Mining Progress", "Face Only", "See Through"]}, "No Render": {"s": "Hides overlays and effects that get in your way.", "b": ["Turn off fire, the totem animation, pumpkin blur, nausea, blindness, weather and more.", "Each one has its own switch."], "set": ["Fire Overlay", "Totem Animation", "Pumpkin & Powder Snow", "Nausea & Portal", "Blindness & Darkness", "Spawner Mob", "Falling Blocks", "Weather", "Lava Fog", "Entity Fire"]}, "Hand Pose": {"s": "Moves, rotates and resizes your first-person hands.", "b": ["Set the position, angle and size of each hand.", "Link Hands changes both at once."], "set": ["Link Hands", "Glide", "Offset X", "Offset Y", "Offset Z", "Pitch", "Yaw", "Roll", "Scale"]}, "HUD": {"s": "Your on-screen info: module list, coordinates, FPS, ping and more.", "b": ["Shows Overworld and Nether coords, a clock, potions and armour.", "Target HUD shows the health of the player you are fighting."], "set": ["HUD Bar Mascot", "Overworld Coords", "Nether Coords", "Ping", "FPS", "Clock", "Logo", "Module List", "Potions", "Target HUD", "Players Only", "Show On Look", "Show Gear", "Armor HUD", "Armor Layout", "Wear As", "Include Hands", "Cooldown", "Cooldown Dial", "Toast Style", "Shadow", "Custom Accent", "Accent Color"]}, "Netherite Finder": {"s": "Boxes Nether chunk sections that are likely hiding ancient debris.", "b": ["Colours go from near to far, so you know where to dig first.", "Adds tracers to the best chunks."], "set": ["Near Color", "Far Color", "Fade Distance", "Range", "Chunk Tracers", "Tracer Count", "Advanced Finder", "Show Probes", "Probe Style", "Mark Missing From %"]}, "Chunk Scanner": {"s": "Marks chunks with signs of player activity.", "b": ["Advanced Scanner can use the world seed for better results.", "Set the sensitivity, chunk colour, tracers and sound."], "set": ["Advanced Scanner", "Seed", "Sensitivity", "Spread Radius", "Chunk Color", "Tracers", "Sound"]}, "Sus Chunk Finder": {"s": "Flags chunks that look lived-in and shows them as see-through squares.", "b": ["Looks for clues that take a long time to grow near players: long kelp, vines, bamboo, grown amethyst and more.", "Optional dark bark and a Screen Alert pop-up when it finds one."], "set": ["Method", "Bee clue points", "Include short / immature growth", "Minimum kelp length", "Minimum vine length", "Minimum cave vine length", "Minimum bamboo height", "Minimum mature crystals", "Minimum mature crystal %", "Simulation Distance", "Sensitivity", "Object / inspect range", "Look-to-inspect panel"]}, "Media Base Finder": {"s": "Finds chunks full of popular base-building blocks.", "b": ["Counts concrete, quartz, glass, shulkers and more; netherite, diamond and gold blocks count extra.", "Hits get a see-through square, tracers, a bark and a Screen Alert pop-up."], "set": ["Blocks", "Min Blocks", "Valuable Block Weight", "Ignore Below Y", "Square Height", "Alpha", "Color By Strength", "Square Color", "Tracers", "Tracer Color By Strength", "Tracer Color", "Dark Bark", "Screen Alert"]}, "Entity Base Finder": {"s": "Finds bases from the entities players leave around them.", "b": ["Item frames, armor stands, trading halls, tamed pets, farms, hopper minecarts and more, each with its own switch.", "Hits get a see-through square, tracers, a bark and a Screen Alert pop-up."], "set": ["Item Frames", "Armor Stands", "Paintings", "Trading Halls", "Tamed Pets", "Named Mobs", "Animal Pens", "Hopper/Furnace/TNT Minecarts", "Chest Minecarts", "Chest Donkeys/Llamas", "Allays", "Display Entities", "Min Score", "Square Height", "Alpha", "Color By Strength", "Square Color", "Tracers", "Tracer Color By Strength", "Tracer Color", "Dark Bark", "Screen Alert"]}, "Prime Chunk Finder": {"s": "Flags chunks with light and redstone changes below Y 0.", "b": ["Activity that deep usually means a hidden base.", "Set the colour, tracers and sound."], "set": ["Chunk Color", "Tracers", "Sound"]}, "Region Map": {"s": "A DonutSMP region map with an arrow showing where you are.", "b": ["Shows region IDs, a legend and your coordinates.", "Set the size, spacing and opacity."], "set": ["Cell Size", "Cell Gap", "Player Scale", "Text Scale", "Opacity", "Shadow", "Show Region IDs", "Show Legend", "Show Coordinates", "Player Indicator"]}, "Hive Map": {"s": "Explore nearby chunks in a 3D map.", "b": ["Switch to underground and Y-slice views to see what is below you."], "set": []}, "Radar": {"s": "A round radar of the players around you.", "b": ["Set the range, size and colour, and whether it turns with you."], "set": ["Range", "Size", "Rotate", "Player Color"]}, "Base Builder": {"s": "Load a schematic and plan your build.", "b": ["Preview where it goes in the world.", "Works out the materials and shulker boxes you need."], "set": []}, "Coord Snapper": {"s": "Copies the coordinates you look at or stand on with one key.", "b": ["Pick the format and whether to include the dimension.", "Confirms in chat when it copies."], "set": ["Key", "Target", "Range", "Stop at Fluids", "Format", "Include Dimension", "Chat Confirmation"]}, "Spawner Drop": {"s": "Empties spawner loot for you on supported servers.", "b": ["Opens each spawner's storage and clicks Drop Page on every page.", "Works on shoresmp.net; DonutSMP coming soon."], "set": ["Authorized Server IPs", "Spawner open interval", "Wait after all pages", "Delay between page actions"]}, "Spawner Notifier": {"s": "Finds mob spawners in loaded chunks and highlights them.", "b": ["Plays a sound when it finds one.", "Pick the highlight colour."], "set": ["Sound", "Render", "Color"]}, "Spawner Nametags": {"s": "Shows each spawner's mob and activation range above it.", "b": ["Know what a spawner makes without opening it."], "set": ["Range", "Activation Radius"]}, "Spawner Protect": {"s": "Mines your spawners into an ender chest when someone comes close.", "b": ["Set how close a player has to get, and whitelist your friends.", "Can also react to nearby block changes."], "set": ["Stack To Deposit", "Trigger Range", "Rotation Speed", "Detect Block Updates", "Whitelist", "Break Range", "Block Update Threshold", "Block Update Window"]}, "Auto Eat": {"s": "Eats food from your hotbar or offhand when you get hungry.", "b": ["Set the hunger and health levels that make it eat."], "set": ["Hunger", "Health"]}, "Auto Reconnect": {"s": "Rejoins the server after you get disconnected.", "b": ["Set how long it waits before rejoining."], "set": ["Delay"]}, "Auto Relog": {"s": "Relogs once when you go down to deepslate level.", "b": ["Set the Y level and the delay."], "set": ["Y Level", "Delay"]}, "Auto Replenish": {"s": "Refills a hotbar or offhand slot from your inventory when it runs low.", "b": ["Set how low a stack gets before it refills."], "set": ["Mode", "Delay", "Threshold", "Offhand"]}, "Chat Macro": {"s": "Sends saved chat messages or commands with a key.", "b": ["Set up several slots, each with its own key and cooldown."], "set": ["Slots", "On Press", "Cooldown"]}, "Spam": {"s": "Sends your messages in chat again and again.", "b": ["Separate messages with |, set the delay and shuffle the order.", "Stops when you leave or disconnect, if you want."], "set": ["Messages", "Delay", "Disable On Leave", "Disable On Disconnect", "Randomise", "Auto Split Messages", "Split Length", "Split Delay", "Bypass", "Include Uppercase Characters", "Length"]}, "Name Protect": {"s": "Shows nicknames instead of real player names on your screen.", "b": ["Hide your own name and other players' names, great for videos."], "set": ["Your Alias", "Extra Names", "Others", "Others Label"]}, "Staff List": {"s": "Lists DonutSMP staff who are online.", "b": ["Region Alert warns you when staff are in your region."], "set": ["Region Alert"]}, "Anti Vanish": {"s": "Reveals players who go into vanish.", "b": ["When it catches one, their character, wearing their skin, runs across your screen.", "Optional Screen Alert pop-up."], "set": []}, "Anti Trap": {"s": "Gets you out of armor stand and chest minecart traps.", "b": ["Removes trap entities around you and stops new ones showing up on your side."], "set": ["Remove Existing", "Prevent Spawn", "Armor Stands", "Chest Minecarts"]}, "Friend Guard": {"s": "Stops you from hitting players on your friends list.", "b": ["Nothing to set up."], "set": []}, "Player Detection": {"s": "Warns you when a player shows up in your world.", "b": ["Can disconnect you, switch modules on or off, or show a notification.", "Whitelist players you don't want warnings for."], "set": ["Modules To Toggle", "Disconnect", "Notification Mode", "Toggle On Detect", "User Whitelist", "Enable Panic Pay", "Target Player", "Amount"]}, "Weather Notifier": {"s": "Shows a pop-up when it starts raining.", "b": ["Plays a sound too, if you want."], "set": ["Sound"]}, "Low Health Warning": {"s": "Flashes the edges of your screen when your health is low.", "b": ["Set the health level, colour and how strong the pulse is."], "set": ["Warn Below", "Count Absorption", "Pulse", "Intensity", "Reach", "Edge Line", "Color", "Glow Color", "Edge Color"]}, "Fast XP": {"s": "Throws experience bottles every 100 ms while you hold right-click.", "b": ["Mend your gear much faster."], "set": []}, "Speed Mine": {"s": "Finishes breaking blocks before the full break time.", "b": ["Set when the break finishes, and skip the wait between blocks."], "set": ["Break At", "Skip Break Delay", "Keep Instant Delay"]}, "Legit Auto Tool": {"s": "Switches to the best tool for the block, the way a player would.", "b": ["Only changes hotbar slots, never your inventory."], "set": ["Drill Instabreak", "Delay"]}, "Skin Change": {"s": "Wear any player's skin on your screen.", "b": ["Change your own skin or other players' skins. Only you see it."], "set": ["Self Player", "Others Player"]}, "Media Player": {"s": "Watch YouTube and play SoundCloud in-game.", "b": ["Shows the song, artist, album art and lyrics on screen."], "set": ["Show Artist", "Show Album Art", "Show Progress", "Scroll Long Titles", "Show Lyrics", "Lyric Lines", "Lyric Motion", "Lyric Highlight", "Lyrics Online", "Card Width", "Title Color", "Artist Color", "Lyrics Color", "Upcoming Lyrics Color", "Highlight Color", "Show When Idle", "Media Keys", "Play / Pause", "Next Track", "Previous Track", "Open player", "Stop player"]}, "Hotkeys": {"s": "Lists the modules you have bound to keys.", "b": ["A quick reminder of every keybind you set."], "set": []}, "Performance": {"s": "Render settings for the client's own effects.", "b": ["Frustum Culling skips drawing things you can't see."], "set": ["Frustum Culling", "Scan Budget ms"]}};
   var D = {}; Object.keys(INFO).forEach(function (k) { D[k] = INFO[k].s; });
   var KIND = {"Tracers": "lines", "Radar": "radar", "Region Map": "map", "Hive Map": "map", "Chunk Scanner": "chunk", "Sus Chunk Finder": "chunk", "Media Base Finder": "chunk", "Entity Base Finder": "chunk", "Prime Chunk Finder": "chunk", "Netherite Finder": "chunk", "Xray": "xray", "Fullbright": "sun", "Dog Pack": "sun", "Paw Trail": "run", "Dog Sight": "zoom", "Dog Wardrobe": "run", "Time Changer": "sun", "Doglover Sky": "sun", "Color Grading": "sun", "Zoom": "zoom", "Custom FOV": "zoom", "Freecam": "zoom", "Freelook": "zoom", "Spawner Drop": "cube", "Spawner Notifier": "toast", "Spawner Nametags": "cube", "Spawner Protect": "shield", "Base Builder": "cube", "Coord Snapper": "map", "Block ESP": "xray", "Storage ESP": "xray", "Chat Macro": "chat", "Spam": "chat", "Staff List": "toast", "Weather Notifier": "toast", "Auto Reconnect": "chat", "Auto Relog": "chat", "Auto Eat": "heart", "Low Health Warning": "heart", "Auto Inv Totem": "heart", "Hover Totem": "heart", "Auto Replenish": "heart", "Friend Guard": "shield", "Anti Trap": "shield", "Name Protect": "hud", "Anti Vanish": "esp", "Player Detection": "toast", "Media Player": "hud", "Fly": "fly", "Elytra Fly": "fly", "Boat Fly": "fly", "Spider": "fly", "Air Stuck": "fly", "Jesus": "fly", "Click TP": "fly", "Riptide": "fly", "Trident Boost": "fly", "Hit Particles": "spark", "Jump Circles": "spark", "Custom Glint": "spark", "Motion Blur": "spark", "Swing Animation": "spark", "Slow Swing": "spark", "Hand Pose": "spark", "Trajectories": "arc", "Pearl Trajectory": "arc", "HUD": "hud", "Nametags": "hud", "Hotkeys": "hud", "Custom Crosshair": "cross", "Aim Assist": "cross", "Triggerbot": "cross", "Hand Aura": "spark", "Glow ESP": "esp", "Light Debug": "xray"};
   var CATKIND = { "Combat":"target","Movement":"run","Render":"esp","World":"radar","Misc":"panel" };
