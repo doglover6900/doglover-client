@@ -51,6 +51,18 @@ for _d, _, _fs in os.walk(NEW + 'dogpack'):
     for _f in _fs:
         _src = os.path.join(_d, _f)
         EXTRA['resourcepacks/' + os.path.relpath(_src, NEW + 'dogpack').replace(os.sep, '/')] = _src
+# the Dog Sight PvP pack (dogui/gen_dogsight.py) goes in as resourcepacks/dogsight_pvp/
+for _d, _, _fs in os.walk(NEW + 'dogsight'):
+    for _f in _fs:
+        _src = os.path.join(_d, _f)
+        EXTRA['resourcepacks/' + os.path.relpath(_src, NEW + 'dogsight').replace(os.sep, '/')] = _src
+# every other new Doglover class compiled into newassets/classes (DogEsp, DogSightModule, DogloverCharacters...)
+_orig_names = set(zipfile.ZipFile(SRC).namelist())
+for _d, _, _fs in os.walk(CLASS_DIR):
+    for _f in _fs:
+        _rel = os.path.relpath(os.path.join(_d, _f), CLASS_DIR).replace(os.sep, '/')
+        if _rel not in _orig_names and _rel not in EXTRA:
+            EXTRA[_rel] = os.path.join(_d, _f)
 # applied to the final text of every String constant (after the rules above)
 POST = {
     "Spectral Hood": "Glow Hood", "Spectral Halo": "Glow Halo", "Spectral Pendant": "Glow Pendant",
@@ -216,6 +228,16 @@ zout.writestr('NOTICE_doglover.txt', (
     '  the vanished player\'s character, drawn from their skin, runs across the screen with their name, and a dog barks\n'
     '- Dog Pack: the dog idol totem is drawn at half size; part changes are applied together after 1.5 s (one resource reload)\n'
     '- Menu backdrop veil lightened so the connecting / loading screens are not almost black\n'
+    '- Loading screens (LoadingScreens.draw; ASM by dogui/Patch.java): the progress bar is drawn by DogDecor as a trail of\n'
+    '  paw prints with a running dog chasing a dog bone at the end of the bar\n'
+    '- ESP: new "Tracer Width" setting (new class DogEsp, called from EspModule\'s constructor); TracerEngine draws tracer\n'
+    '  lines that many pixels wide (default 2.5) instead of exactly 1 pixel\n'
+    '- New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS\n'
+    '  video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled\n'
+    '  "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held\n'
+    '  items and shield, clear glass, almost clear pumpkin and underwater overlays\n'
+    '- 3D Character: four new built-in characters made with Spectre\'s character kit (new class DogloverCharacters, added to\n'
+    '  CharacterCatalog with ASM): Dog, Husky, Pug and a cartoon Donald Trump; the Detail setting now defaults to High\n'
     '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
