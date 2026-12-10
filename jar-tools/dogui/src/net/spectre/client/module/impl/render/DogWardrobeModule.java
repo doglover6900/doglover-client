@@ -72,6 +72,10 @@ public final class DogWardrobeModule extends ClientModule {
 
     /** Called at the end of BuiltinModuleProvider.createModules: the wardrobe adopts the Knife and 3D Character modules. */
     public static List<ClientModule> adopt(List<ClientModule> modules) {
+        // Doglover also drops Spectre's Larp Blocks module from the module list (nothing else uses it)
+        List<ClientModule> kept = new ArrayList<>(modules);
+        kept.removeIf(m -> m instanceof LarpBlocksModule);
+        modules = kept;
         DogWardrobeModule wardrobe = null; ClientModule knife = null, character = null;
         for (ClientModule m : modules) {
             if (m instanceof DogWardrobeModule w) wardrobe = w;
