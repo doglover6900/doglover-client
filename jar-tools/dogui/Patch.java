@@ -352,10 +352,11 @@ public class Patch {
         if (screens != 1) throw new IllegalStateException("TracerEngine screen check changed: " + screens);
         write(tn, out.resolve(te + ".class"));
 
-        // 3D Character: four new built-in characters (DogloverCharacters) and High detail by default.
+        // 3D Character: eleven new built-in characters (DogloverCharacters) and High detail by default.
         String cc = "net/spectre/client/module/impl/render/character/CharacterCatalog";
         String dsg = "net/spectre/client/module/impl/render/character/designs/DogloverCharacters$";
-        String[] newChars = {dsg + "GoldenDog", dsg + "Husky", dsg + "Pug", dsg + "DonaldTrump"};
+        String[] newChars = {dsg + "GoldenDog", dsg + "Husky", dsg + "Pug", dsg + "DonaldTrump",
+                dsg + "Corgi", dsg + "Dalmatian", dsg + "RoboDog", dsg + "HotDog", dsg + "Astronaut", dsg + "Frog", dsg + "Alien"};
         ClassNode ccn = read(in.resolve(cc + ".class"));
         MethodNode clinit = method(ccn, "<clinit>", "()V");
         IntInsnNode csize = null; AbstractInsnNode clist = null;

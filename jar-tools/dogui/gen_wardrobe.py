@@ -24,6 +24,14 @@ def shape(tool):
     g = {}
     for x in range(1, 10):                       # diagonal handle, bottom-left to top-right
         g[(x, 15 - x)] = 'H'
+    if tool == 'sword':                          # pommel, grip, cross guard and a two-pixel blade
+        g = {(1, 14): 'J', (2, 13): 'H', (3, 12): 'H', (4, 11): 'H'}
+        for q in ((3, 8), (4, 9), (5, 10), (6, 11), (7, 12)): g[q] = 'J'
+        for x in range(6, 14):
+            g[(x, 15 - x)] = 'M'
+            if x < 13: g[(x, 14 - x)] = 'M'
+        g[(14, 1)] = 'M'
+        return g
     top = {'pickaxe': 9, 'axe': 9, 'shovel': 8, 'hoe': 9}[tool]
     for x in range(top + 1, 10): g.pop((x, 15 - x), None)
     g[(top, 15 - top)] = 'J'
@@ -61,7 +69,20 @@ SKINS = {
     'frost':      dict(head='#9EE6FF', light='#FFFFFF', dark='#3F94C2', handle='#DDEFF7', hdark='#8FB0C2', joint='#FFFFFF'),
     'galaxy':     dict(head='#2E1D58', light='#8F7BFF', dark='#120A26', handle='#1A1033', hdark='#0B0618', joint='#FF7FB0', stars=True),
     'candy':      dict(head='#FF7FB0', light='#FFD1E3', dark='#B8386E', handle='#FFFFFF', hdark='#E8344E', joint='#7FE0C8', stripes=True),
+    'lava':       dict(head='#7A1408', light='#FFB020', dark='#3A0804', handle='#2A2220', hdark='#120E0C', joint='#FF6A00', lava=True),
+    'emerald':    dict(head='#2FD27A', light='#B8FFD6', dark='#0E7A40', handle='#5A3A22', hdark='#33200F', joint='#FFE27A'),
+    'rainbow':    dict(head='#FF0000', light='#FFFFFF', dark='#444444', handle='#FFFFFF', hdark='#9A9AB0', joint='#FFE27A', rainbow=True),
+    'toxic':      dict(head='#9CFF2E', light='#E8FFB0', dark='#3E8A00', handle='#1C1C1C', hdark='#0A0A0A', joint='#FFE600', drip=True),
+    'obsidian':   dict(head='#2A1840', light='#9B6BFF', dark='#0C0614', handle='#1A1424', hdark='#08050C', joint='#C77DFF'),
+    'neon':       dict(head='#21F0FF', light='#E0FFFF', dark='#0A8CA0', handle='#FF2BD6', hdark='#8A0A72', joint='#FFFFFF'),
+    'pure_gold':  dict(head='#FFD23A', light='#FFF6C2', dark='#B07D00', handle='#FFD23A', hdark='#8A6200', joint='#FF4F7A'),
 }
+
+
+def hue(h):
+    import colorsys
+    r, g, b = colorsys.hsv_to_rgb(h % 1.0, 0.85, 1.0)
+    return (int(r * 255), int(g * 255), int(b * 255), 255)
 
 
 def tool_png(tool, skin):
@@ -79,6 +100,11 @@ def tool_png(tool, skin):
             if (x - 1, y - 1) not in g or (x, y - 1) not in g: c = p['light']
             elif (x + 1, y + 1) not in g or (x, y + 1) not in g: c = p['dark']
             if p.get('stars') and rnd.random() < 0.18: c = hexc(rnd.choice(['#FFFFFF', '#FFC8F0', '#BFE3FF']))
+            if p.get('rainbow'): c = mul(hue((x - y) / 14.0), 1.15 if c == p['light'] else 0.7 if c == p['dark'] else 1.0)
+            if p.get('lava') and c == p['head'] and rnd.random() < 0.45: c = hexc(rnd.choice(['#FF6A00', '#FF9A1A', '#FFD040']))
+            if p.get('drip') and c == p['head'] and rnd.random() < 0.2: c = hexc('#E8FF6A')
+        if k == 'H' and p.get('rainbow'):
+            c = hexc('#FFFFFF') if (x % 2) else hexc('#E0E0F0')
         px[x, y] = c
     if 'paw' in p:                                 # tiny paw on the head
         heads = sorted([q for q, k in g.items() if k == 'M'], key=lambda q: (q[0] - 10) ** 2 + (q[1] - 4) ** 2)
@@ -153,15 +179,71 @@ def cape_png(name):
             for x in range(10): px[fx + x, fy + 15] = hexc('#F5C542')
             stamp(px, PAW, fx + 3 if not m else fx + 2, fy + 5, hexc('#F5C542'))
         faces(trim)
+    elif name == 'lava':
+        def lava(x, y):
+            v = math.sin(x * 0.9 + y * 0.35) + math.sin(y * 0.8 - x * 0.4) + rnd.random() * 0.8
+            return hexc('#FFD040') if v > 1.6 else hexc('#FF6A00') if v > 0.8 else hexc('#B32200') if v > -0.2 else hexc('#3A0804')
+        fill(lava)
+    elif name == 'rainbow':
+        fill(lambda x, y: hue((y % 17) / 16.0 * 0.85))
+        faces(lambda fx, fy, m: stamp(px, PAW, fx + 2 + (1 if m else 0), fy + 6, hexc('#FFFFFF')))
+    elif name == 'matrix':
+        fill(lambda x, y: hexc('#020A04'))
+        for x in range(64):
+            head = rnd.randrange(32); ln = rnd.randrange(4, 12)
+            for k in range(ln):
+                y = (head - k) % 32
+                px[x, y] = hexc('#D8FFD8') if k == 0 else lerp(hexc('#22FF55'), hexc('#06400F'), k / ln)
+    elif name == 'pizza':
+        fill(lambda x, y: hexc('#F4C04A') if (y % 17) > 2 else hexc('#B86A1E'))
+        for _ in range(34):
+            cx, cy = rnd.randrange(64), rnd.randrange(32)
+            for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+                if (cy % 17) > 2 and 0 <= cx + dx < 64 and 0 <= cy + dy < 32: px[cx + dx, cy + dy] = hexc('#C0262A' if (dx + dy) % 2 == 0 else '#9C1A1E')
+        for _ in range(40): px[rnd.randrange(64), rnd.randrange(32)] = hexc('#2E7A2A')
+    elif name == 'camo':
+        cols = [hexc('#4B5A2A'), hexc('#6E7B3A'), hexc('#3A2E1E'), hexc('#8A8A5A')]
+        seeds = [(rnd.uniform(0, 64), rnd.uniform(0, 32), rnd.choice(cols)) for _ in range(46)]
+        fill(lambda x, y: min(seeds, key=lambda s: (s[0] - x) ** 2 + ((s[1] - y) * 1.4) ** 2)[2])
+    elif name == 'lightning':
+        fill(lambda x, y: lerp(hexc('#141432'), hexc('#2A2A6A'), (y % 17) / 16))
+        bolt = ["...XX", "..XX.", ".XX..", "XXXXX", "..XX.", ".XX..", "XX...", "X...."]
+        faces(lambda fx, fy, m: [stamp(px, bolt, fx + 3, fy + 4, hexc('#FFE600')),
+                                 stamp(px, ["X"], fx + 1, fy + 2, hexc('#FFFFFF')), stamp(px, ["X"], fx + 8, fy + 13, hexc('#FFFFFF'))])
+    elif name == 'ocean':
+        def wave(x, y):
+            t = (y % 17) / 16 + 0.08 * math.sin(x * 0.8)
+            c = lerp(hexc('#7FE8FF'), hexc('#0A3A8A'), max(0, min(1, t)))
+            return hexc('#FFFFFF') if abs(((y % 17) - 4 - 1.5 * math.sin(x * 0.9))) < 0.5 else c
+        fill(wave)
+    elif name == 'checkered':
+        fill(lambda x, y: hexc('#F2F2F2') if ((x // 2) + (y // 2)) % 2 else hexc('#151515'))
+    elif name == 'watermelon':
+        def melon(x, y):
+            r = y % 17
+            if r >= 14: return hexc('#2E9A3A')
+            if r == 13: return hexc('#C8F2B0')
+            return hexc('#FF4F6A')
+        fill(melon)
+        for _ in range(30):
+            x, y = rnd.randrange(64), rnd.randrange(32)
+            if y % 17 < 12: px[x, y] = hexc('#1A1010')
+    elif name == 'neon':
+        fill(lambda x, y: hexc('#0A0614'))
+        for y in range(32):
+            for x in range(64):
+                if x % 4 == 0: px[x, y] = hexc('#FF2BD6')
+                if (y % 17) % 4 == 0: px[x, y] = hexc('#21F0FF')
     return img
 
 
 def main():
-    tools = ['pickaxe', 'axe', 'shovel', 'hoe']
-    capes = ['paw_print', 'bone', 'doglover', 'galaxy', 'sunset', 'tennis_ball', 'frost', 'royal']
+    tools = ['pickaxe', 'axe', 'shovel', 'hoe', 'sword']
+    capes = ['paw_print', 'bone', 'doglover', 'galaxy', 'sunset', 'tennis_ball', 'frost', 'royal',
+             'lava', 'rainbow', 'matrix', 'pizza', 'camo', 'lightning', 'ocean', 'checkered', 'watermelon', 'neon']
     for d in ('textures/item', 'textures/entity/dog_cape', 'models/item', 'items'):
         os.makedirs(os.path.join(OUT, d), exist_ok=True)
-    sheet = Image.new('RGBA', (16 * 8 * 4, 16 * 4 * 4 + 32 * 4 * 2 + 8), (40, 40, 48, 255))
+    sheet = Image.new('RGBA', (64 * len(SKINS), 64 * len(tools) + 8 + 64 * ((len(capes) + 3) // 4)), (40, 40, 48, 255))
     for ti, t in enumerate(tools):
         for si, s in enumerate(SKINS):
             n = 'dog_%s_%s' % (t, s); im = tool_png(t, s)
@@ -173,7 +255,7 @@ def main():
             sheet.alpha_composite(im.resize((64, 64), Image.NEAREST), (si * 64, ti * 64))
     for ci, c in enumerate(capes):
         im = cape_png(c); im.save(os.path.join(OUT, 'textures/entity/dog_cape', c + '.png'))
-        sheet.alpha_composite(im.resize((128, 64), Image.NEAREST), ((ci % 4) * 128, 256 + 8 + (ci // 4) * 64))
+        sheet.alpha_composite(im.resize((128, 64), Image.NEAREST), ((ci % 4) * 128, 64 * len(tools) + 8 + (ci // 4) * 64))
     if len(sys.argv) > 1: sheet.save(sys.argv[1])
     print('wrote', len(tools) * len(SKINS), 'tool skins and', len(capes), 'capes')
 
