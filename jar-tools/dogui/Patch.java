@@ -244,6 +244,76 @@ public class Patch {
             if (n instanceof LdcInsnNode tw && Long.valueOf(50_000_000L).equals(tw.cst)) { tw.cst = 100_000_000L; twinkle++; }
         if (twinkle != 1) throw new IllegalStateException("AtmosphereStars twinkle interval changed");
         write(stn, out.resolve(ast + ".class"));
+
+        // Doglover Sky: Spectre rebuilt and re-uploaded the sky dome and the sun corona on every frame. The original
+        // methods are kept (renamed dogRenderDomeFull / dogSunFull); the new ones draw the meshes already on the GPU
+        // while DogSky says they are fresh (dome: 20 rebuilds a second, corona: about 60).
+        String sky = "net/spectre/client/module/impl/render/AtmosphereSky";
+        String scn = "net/spectre/client/module/impl/render/SkyScenery";
+        String dsk = "net/spectre/client/module/impl/render/DogSky";
+        String meshT = "L" + skm + ";", ps = "Lcom/mojang/blaze3d/vertex/PoseStack;";
+        ClassNode skyN = read(in.resolve(sky + ".class"));
+        MethodNode domeOld = method(skyN, "renderDome", "(" + ps + ")V");
+        domeOld.name = "dogRenderDomeFull";
+        domeOld.access = (domeOld.access & ~(Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED)) | Opcodes.ACC_PRIVATE;
+        MethodNode domeNew = new MethodNode(Opcodes.ASM9, 0, "renderDome", "(" + ps + ")V", null, null);
+        {
+            InsnList dq = domeNew.instructions; LabelNode dFull = new LabelNode();
+            dq.add(new VarInsnNode(Opcodes.ALOAD, 0)); dq.add(new FieldInsnNode(Opcodes.GETFIELD, sky, "dome", meshT));
+            dq.add(new MethodInsnNode(Opcodes.INVOKESTATIC, dsk, "skipDome", "(" + meshT + ")Z", false));
+            dq.add(new JumpInsnNode(Opcodes.IFEQ, dFull));
+            dq.add(new VarInsnNode(Opcodes.ALOAD, 0)); dq.add(new FieldInsnNode(Opcodes.GETFIELD, sky, "dome", meshT));
+            dq.add(new VarInsnNode(Opcodes.ALOAD, 1)); dq.add(new InsnNode(Opcodes.FCONST_1));
+            dq.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, skm, "draw", "(" + ps + "F)V", false));
+            dq.add(new InsnNode(Opcodes.RETURN));
+            dq.add(dFull); dq.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
+            dq.add(new VarInsnNode(Opcodes.ALOAD, 0)); dq.add(new VarInsnNode(Opcodes.ALOAD, 1));
+            dq.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, sky, "dogRenderDomeFull", "(" + ps + ")V", false));
+            dq.add(new InsnNode(Opcodes.RETURN));
+        }
+        skyN.methods.add(domeNew);
+        write(skyN, out.resolve(sky + ".class"));
+
+        ClassNode scnN = read(in.resolve(scn + ".class"));
+        String sunDesc = "(" + ps + "FIF)V";
+        MethodNode sunOld = method(scnN, "sun", sunDesc);
+        int coronaDraws = 0, sunDraws = 0;
+        for (AbstractInsnNode sn0 : sunOld.instructions.toArray()) {
+            if (sn0 instanceof FieldInsnNode sf && sf.owner.equals(scn) && sf.getOpcode() == Opcodes.GETFIELD) {
+                AbstractInsnNode sNext = sf.getNext();
+                boolean psNext = sNext instanceof VarInsnNode sv && sv.getOpcode() == Opcodes.ALOAD && sv.var == 1;
+                if (psNext && sf.name.equals("corona")) coronaDraws++;
+                if (psNext && sf.name.equals("sun")) sunDraws++;
+            }
+        }
+        if (coronaDraws != 1 || sunDraws != 1) throw new IllegalStateException("SkyScenery.sun draws changed: " + coronaDraws + "/" + sunDraws);
+        sunOld.name = "dogSunFull";
+        sunOld.access = (sunOld.access & ~(Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED)) | Opcodes.ACC_PRIVATE;
+        MethodNode sunNew = new MethodNode(Opcodes.ASM9, 0, "sun", sunDesc, null, null);
+        {
+            InsnList sq = sunNew.instructions; LabelNode sFull = new LabelNode();
+            sq.add(new VarInsnNode(Opcodes.ALOAD, 0)); sq.add(new FieldInsnNode(Opcodes.GETFIELD, scn, "corona", meshT));
+            sq.add(new VarInsnNode(Opcodes.ALOAD, 0)); sq.add(new FieldInsnNode(Opcodes.GETFIELD, scn, "sun", meshT));
+            sq.add(new VarInsnNode(Opcodes.ALOAD, 0)); sq.add(new FieldInsnNode(Opcodes.GETFIELD, scn, "sunTint", "I"));
+            sq.add(new VarInsnNode(Opcodes.ILOAD, 3)); sq.add(new VarInsnNode(Opcodes.FLOAD, 2));
+            sq.add(new MethodInsnNode(Opcodes.INVOKESTATIC, dsk, "skipSun", "(" + meshT + meshT + "IIF)Z", false));
+            sq.add(new JumpInsnNode(Opcodes.IFEQ, sFull));
+            sq.add(new VarInsnNode(Opcodes.ALOAD, 0)); sq.add(new FieldInsnNode(Opcodes.GETFIELD, scn, "corona", meshT));
+            sq.add(new VarInsnNode(Opcodes.ALOAD, 1)); sq.add(new VarInsnNode(Opcodes.FLOAD, 2)); sq.add(new VarInsnNode(Opcodes.FLOAD, 4));
+            sq.add(new InsnNode(Opcodes.FMUL));
+            sq.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, skm, "draw", "(" + ps + "F)V", false));
+            sq.add(new VarInsnNode(Opcodes.ALOAD, 0)); sq.add(new FieldInsnNode(Opcodes.GETFIELD, scn, "sun", meshT));
+            sq.add(new VarInsnNode(Opcodes.ALOAD, 1)); sq.add(new VarInsnNode(Opcodes.FLOAD, 2));
+            sq.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, skm, "draw", "(" + ps + "F)V", false));
+            sq.add(new InsnNode(Opcodes.RETURN));
+            sq.add(sFull); sq.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
+            sq.add(new VarInsnNode(Opcodes.ALOAD, 0)); sq.add(new VarInsnNode(Opcodes.ALOAD, 1)); sq.add(new VarInsnNode(Opcodes.FLOAD, 2));
+            sq.add(new VarInsnNode(Opcodes.ILOAD, 3)); sq.add(new VarInsnNode(Opcodes.FLOAD, 4));
+            sq.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, scn, "dogSunFull", sunDesc, false));
+            sq.add(new InsnNode(Opcodes.RETURN));
+        }
+        scnN.methods.add(sunNew);
+        write(scnN, out.resolve(scn + ".class"));
         // Anti Vanish: DogVanishFx runs the vanished player's character across the screen (see DogVanishFx).
         String avm = "net/spectre/client/module/impl/misc/AntiVanishModule";
         String fx = "net/spectre/client/module/DogVanishFx", cmd = "(Lnet/spectre/client/module/ClientModule;)V";
