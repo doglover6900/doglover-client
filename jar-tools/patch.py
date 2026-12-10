@@ -274,6 +274,10 @@ zout.writestr('NOTICE_doglover.txt', (
     '- dog18: seven more built-in characters (Corgi, Dalmatian, Robo Dog, Hot Dog, Astronaut, Frog, Alien), ten more capes\n'
     '  (Lava, Rainbow, Matrix, Pizza, Camo, Lightning, Ocean, Checkered, Watermelon, Neon), seven more tool skins (Lava,\n'
     '  Emerald, Rainbow, Toxic, Obsidian, Neon, Pure Gold) and a Sword slot in Dog Wardrobe\'s Tools section\n'
+    '- New Visuals module \"Pet\" (PetModule, added to BuiltinModuleProvider.createModules): a pet that follows you. It is a\n'
+    '  client-only copy of a vanilla animal (dog, cat, fox, parrot, bee, allay, axolotl, frog, rabbit, pig, chicken, panda,\n'
+    '  armadillo, copper golem, turtle, sniffer) added to the client level with a negative entity id; it can\'t be clicked,\n'
+    '  hit or pushed, the server never sees it, and Entity Base Finder ignores it\n'
     '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
