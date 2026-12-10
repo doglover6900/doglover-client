@@ -119,7 +119,7 @@ public class Patch {
         }
         if (size == null || listOf == null) throw new IllegalStateException("createModules layout changed");
         int count = size.operand;
-        String[] added = {"net/spectre/client/module/impl/render/DogPackModule", "net/spectre/client/module/impl/render/PawTrailModule", "net/spectre/client/module/impl/render/DogSightModule", "net/spectre/client/module/impl/render/DogWardrobeModule"};
+        String[] added = {"net/spectre/client/module/impl/render/DogPackModule", "net/spectre/client/module/impl/render/PawTrailModule", "net/spectre/client/module/impl/render/DogSightModule", "net/spectre/client/module/impl/render/DogWardrobeModule", "net/spectre/client/module/impl/render/MediaBaseFinderModule"};
         size.operand = count + added.length;
         InsnList d = new InsnList();
         for (int i = 0; i < added.length; i++) {
