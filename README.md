@@ -30,6 +30,8 @@ Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "
 
 The 3D Character part has eleven new characters: **Dog**, **Husky**, **Pug**, **Corgi**, **Dalmatian**, **Robo Dog** (glowing eyes and an antenna), a walking **Hot Dog**, an **Astronaut**, a **Frog**, an **Alien** and a cartoon **Donald Trump**. Detail now starts on High.
 
+**Pet** (Visuals) gives you a pet that follows you around. Pick a dog, cat, fox, parrot, bee, allay, axolotl, frog, rabbit, pig, chicken, panda, armadillo, copper golem, turtle or sniffer, give it a name, make it a baby, and choose a coat and collar colour for dogs and cats. It runs after you, flying pets hover next to you, and it sits down when you stand still. Only you see it: it isn't sent to the server, and it can't be hit, pushed or clicked.
+
 **Amethyst Bypass** has a new **Min Growth** setting (Any, Medium+, Large+ or Full Cluster) so it only picks up buds that are grown that much. **Xray** now works with Sodium too (Spectre used to switch it off); with Sodium the blocks you don't list are hidden instead of faded.
 
 Tracers in every module that has them (ESP, Tracers, Storage ESP, Item ESP, Block ESP, the chunk and ore finders) are thicker (2.5 pixels; every one of those modules has a **Tracer Width** slider, and they all set the same width), and they keep drawing while the module menu or HUD editor is open.
