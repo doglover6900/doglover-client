@@ -252,7 +252,7 @@ zout.writestr('NOTICE_doglover.txt', (
     '  non-listed blocks while Sodium builds chunks and draw every face of listed blocks; with Sodium, faded blocks are hidden\n'
     '- New Visuals module "Dog Wardrobe" (DogWardrobeModule, added to BuiltinModuleProvider.createModules): it takes over the\n'
     '  Knife and 3D Character modules (DogWardrobeModule.adopt removes them from the module list and shows their settings under\n'
-    '  a Section picker; old Knife/3D Character settings are carried over once) and adds capes and pickaxe/axe/shovel/hoe skins\n'
+    '  a Section picker; old Knife/3D Character settings are carried over once) and adds capes and pickaxe/axe/shovel/hoe/sword skins\n'
     '  for your own player only: DogCapeMixin (AvatarRenderer.extractRenderState) swaps your cape texture, DogToolSkinMixin\n'
     '  (ItemModelResolver.appendItemLayers) swaps your tools\' item models (doglover.mixins.json); the cape and tool art in\n'
     '  assets/spectre/ (textures/entity/dog_cape, textures/item/dog_*, models/item, items) is painted by dogui/gen_wardrobe.py\n'
@@ -271,6 +271,9 @@ zout.writestr('NOTICE_doglover.txt', (
     '  items and shield, clear glass, almost clear pumpkin and underwater overlays\n'
     '- 3D Character: four new built-in characters made with Spectre\'s character kit (new class DogloverCharacters, added to\n'
     '  CharacterCatalog with ASM): Dog, Husky, Pug and a cartoon Donald Trump; the Detail setting now defaults to High\n'
+    '- dog18: seven more built-in characters (Corgi, Dalmatian, Robo Dog, Hot Dog, Astronaut, Frog, Alien), ten more capes\n'
+    '  (Lava, Rainbow, Matrix, Pizza, Camo, Lightning, Ocean, Checkered, Watermelon, Neon), seven more tool skins (Lava,\n'
+    '  Emerald, Rainbow, Toxic, Obsidian, Neon, Pure Gold) and a Sword slot in Dog Wardrobe\'s Tools section\n'
     '- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"\n'
     'The mod id, Java packages, config folder and share-code prefixes are unchanged.\n'
     'These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.\n'))
