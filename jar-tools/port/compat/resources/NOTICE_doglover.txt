@@ -35,6 +35,16 @@ Modified by doglover6900 on 2026-12-08. Changes:
   the vanished player's character, drawn from their skin, runs across the screen with their name, and a dog barks
 - Dog Pack: the dog idol totem is drawn at half size; part changes are applied together after 1.5 s (one resource reload)
 - Menu backdrop veil lightened so the connecting / loading screens are not almost black
+- Loading screens (LoadingScreens.draw; ASM by dogui/Patch.java): the progress bar is drawn by DogDecor as a trail of
+  paw prints with a running dog chasing a dog bone at the end of the bar
+- ESP: new "Tracer Width" setting (new class DogEsp, called from EspModule's constructor); TracerEngine draws tracer
+  lines that many pixels wide (default 2.5) instead of exactly 1 pixel
+- New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS
+  video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled
+  "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held
+  items and shield, clear glass, almost clear pumpkin and underwater overlays
+- 3D Character: four new built-in characters made with Spectre's character kit (new class DogloverCharacters, added to
+  CharacterCatalog with ASM): Dog, Husky, Pug and a cartoon Donald Trump; the Detail setting now defaults to High
 - "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"
 The mod id, Java packages, config folder and share-code prefixes are unchanged.
 These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.
