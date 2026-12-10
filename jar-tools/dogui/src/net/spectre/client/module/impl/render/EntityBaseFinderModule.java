@@ -171,7 +171,7 @@ public final class EntityBaseFinderModule extends ClientModule {
         Long2ObjectOpenHashMap<int[]> counts = new Long2ObjectOpenHashMap<>();
         Long2ObjectOpenHashMap<double[]> ys = new Long2ObjectOpenHashMap<>();
         for (Entity e : level.entitiesForRendering()) {
-            if (e == null || e.isRemoved()) continue;
+            if (e == null || e.isRemoved() || e.getId() == PetModule.PET_ID) continue;   // never count your own Doglover pet
             int c = category(e);
             if (c < 0 || !use[c].get()) continue;
             long k = ChunkPos.pack(Mth.floor(e.getX()) >> 4, Mth.floor(e.getZ()) >> 4);
