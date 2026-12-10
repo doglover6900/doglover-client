@@ -24,15 +24,17 @@ import net.spectre.client.module.setting.Setting;
 
 /**
  * Doglover: one module for everything you wear. It takes over the Knife and 3D Character modules (they leave the
- * module list and their settings show up here under "Section") and adds capes and pickaxe/axe/shovel/hoe skins.
+ * module list and their settings show up here under "Section") and adds capes and pickaxe/axe/shovel/hoe/sword skins.
  * Cosmetics are client-side: only you see them, and only on your own player and items.
  */
 public final class DogWardrobeModule extends ClientModule {
     public static volatile DogWardrobeModule active;
 
-    static final String[] CAPES = {"None", "Paw Print", "Bone", "Doglover", "Galaxy", "Sunset", "Tennis Ball", "Frost", "Royal"};
-    static final String[] SKINS = {"Default", "Bone", "Golden Paw", "Amethyst", "Ruby", "Frost", "Galaxy", "Candy"};
-    private static final String[] TOOLS = {"pickaxe", "axe", "shovel", "hoe"};
+    static final String[] CAPES = {"None", "Paw Print", "Bone", "Doglover", "Galaxy", "Sunset", "Tennis Ball", "Frost", "Royal",
+            "Lava", "Rainbow", "Matrix", "Pizza", "Camo", "Lightning", "Ocean", "Checkered", "Watermelon", "Neon"};
+    static final String[] SKINS = {"Default", "Bone", "Golden Paw", "Amethyst", "Ruby", "Frost", "Galaxy", "Candy",
+            "Lava", "Emerald", "Rainbow", "Toxic", "Obsidian", "Neon", "Pure Gold"};
+    private static final String[] TOOLS = {"pickaxe", "axe", "shovel", "hoe", "sword"};
     private static final Identifier[][] MODELS = new Identifier[TOOLS.length][SKINS.length];
     private static final ClientAsset.Texture[] CAPE_TEXTURES = new ClientAsset.Texture[CAPES.length];
 
@@ -63,7 +65,7 @@ public final class DogWardrobeModule extends ClientModule {
         knifeOn.onChange(this::apply);
         cape = addSetting("wardrobe-cape", new ModeSetting("Cape", "Paw Print", CAPES));
         cape.visibleWhen(() -> section.is("Cape"));
-        String[] names = {"Pickaxe", "Axe", "Shovel", "Hoe"};
+        String[] names = {"Pickaxe", "Axe", "Shovel", "Hoe", "Sword"};
         for (int t = 0; t < TOOLS.length; t++) {
             tools[t] = addSetting("wardrobe-" + TOOLS[t], new ModeSetting(names[t], "Default", SKINS));
             tools[t].visibleWhen(() -> section.is("Tools"));
@@ -180,7 +182,7 @@ public final class DogWardrobeModule extends ClientModule {
 
     @SuppressWarnings("unchecked")
     private static TagKey<Item>[] tagList() {
-        return new TagKey[]{ItemTags.PICKAXES, ItemTags.AXES, ItemTags.SHOVELS, ItemTags.HOES};
+        return new TagKey[]{ItemTags.PICKAXES, ItemTags.AXES, ItemTags.SHOVELS, ItemTags.HOES, ItemTags.SWORDS};
     }
 
     /** Your skin with the chosen cape (also used on an elytra), or the original skin. */
