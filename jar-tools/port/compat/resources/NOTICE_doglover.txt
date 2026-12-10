@@ -27,7 +27,8 @@ Modified by doglover6900 on 2026-12-08. Changes:
   optional settings: "Dark Bark" plays a deep dog bark (vanilla big-wolf bark and growl, pitched down) when a new sus chunk is
   found, and "Chunk Squares" draws each flagged chunk as a flat, see-through 16x16 square shown through the ground, a few blocks
   below you (or at your feet, or at sea level), red for the strongest finds through purple to blue for the weakest (alpha and
-  colour adjustable); new defaults: Simulation Distance 4, Sensitivity 1, kelp / vine / bee-nest clues off
+  colour adjustable), and "Screen Alert" shows a small pop-up with the chunk's coordinates when a new one is found; new
+  defaults: Simulation Distance 4, Sensitivity 1, kelp / vine / bee-nest clues off
 - Doglover Sky (ASM edits by dogui/Patch.java): new "Galaxy" sky palette (deep indigo sky, violet and pink nebulae);
   SkyMesh.draw passes a copy of the model-view matrix to DynamicUniforms.writeTransform (it passed the live stack, which
   made the first-person hand and held item disappear while the sky was on); stars re-twinkle every 100 ms instead of 50 ms
@@ -54,6 +55,11 @@ Modified by doglover6900 on 2026-12-08. Changes:
   for your own player only: DogCapeMixin (AvatarRenderer.extractRenderState) swaps your cape texture, DogToolSkinMixin
   (ItemModelResolver.appendItemLayers) swaps your tools' item models (doglover.mixins.json); the cape and tool art in
   assets/spectre/ (textures/entity/dog_cape, textures/item/dog_*, models/item, items) is painted by dogui/gen_wardrobe.py
+- New Base Raid module "Media Base Finder" (MediaBaseFinderModule, added to BuiltinModuleProvider.createModules): scans
+  loaded chunks for a pickable list of popular base-building blocks and marks chunks with enough of them with the same
+  see-through chunk squares as Sus Chunk Finder, plus optional tracers, bark and a "Screen Alert" pop-up;
+  valuable blocks (netherite/diamond/emerald/gold/lapis blocks, beacons, ender chests, shulker boxes...) count extra
+- Larp Blocks module removed from the module list (DogWardrobeModule.adopt drops it; the class is still in the jar)
 - New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS
   video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled
   "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held
