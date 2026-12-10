@@ -270,20 +270,44 @@ public class Patch {
 
         // ESP tracers: EspModule gets a "Tracer Width" setting (DogEsp.init) and TracerEngine draws its lines that wide
         // instead of exactly 1 pixel (nearly invisible on big fullscreen windows).
-        String esp = "net/spectre/client/module/impl/render/EspModule";
-        ClassNode en2 = read(in.resolve(esp + ".class"));
-        int espReturns = 0;
-        MethodNode espCtor = method(en2, "<init>", "()V");
-        for (AbstractInsnNode n : espCtor.instructions.toArray()) {
-            if (n.getOpcode() != Opcodes.RETURN) continue;
-            InsnList i = new InsnList();
-            i.add(new VarInsnNode(Opcodes.ALOAD, 0));
-            i.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "init", cmd, false));
-            espCtor.instructions.insertBefore(n, i);
-            espReturns++;
+        // Every module that has tracers gets the slider (they stay in sync), so the thickness can be set from any of them.
+        // Amethyst Bypass also gets "Min Growth" (DogAmethyst) and its bud checks go through it.
+        String amb = "net/spectre/client/module/impl/misc/AmethystBypassModule";
+        for (String tm : new String[]{"render/EspModule", "render/TracersModule", "render/ItemEspModule", "render/StorageEspModule",
+                "render/BlockEspModule", "render/BlockEntityDebugModule", "render/ChunkScannerModule", "render/PrimeChunkFinderModule",
+                "misc/PlayerBypassModule", "misc/AmethystBypassModule", "misc/NetheriteFinderModule"}) {
+            String cn = "net/spectre/client/module/impl/" + tm;
+            ClassNode tcn = read(in.resolve(cn + ".class"));
+            int trets = 0;
+            MethodNode tctor = method(tcn, "<init>", "()V");
+            for (AbstractInsnNode tn0 : tctor.instructions.toArray()) {
+                if (tn0.getOpcode() != Opcodes.RETURN) continue;
+                InsnList til = new InsnList();
+                til.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                til.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "init", cmd, false));
+                if (cn.equals(amb)) {
+                    til.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                    til.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogAmethyst", "init", cmd, false));
+                }
+                tctor.instructions.insertBefore(tn0, til);
+                trets++;
+            }
+            if (trets == 0) throw new IllegalStateException(cn + ".<init> has no return");
+            if (cn.equals(amb)) {
+                // Spectre's isBud / isBudLight now just ask DogAmethyst (they are also used through method references).
+                for (String[] bm : new String[][]{{"isBud", "(Lnet/minecraft/world/level/block/state/BlockState;)Z", "bud"},
+                        {"isBudLight", "(I)Z", "budLight"}}) {
+                    MethodNode tmn = method(tcn, bm[0], bm[1]);
+                    tmn.instructions.clear();
+                    tmn.tryCatchBlocks.clear();
+                    if (tmn.localVariables != null) tmn.localVariables.clear();
+                    tmn.instructions.add(new VarInsnNode(bm[1].startsWith("(I") ? Opcodes.ILOAD : Opcodes.ALOAD, 0));
+                    tmn.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogAmethyst", bm[2], bm[1], false));
+                    tmn.instructions.add(new InsnNode(Opcodes.IRETURN));
+                }
+            }
+            write(tcn, out.resolve(cn + ".class"));
         }
-        if (espReturns == 0) throw new IllegalStateException("EspModule.<init> has no return");
-        write(en2, out.resolve(esp + ".class"));
         String te = "net/spectre/client/util/TracerEngine";
         ClassNode tn = read(in.resolve(te + ".class"));
         int widths = 0;
@@ -300,6 +324,17 @@ public class Patch {
             }
         }
         if (widths != 2) throw new IllegalStateException("TracerEngine line widths changed: " + widths);
+        // Tracers also draw while the module menu / HUD editor is open (Spectre only allowed chat).
+        int screens = 0;
+        MethodNode bf = method(tn, "beginFrame", "(Lorg/joml/Matrix4fc;Lorg/joml/Matrix4fc;)V");
+        for (AbstractInsnNode n : bf.instructions.toArray()) {
+            if (n instanceof TypeInsnNode ti && ti.getOpcode() == Opcodes.INSTANCEOF && ti.desc.equals("net/minecraft/client/gui/screens/ChatScreen")) {
+                bf.instructions.set(n,
+                        new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "screenOk", "(Ljava/lang/Object;)Z", false));
+                screens++;
+            }
+        }
+        if (screens != 1) throw new IllegalStateException("TracerEngine screen check changed: " + screens);
         write(tn, out.resolve(te + ".class"));
 
         // 3D Character: four new built-in characters (DogloverCharacters) and High detail by default.
