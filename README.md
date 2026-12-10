@@ -1,7 +1,7 @@
 # Doglover Client
 
 A dog-themed build of [Spectre](https://github.com/cody-raves/Spectre) for Minecraft 26.2 and 26.3 (Fabric), by doglover6900.
-Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, adds four modules, **Dog Pack**, **Paw Trail**, **Dog Sight** and **Dog Wardrobe** (Visuals; the wardrobe holds the 3D Character and Knife modules plus capes and tool skins), gives Spectre's **Sus Chunk Finder** a dog bark and a new chunk-square look, adds a **Galaxy** sky, gives **Anti Vanish** a screen alert, adds four 3D characters, thicker ESP tracers and a dog loading bar. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
+Spectre is made by **cody-raves**. This build changes the name, theme colors, the Atmosphere "Dog Park" sky, the logo, the menu scene and the mascots, adds five modules, **Dog Pack**, **Paw Trail**, **Dog Sight** and **Dog Wardrobe** (Visuals; the wardrobe holds the 3D Character and Knife modules plus capes and tool skins) and **Media Base Finder** (Base Raid), removes the Larp Blocks module, gives Spectre's **Sus Chunk Finder** a dog bark, a screen alert and a new chunk-square look, adds a **Galaxy** sky, gives **Anti Vanish** a screen alert, adds four 3D characters, thicker ESP tracers and a dog loading bar. Everything else is Spectre 0.9.24. See [NOTICE.txt](NOTICE.txt) for the full list of changes.
 
 ## Install
 
@@ -14,7 +14,9 @@ Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "
 
 **Paw Trail** leaves fading paw prints on the ground where you walk (color, how long they last, size, and whether other players leave them too).
 
-**Sus Chunk Finder** (Base Raid) has a new look: every sus chunk shows as a flat, see-through square that you can see through the ground, a few blocks below you. Strong finds are red, weaker ones purple to blue. You can change the alpha, the height (below you, at your feet or at sea level) or pick one colour. New defaults: Simulation Distance 4, Sensitivity 1, and kelp, vine and bee-nest clues off. **Dark Bark** plays a deep dog bark when a new sus chunk is found.
+**Sus Chunk Finder** (Base Raid) has a new look: every sus chunk shows as a flat, see-through square that you can see through the ground, a few blocks below you. Strong finds are red, weaker ones purple to blue. You can change the alpha, the height (below you, at your feet or at sea level) or pick one colour. New defaults: Simulation Distance 4, Sensitivity 1, and kelp, vine and bee-nest clues off. **Dark Bark** plays a deep dog bark when a new sus chunk is found, and **Screen Alert** shows a small pop-up with the chunk's coordinates.
+
+**Media Base Finder** (Base Raid) looks through the chunks you have loaded for the blocks people build bases with: concrete, quartz, glass, smooth stone, polished stone, stripped logs, froglights, shulker boxes, ender chests, beacons and netherite, diamond, emerald, gold, iron and lapis blocks. Pick your own list with **Blocks**. A chunk with at least **Min Blocks** of them gets the same see-through square as Sus Chunk Finder (red for the most, purple to blue for fewer). Valuable blocks such as netherite or diamond blocks, beacons, ender chests and shulker boxes count extra (**Valuable Block Weight**), so even a small stash shows up. It has tracers (colour by strength or one colour, adjustable width), a dog bark and a **Screen Alert** pop-up, and the squares can sit below you, at your feet, at the blocks or at sea level.
 
 **Doglover Sky** (Visuals) has a new **Galaxy** sky palette: a deep indigo night with violet and pink nebula clouds. Your hand and held item now stay visible with any sky turned on, and the sky works in 26.3 too.
 
