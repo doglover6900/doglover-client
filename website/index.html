@@ -327,7 +327,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <article class="card dogcard">
           <div class="tags"><span class="tag new">New</span><span class="tag">Look</span></div>
           <h3>Dog loading bar</h3>
-          <p>When you load into the game, a server or your own world, the loading bar is a trail of paw prints with a running dog chasing a dog bone. Tracers in every module (ESP, Tracers, Storage ESP, Item ESP, the chunk and ore finders) are thicker now, with a <b>Tracer Width</b> setting in ESP, and they keep drawing while the module menu is open, so you can see them as you set them up.</p>
+          <p>When you load into the game, a server or your own world, the loading bar is a trail of paw prints with a running dog chasing a dog bone. Tracers in every module (ESP, Tracers, Storage ESP, Item ESP, the chunk and ore finders) are thicker now, with a <b>Tracer Width</b> slider in each of those modules, and they keep drawing while the module menu is open, so you can see them as you set them up. <b>Amethyst Bypass</b> has a new <b>Min Growth</b> setting (Any, Medium+, Large+ or Full Cluster), so it only picks up buds that are grown that much.</p>
         </article>
         <article class="card">
           <div class="tags"><span class="tag new">New</span><span class="tag">Misc</span></div>
@@ -434,9 +434,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="hash">
         <span>SHA-256 fingerprints of the jars in the latest release (v0.9.24-dog13):</span>
         <span>Minecraft 26.2, <b>doglover-client.jar</b>:</span>
-        <code>fc45f31e267a0e19998b7c7add4debdba33381fe0f4d88ee018b8e7a5a265abb</code>
+        <code>9680c884be5e5508e24e9a5f2fc78b67acd3998e6b0b6323440d003055e60ba2</code>
         <span>Minecraft 26.3, <b>doglover-client-26.3.jar</b>:</span>
-        <code>ac7551bf2ee7d09ae0d7fd1a5bbc74c1adf401686d61d95505f0a962d016d1f8</code>
+        <code>db1da9a03d0dfdd2f8fe304407bdcaca96b54aa65adc47bfb7d59dd6789b79c2</code>
         <span>To check one, open PowerShell in the folder with the jar and run <code>(Get-FileHash .\doglover-client.jar).Hash</code> (use the file's own name). The letters should match (capitals don't matter). The current fingerprints are always in <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client.jar.sha256</a> and <a href="https://github.com/doglover6900/doglover-client/blob/main/release/doglover-client-26.3.jar.sha256" target="_blank" rel="noopener" style="color:var(--accent)">release/doglover-client-26.3.jar.sha256</a>. The installers put the jar in your mods folder as <code>doglover-client-0.9.24+mc26.2.jar</code> or <code>doglover-client-0.9.24+mc26.3.jar</code>; the fingerprint is the same.</span>
       </div>
     </div>
@@ -510,7 +510,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <button class="btn x" type="button" id="srcClose" aria-label="Close">Close</button>
     <h2 id="srcTitle">Check the code</h2>
     <p class="small" style="color:var(--muted);margin:0">This is the raw code, exactly as it is on GitHub. Pick a file to read it, copy it, or open the raw file.</p>
-    <div class="srcfiles" role="tablist"><button class="tab" type="button" data-i="0" aria-selected="true">Installer (PowerShell)</button><button class="tab" type="button" data-i="1" aria-selected="false">Installer (Python)</button><button class="tab" type="button" data-i="2" aria-selected="false">Launcher app</button><button class="tab" type="button" data-i="3" aria-selected="false">Release build</button><button class="tab" type="button" data-i="4" aria-selected="false">Change list</button><button class="tab" type="button" data-i="5" aria-selected="false">DogDecor.java</button><button class="tab" type="button" data-i="6" aria-selected="false">Patch.java</button><button class="tab" type="button" data-i="7" aria-selected="false">patch.py</button><button class="tab" type="button" data-i="8" aria-selected="false">gen_menu.py</button><button class="tab" type="button" data-i="9" aria-selected="false">gen_gui.py</button><button class="tab" type="button" data-i="10" aria-selected="false">gen.py</button><button class="tab" type="button" data-i="11" aria-selected="false">build.ps1</button><button class="tab" type="button" data-i="12" aria-selected="false">Verify.java</button><button class="tab" type="button" data-i="13" aria-selected="false">26.3 port script</button><button class="tab" type="button" data-i="14" aria-selected="false">26.3 renames</button><button class="tab" type="button" data-i="15" aria-selected="false">26.3 fixes</button><button class="tab" type="button" data-i="16" aria-selected="false">Fix.java</button><button class="tab" type="button" data-i="17" aria-selected="false">Remap.java</button><button class="tab" type="button" data-i="18" aria-selected="false">ImGuiImplSdl.java</button><button class="tab" type="button" data-i="19" aria-selected="false">Compat.java</button><button class="tab" type="button" data-i="20" aria-selected="false">GlfwShim.java</button><button class="tab" type="button" data-i="21" aria-selected="false">Keys.java</button><button class="tab" type="button" data-i="22" aria-selected="false">Keyboard mixin</button><button class="tab" type="button" data-i="23" aria-selected="false">Mouse mixin</button><button class="tab" type="button" data-i="24" aria-selected="false">CompatWindowMixin.java</button><button class="tab" type="button" data-i="25" aria-selected="false">CompatShotMixin.java</button><button class="tab" type="button" data-i="26" aria-selected="false">DogPackModule.java</button><button class="tab" type="button" data-i="27" aria-selected="false">gen_dogpack.py</button><button class="tab" type="button" data-i="28" aria-selected="false">PawTrailModule.java</button><button class="tab" type="button" data-i="29" aria-selected="false">DogSusChunk.java</button><button class="tab" type="button" data-i="30" aria-selected="false">DogVanishFx.java</button><button class="tab" type="button" data-i="31" aria-selected="false">gen_night.py</button><button class="tab" type="button" data-i="32" aria-selected="false">SkyPass.java</button><button class="tab" type="button" data-i="33" aria-selected="false">CompatSkyMixin.java</button><button class="tab" type="button" data-i="34" aria-selected="false">DogSightModule.java</button><button class="tab" type="button" data-i="35" aria-selected="false">gen_dogsight.py</button><button class="tab" type="button" data-i="36" aria-selected="false">DogloverCharacters.java</button><button class="tab" type="button" data-i="37" aria-selected="false">DogEsp.java</button></div>
+    <div class="srcfiles" role="tablist"><button class="tab" type="button" data-i="0" aria-selected="true">Installer (PowerShell)</button><button class="tab" type="button" data-i="1" aria-selected="false">Installer (Python)</button><button class="tab" type="button" data-i="2" aria-selected="false">Launcher app</button><button class="tab" type="button" data-i="3" aria-selected="false">Release build</button><button class="tab" type="button" data-i="4" aria-selected="false">Change list</button><button class="tab" type="button" data-i="5" aria-selected="false">DogDecor.java</button><button class="tab" type="button" data-i="6" aria-selected="false">Patch.java</button><button class="tab" type="button" data-i="7" aria-selected="false">patch.py</button><button class="tab" type="button" data-i="8" aria-selected="false">gen_menu.py</button><button class="tab" type="button" data-i="9" aria-selected="false">gen_gui.py</button><button class="tab" type="button" data-i="10" aria-selected="false">gen.py</button><button class="tab" type="button" data-i="11" aria-selected="false">build.ps1</button><button class="tab" type="button" data-i="12" aria-selected="false">Verify.java</button><button class="tab" type="button" data-i="13" aria-selected="false">26.3 port script</button><button class="tab" type="button" data-i="14" aria-selected="false">26.3 renames</button><button class="tab" type="button" data-i="15" aria-selected="false">26.3 fixes</button><button class="tab" type="button" data-i="16" aria-selected="false">Fix.java</button><button class="tab" type="button" data-i="17" aria-selected="false">Remap.java</button><button class="tab" type="button" data-i="18" aria-selected="false">ImGuiImplSdl.java</button><button class="tab" type="button" data-i="19" aria-selected="false">Compat.java</button><button class="tab" type="button" data-i="20" aria-selected="false">GlfwShim.java</button><button class="tab" type="button" data-i="21" aria-selected="false">Keys.java</button><button class="tab" type="button" data-i="22" aria-selected="false">Keyboard mixin</button><button class="tab" type="button" data-i="23" aria-selected="false">Mouse mixin</button><button class="tab" type="button" data-i="24" aria-selected="false">CompatWindowMixin.java</button><button class="tab" type="button" data-i="25" aria-selected="false">CompatShotMixin.java</button><button class="tab" type="button" data-i="26" aria-selected="false">DogPackModule.java</button><button class="tab" type="button" data-i="27" aria-selected="false">gen_dogpack.py</button><button class="tab" type="button" data-i="28" aria-selected="false">PawTrailModule.java</button><button class="tab" type="button" data-i="29" aria-selected="false">DogSusChunk.java</button><button class="tab" type="button" data-i="30" aria-selected="false">DogVanishFx.java</button><button class="tab" type="button" data-i="31" aria-selected="false">gen_night.py</button><button class="tab" type="button" data-i="32" aria-selected="false">SkyPass.java</button><button class="tab" type="button" data-i="33" aria-selected="false">CompatSkyMixin.java</button><button class="tab" type="button" data-i="34" aria-selected="false">DogSightModule.java</button><button class="tab" type="button" data-i="35" aria-selected="false">gen_dogsight.py</button><button class="tab" type="button" data-i="36" aria-selected="false">DogloverCharacters.java</button><button class="tab" type="button" data-i="37" aria-selected="false">DogEsp.java</button><button class="tab" type="button" data-i="38" aria-selected="false">DogAmethyst.java</button></div>
     <p class="srcinfo" id="srcInfo"></p>
     <pre id="srcCode" tabindex="0"></pre>
     <div class="actions">
@@ -1186,6 +1186,10 @@ Modified by doglover6900 on 2026-12-08. Changes:
   lines that many pixels wide (default 2.5) instead of exactly 1 pixel, for every module's tracers
 - Tracers (all modules): TracerEngine.beginFrame also draws tracers while the module menu or HUD editor is open
   (DogEsp.screenOk); Spectre only allowed the chat screen
+- Tracer Width: the slider is also added to Tracers, Item ESP, Storage ESP, Block ESP, Block Entity Debug, Chunk Scanner,
+  Prime Chunk Finder, Player Bypass, Amethyst Bypass and Netherite Finder; all of them set the same width
+- Amethyst Bypass: new "Min Growth" setting (Any / Medium+ / Large+ / Full Cluster; new class DogAmethyst); its isBud and
+  isBudLight checks now skip buds that are less grown than that
 - New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS
   video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled
   "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held
@@ -1709,20 +1713,44 @@ public class Patch {
 
         // ESP tracers: EspModule gets a "Tracer Width" setting (DogEsp.init) and TracerEngine draws its lines that wide
         // instead of exactly 1 pixel (nearly invisible on big fullscreen windows).
-        String esp = "net/spectre/client/module/impl/render/EspModule";
-        ClassNode en2 = read(in.resolve(esp + ".class"));
-        int espReturns = 0;
-        MethodNode espCtor = method(en2, "<init>", "()V");
-        for (AbstractInsnNode n : espCtor.instructions.toArray()) {
-            if (n.getOpcode() != Opcodes.RETURN) continue;
-            InsnList i = new InsnList();
-            i.add(new VarInsnNode(Opcodes.ALOAD, 0));
-            i.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "init", cmd, false));
-            espCtor.instructions.insertBefore(n, i);
-            espReturns++;
+        // Every module that has tracers gets the slider (they stay in sync), so the thickness can be set from any of them.
+        // Amethyst Bypass also gets "Min Growth" (DogAmethyst) and its bud checks go through it.
+        String amb = "net/spectre/client/module/impl/misc/AmethystBypassModule";
+        for (String tm : new String[]{"render/EspModule", "render/TracersModule", "render/ItemEspModule", "render/StorageEspModule",
+                "render/BlockEspModule", "render/BlockEntityDebugModule", "render/ChunkScannerModule", "render/PrimeChunkFinderModule",
+                "misc/PlayerBypassModule", "misc/AmethystBypassModule", "misc/NetheriteFinderModule"}) {
+            String cn = "net/spectre/client/module/impl/" + tm;
+            ClassNode tcn = read(in.resolve(cn + ".class"));
+            int trets = 0;
+            MethodNode tctor = method(tcn, "<init>", "()V");
+            for (AbstractInsnNode tn0 : tctor.instructions.toArray()) {
+                if (tn0.getOpcode() != Opcodes.RETURN) continue;
+                InsnList til = new InsnList();
+                til.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                til.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogEsp", "init", cmd, false));
+                if (cn.equals(amb)) {
+                    til.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                    til.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogAmethyst", "init", cmd, false));
+                }
+                tctor.instructions.insertBefore(tn0, til);
+                trets++;
+            }
+            if (trets == 0) throw new IllegalStateException(cn + ".<init> has no return");
+            if (cn.equals(amb)) {
+                // Spectre's isBud / isBudLight now just ask DogAmethyst (they are also used through method references).
+                for (String[] bm : new String[][]{{"isBud", "(Lnet/minecraft/world/level/block/state/BlockState;)Z", "bud"},
+                        {"isBudLight", "(I)Z", "budLight"}}) {
+                    MethodNode tmn = method(tcn, bm[0], bm[1]);
+                    tmn.instructions.clear();
+                    tmn.tryCatchBlocks.clear();
+                    if (tmn.localVariables != null) tmn.localVariables.clear();
+                    tmn.instructions.add(new VarInsnNode(bm[1].startsWith("(I") ? Opcodes.ILOAD : Opcodes.ALOAD, 0));
+                    tmn.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/DogAmethyst", bm[2], bm[1], false));
+                    tmn.instructions.add(new InsnNode(Opcodes.IRETURN));
+                }
+            }
+            write(tcn, out.resolve(cn + ".class"));
         }
-        if (espReturns == 0) throw new IllegalStateException("EspModule.<init> has no return");
-        write(en2, out.resolve(esp + ".class"));
         String te = "net/spectre/client/util/TracerEngine";
         ClassNode tn = read(in.resolve(te + ".class"));
         int widths = 0;
@@ -2043,6 +2071,10 @@ zout.writestr('NOTICE_doglover.txt', (
     '  lines that many pixels wide (default 2.5) instead of exactly 1 pixel, for every module\'s tracers\n'
     '- Tracers (all modules): TracerEngine.beginFrame also draws tracers while the module menu or HUD editor is open\n'
     '  (DogEsp.screenOk); Spectre only allowed the chat screen\n'
+    '- Tracer Width: the slider is also added to Tracers, Item ESP, Storage ESP, Block ESP, Block Entity Debug, Chunk Scanner,\n'
+    '  Prime Chunk Finder, Player Bypass, Amethyst Bypass and Netherite Finder; all of them set the same width\n'
+    '- Amethyst Bypass: new \"Min Growth\" setting (Any / Medium+ / Large+ / Full Cluster; new class DogAmethyst); its isBud and\n'
+    '  isBudLight checks now skip buds that are less grown than that\n'
     '- New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS\n'
     '  video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled\n'
     '  "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held\n'
@@ -2515,7 +2547,7 @@ $fl = (Get-ChildItem "$env:APPDATA\.minecraft\libraries\net\fabricmc\fabric-load
 $fapi = (Get-ChildItem "$env:APPDATA\.minecraft\instances\Spectre-26.2\mods\fabric-api-*.jar" | Select-Object -First 1).FullName
 $rl = "$work\fabric-resource-loader-v1.jar"; $mclibs = ((Get-Content "$env:APPDATA\.minecraft\versions\26.2\26.2.json" -Raw | ConvertFrom-Json).libraries | Where-Object { $_.downloads.artifact } | ForEach-Object { "$env:APPDATA\.minecraft\libraries\$($_.downloads.artifact.path)" } | Where-Object { Test-Path $_ }) -join ';'; Add-Type -AssemblyName System.IO.Compression.FileSystem
 $fz = [IO.Compression.ZipFile]::OpenRead($fapi); [IO.Compression.ZipFileExtensions]::ExtractToFile(($fz.Entries | Where-Object FullName -match 'fabric-resource-loader-v1-.*\.jar$'), $rl, $true); $fz.Dispose()
-& "$jdk\javac.exe" --release 25 -nowarn -cp "$ox;$mc;$fl;$rl;$mclibs" -d "$work\decor" "$tools\dogui\src\net\spectre\client\module\impl\render\DogPackModule.java" "$tools\dogui\src\net\spectre\client\module\impl\render\PawTrailModule.java" "$tools\dogui\src\net\spectre\client\module\DogSusChunk.java" "$tools\dogui\src\net\spectre\client\module\DogVanishFx.java" "$tools\dogui\src\net\spectre\client\module\DogEsp.java" "$tools\dogui\src\net\spectre\client\module\impl\render\DogSightModule.java" "$tools\dogui\src\net\spectre\client\module\impl\render\character\designs\DogloverCharacters.java"; if ($LASTEXITCODE) { throw 'javac Doglover modules failed' }
+& "$jdk\javac.exe" --release 25 -nowarn -cp "$ox;$mc;$fl;$rl;$mclibs" -d "$work\decor" "$tools\dogui\src\net\spectre\client\module\impl\render\DogPackModule.java" "$tools\dogui\src\net\spectre\client\module\impl\render\PawTrailModule.java" "$tools\dogui\src\net\spectre\client\module\DogSusChunk.java" "$tools\dogui\src\net\spectre\client\module\DogVanishFx.java" "$tools\dogui\src\net\spectre\client\module\DogEsp.java" "$tools\dogui\src\net\spectre\client\module\DogAmethyst.java" "$tools\dogui\src\net\spectre\client\module\impl\render\DogSightModule.java" "$tools\dogui\src\net\spectre\client\module\impl\render\character\designs\DogloverCharacters.java"; if ($LASTEXITCODE) { throw 'javac Doglover modules failed' }
 & $py -I "$tools\dogui\gen_dogpack.py" $mc "$na\dogpack"; if ($LASTEXITCODE) { throw 'gen_dogpack failed' }
 & $py -I "$tools\dogui\gen_dogsight.py" $mc "$na\dogsight"; if ($LASTEXITCODE) { throw 'gen_dogsight failed' }
 & "$jdk\javac.exe" --release 25 -cp $asm -d "$work\patch" "$tools\dogui\Patch.java" "$tools\dogui\Verify.java"; if ($LASTEXITCODE) { throw 'javac Patch failed' }
@@ -2527,7 +2559,7 @@ Copy-Item "$work\decor\net" "$na\classes" -Recurse -Force
 & $py -I "$tools\dogui\gen_night.py" $na | Out-Null; if ($LASTEXITCODE) { throw 'gen_night failed' }
 $out = Join-Path (Split-Path (Split-Path $tools)) 'build\tmp.jar'
 & $py -I "$tools\patch.py" $Orig $out | Out-Null
-& "$jdk\java.exe" -cp "$asm;$work\patch" Verify $out net/spectre/client/gui/WorkspaceMascot.class net/spectre/client/gui/ClickGuiRenderer.class net/spectre/client/gui/SurfaceBackground.class net/spectre/client/gui/DogDecor.class net/spectre/client/gui/mainmenu/DuskScene.class net/spectre/client/gui/HudChrome.class net/spectre/client/module/BuiltinModuleProvider.class net/spectre/client/module/impl/render/DogPackModule.class net/spectre/client/module/impl/render/PawTrailModule.class 'net/spectre/client/module/impl/render/PawTrailModule$PawPrint.class' net/spectre/client/module/DogSusChunk.class net/spectre/client/module/DogVanishFx.class net/spectre/client/module/impl/misc/AntiVanishModule.class net/spectre/client/module/impl/render/SusChunkFinderModule.class net/spectre/client/module/impl/render/SkyMesh.class net/spectre/client/module/DogEsp.class net/spectre/client/module/impl/render/DogSightModule.class net/spectre/client/util/TracerEngine.class net/spectre/client/module/impl/render/EspModule.class net/spectre/client/module/impl/render/character/CharacterCatalog.class net/spectre/client/module/impl/render/character/CharacterModule.class net/spectre/client/gui/LoadingScreens.class 'net/spectre/client/module/impl/render/character/designs/DogloverCharacters$DonaldTrump.class' 'net/spectre/client/module/impl/render/character/designs/DogloverCharacters$Dog.class'
+& "$jdk\java.exe" -cp "$asm;$work\patch" Verify $out net/spectre/client/gui/WorkspaceMascot.class net/spectre/client/gui/ClickGuiRenderer.class net/spectre/client/gui/SurfaceBackground.class net/spectre/client/gui/DogDecor.class net/spectre/client/gui/mainmenu/DuskScene.class net/spectre/client/gui/HudChrome.class net/spectre/client/module/BuiltinModuleProvider.class net/spectre/client/module/impl/render/DogPackModule.class net/spectre/client/module/impl/render/PawTrailModule.class 'net/spectre/client/module/impl/render/PawTrailModule$PawPrint.class' net/spectre/client/module/DogSusChunk.class net/spectre/client/module/DogVanishFx.class net/spectre/client/module/impl/misc/AntiVanishModule.class net/spectre/client/module/impl/render/SusChunkFinderModule.class net/spectre/client/module/impl/render/SkyMesh.class net/spectre/client/module/DogEsp.class net/spectre/client/module/DogAmethyst.class net/spectre/client/module/impl/misc/AmethystBypassModule.class net/spectre/client/module/impl/render/TracersModule.class net/spectre/client/module/impl/render/DogSightModule.class net/spectre/client/util/TracerEngine.class net/spectre/client/module/impl/render/EspModule.class net/spectre/client/module/impl/render/character/CharacterCatalog.class net/spectre/client/module/impl/render/character/CharacterModule.class net/spectre/client/gui/LoadingScreens.class 'net/spectre/client/module/impl/render/character/designs/DogloverCharacters$DonaldTrump.class' 'net/spectre/client/module/impl/render/character/designs/DogloverCharacters$Dog.class'
 if ($LASTEXITCODE) { throw 'Verify failed' }
 "built $out ($((Get-Item $out).Length) bytes)"
 </script>
@@ -5947,19 +5979,35 @@ package net.spectre.client.module;
 import net.spectre.client.module.setting.NumberSetting;
 
 public final class DogEsp {
-    private static NumberSetting width;
+    // Every module with tracers gets its own "Tracer Width" slider; they all control the same line width, so moving
+    // one moves the others.
+    private static final java.util.List<NumberSetting> widths = new java.util.ArrayList<>();
+    private static float current = -1F;
+    private static boolean syncing;
 
     private DogEsp() {}
 
     public static void init(ClientModule module) {
-        width = module.addSetting("dog-tracer-width", new NumberSetting("Tracer Width", 2.5F, 1.0F, 6.0F));
-        width.step(0.5F);
+        NumberSetting w = module.addSetting("dog-tracer-width", new NumberSetting("Tracer Width", 2.5F, 1.0F, 6.0F));
+        w.step(0.5F);
+        widths.add(w);
+        w.onChange(() -> {
+            if (syncing) return;
+            syncing = true;
+            try {
+                current = w.get();
+                for (NumberSetting o : widths) if (o != w && o.get() != current) o.set(current);
+            } finally {
+                syncing = false;
+            }
+        });
     }
 
-    /** Tracer line width in screen pixels (used for ESP tracers and the Tracers module's lines). */
+    /** Tracer line width in screen pixels, used by every module's tracers. */
     public static float width() {
-        NumberSetting w = width;
-        return w == null ? 2.5F : Math.max(1.0F, w.get());
+        float c = current;
+        if (c < 0F) c = widths.isEmpty() ? 2.5F : widths.get(0).get();
+        return Math.max(1.0F, c);
     }
 
     /**
@@ -5971,6 +6019,72 @@ public final class DogEsp {
         return screen instanceof net.minecraft.client.gui.screens.ChatScreen
                 || screen instanceof net.spectre.client.gui.ImGuiScreen
                 || screen instanceof net.spectre.client.gui.HudEditorScreen;
+    }
+}
+</script>
+<script type="text/plain" id="src38">
+// Doglover Client (new file, not part of Spectre): "Min Growth" for Amethyst Bypass.
+// Spectre's Amethyst Bypass picked up every amethyst bud (small, medium, large) and, in Light mode, every bud glow.
+// dogui/Patch.java makes AmethystBypassModule call init() at the end of its constructor and swaps its isBud /
+// isBudLight checks for bud() / budLight() below, so you can choose how grown a bud has to be before it's shown.
+// Bud glow (block light) in vanilla: small bud 1, medium 2, large 4, full cluster 5.
+package net.spectre.client.module;
+
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.spectre.client.module.setting.ModeSetting;
+
+public final class DogAmethyst {
+    private static final String ANY = "Any";
+    private static final String MEDIUM = "Medium+";
+    private static final String LARGE = "Large+";
+    private static final String CLUSTER = "Full Cluster";
+    private static ModeSetting growth;
+
+    private DogAmethyst() {}
+
+    public static void init(ClientModule module) {
+        growth = module.addSetting("dog-min-growth", new ModeSetting("Min Growth", ANY, ANY, MEDIUM, LARGE, CLUSTER));
+        // rescan with the new choice
+        growth.onChange(() -> {
+            try {
+                java.lang.reflect.Method m = module.getClass().getDeclaredMethod("restart");
+                m.setAccessible(true);
+                m.invoke(module);
+            } catch (ReflectiveOperationException ignored) {
+            }
+        });
+    }
+
+    /** 0 = any bud (Spectre's behaviour), 1 = medium and up, 2 = large and up, 3 = full clusters only. */
+    private static int level() {
+        ModeSetting g = growth;
+        if (g == null) return 0;
+        String s = g.get();
+        return CLUSTER.equals(s) ? 3 : LARGE.equals(s) ? 2 : MEDIUM.equals(s) ? 1 : 0;
+    }
+
+    /** Replaces AmethystBypassModule.isBud (Bypass mode: bud blocks leaking through anti-xray). */
+    public static boolean bud(BlockState state) {
+        Block b = state.getBlock();
+        switch (level()) {
+            case 0: return b == Blocks.SMALL_AMETHYST_BUD || b == Blocks.MEDIUM_AMETHYST_BUD || b == Blocks.LARGE_AMETHYST_BUD;
+            case 1: return b == Blocks.MEDIUM_AMETHYST_BUD || b == Blocks.LARGE_AMETHYST_BUD || b == Blocks.AMETHYST_CLUSTER;
+            case 2: return b == Blocks.LARGE_AMETHYST_BUD || b == Blocks.AMETHYST_CLUSTER;
+            default: return b == Blocks.AMETHYST_CLUSTER;
+        }
+    }
+
+    /** Replaces AmethystBypassModule.isBudLight (Light mode: the glow a hidden bud gives off). */
+    public static boolean budLight(int light) {
+        if (light != 1 && light != 2 && light != 4 && light != 5) return false;
+        switch (level()) {
+            case 0: return true;
+            case 1: return light >= 2;
+            case 2: return light >= 4;
+            default: return light == 5;
+        }
     }
 }
 </script>
@@ -6869,7 +6983,7 @@ if __name__ == "__main__":
 
 <script>
 (function () {
-  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches both jars to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line, including the 26.3 port."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}, {"path": "jar-tools/port/port.ps1", "about": "Turns the 26.2 jar into the 26.3 jar: renames, fixes, then checks every Minecraft reference."}, {"path": "jar-tools/port/mc26.3.map", "about": "Classes Minecraft 26.3 moved or renamed, and the fabric.mod.json version changes."}, {"path": "jar-tools/port/mc26.3.fixes", "about": "Every code change for 26.3, one rule per line, including the features turned off."}, {"path": "jar-tools/port/Fix.java", "about": "Applies the 26.3 fixes to the compiled classes."}, {"path": "jar-tools/port/Remap.java", "about": "Applies the 26.3 renames."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/ImGuiImplSdl.java", "about": "New for 26.3: feeds keyboard, mouse and screen size to the client's menus (26.3 dropped GLFW for SDL3)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Compat.java", "about": "New for 26.3: small helpers for methods Minecraft 26.3 changed (input, swing, rendering)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/GlfwShim.java", "about": "New for 26.3: answers the client's old GLFW calls (key and mouse state) using 26.3's input."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Keys.java", "about": "New for 26.3: key code tables between GLFW, SDL and the menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatKeyboardMixin.java", "about": "New for 26.3: passes key presses and typing to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatMouseMixin.java", "about": "New for 26.3: passes clicks, scrolling and the cursor to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatWindowMixin.java", "about": "New for 26.3: puts the paw icon on the game window (26.3 sets icons through SDL)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatShotMixin.java", "about": "Test builds only: saves a screenshot for automated checks. Does nothing in normal play."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogPackModule.java", "about": "New code added to the client: the Dog Pack module, which switches each bundled dog texture pack part on and off."}, {"path": "jar-tools/dogui/gen_dogpack.py", "about": "Paints the Dog Pack textures, one small pack per part (paws, bones, paw crosshair, tennis balls, dog totem, bone bow, dog bed, dog sun...)."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/PawTrailModule.java", "about": "New code added to the client: the Paw Trail module, which leaves fading paw prints where you walk."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogSusChunk.java", "about": "New code added to the client: the Sus Chunk Finder squares look, its default settings and the Dark Bark."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogVanishFx.java", "about": "New code added to the client: the Anti Vanish screen alert that runs the vanished player's character across your screen."}, {"path": "jar-tools/dogui/gen_night.py", "about": "Paints the main menu and loading-screen backdrop: the night scene from this website (moon, stars, pines and paws)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/SkyPass.java", "about": "26.3 only: lets Doglover Sky draw inside Minecraft 26.3's single sky render pass."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatSkyMixin.java", "about": "26.3 only: hooks SkyPass into the sky renderer and Doglover Sky's meshes."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogSightModule.java", "about": "New code added to the client: the Dog Sight module (low graphics for FPS and the optional PvP pack)."}, {"path": "jar-tools/dogui/gen_dogsight.py", "about": "Makes the Dog Sight PvP pack: lower fire, smaller held items and shield, clear glass and pumpkin view."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/character/designs/DogloverCharacters.java", "about": "New code added to the client: the Dog, Husky, Pug and Donald Trump 3D characters."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogEsp.java", "about": "New code added to the client: the ESP Tracer Width setting."}];
+  var META = [{"path": "Doglover6900Installer.ps1", "about": "What the Windows install command runs."}, {"path": "Doglover6900Installer.py", "about": "Source of Doglover-Installer.exe."}, {"path": "Doglover-Launcher.py", "about": "Source of Doglover-Launcher.exe."}, {"path": ".github/workflows/build.yml", "about": "How GitHub builds the .exe files and attaches both jars to each release."}, {"path": "NOTICE.txt", "about": "Every change made to Spectre, line by line, including the 26.3 port."}, {"path": "jar-tools/dogui/src/net/spectre/client/gui/DogDecor.java", "about": "New code added to the client: it only draws the dog, paw prints and backgrounds."}, {"path": "jar-tools/dogui/Patch.java", "about": "Hooks DogDecor into Spectre's menu, HUD and workspace drawing."}, {"path": "jar-tools/patch.py", "about": "Renames text and swaps in the dog pictures."}, {"path": "jar-tools/dogui/gen_menu.py", "about": "Paints the dog-park main menu picture."}, {"path": "jar-tools/dogui/gen_gui.py", "about": "Paints the dog mascot and module menu pictures."}, {"path": "jar-tools/gen.py", "about": "Paints the logo and other dog artwork."}, {"path": "jar-tools/build.ps1", "about": "Runs all the steps above to build the jar."}, {"path": "jar-tools/dogui/Verify.java", "about": "Checks the changed code is valid before the jar is built."}, {"path": "jar-tools/port/port.ps1", "about": "Turns the 26.2 jar into the 26.3 jar: renames, fixes, then checks every Minecraft reference."}, {"path": "jar-tools/port/mc26.3.map", "about": "Classes Minecraft 26.3 moved or renamed, and the fabric.mod.json version changes."}, {"path": "jar-tools/port/mc26.3.fixes", "about": "Every code change for 26.3, one rule per line, including the features turned off."}, {"path": "jar-tools/port/Fix.java", "about": "Applies the 26.3 fixes to the compiled classes."}, {"path": "jar-tools/port/Remap.java", "about": "Applies the 26.3 renames."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/ImGuiImplSdl.java", "about": "New for 26.3: feeds keyboard, mouse and screen size to the client's menus (26.3 dropped GLFW for SDL3)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Compat.java", "about": "New for 26.3: small helpers for methods Minecraft 26.3 changed (input, swing, rendering)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/GlfwShim.java", "about": "New for 26.3: answers the client's old GLFW calls (key and mouse state) using 26.3's input."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/Keys.java", "about": "New for 26.3: key code tables between GLFW, SDL and the menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatKeyboardMixin.java", "about": "New for 26.3: passes key presses and typing to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatMouseMixin.java", "about": "New for 26.3: passes clicks, scrolling and the cursor to the client's menus."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatWindowMixin.java", "about": "New for 26.3: puts the paw icon on the game window (26.3 sets icons through SDL)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatShotMixin.java", "about": "Test builds only: saves a screenshot for automated checks. Does nothing in normal play."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogPackModule.java", "about": "New code added to the client: the Dog Pack module, which switches each bundled dog texture pack part on and off."}, {"path": "jar-tools/dogui/gen_dogpack.py", "about": "Paints the Dog Pack textures, one small pack per part (paws, bones, paw crosshair, tennis balls, dog totem, bone bow, dog bed, dog sun...)."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/PawTrailModule.java", "about": "New code added to the client: the Paw Trail module, which leaves fading paw prints where you walk."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogSusChunk.java", "about": "New code added to the client: the Sus Chunk Finder squares look, its default settings and the Dark Bark."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogVanishFx.java", "about": "New code added to the client: the Anti Vanish screen alert that runs the vanished player's character across your screen."}, {"path": "jar-tools/dogui/gen_night.py", "about": "Paints the main menu and loading-screen backdrop: the night scene from this website (moon, stars, pines and paws)."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/SkyPass.java", "about": "26.3 only: lets Doglover Sky draw inside Minecraft 26.3's single sky render pass."}, {"path": "jar-tools/port/compat/src/net/spectre/client/compat/mixin/CompatSkyMixin.java", "about": "26.3 only: hooks SkyPass into the sky renderer and Doglover Sky's meshes."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/DogSightModule.java", "about": "New code added to the client: the Dog Sight module (low graphics for FPS and the optional PvP pack)."}, {"path": "jar-tools/dogui/gen_dogsight.py", "about": "Makes the Dog Sight PvP pack: lower fire, smaller held items and shield, clear glass and pumpkin view."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/impl/render/character/designs/DogloverCharacters.java", "about": "New code added to the client: the Dog, Husky, Pug and Donald Trump 3D characters."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogEsp.java", "about": "New code added to the client: the ESP Tracer Width setting."}, {"path": "jar-tools/dogui/src/net/spectre/client/module/DogAmethyst.java", "about": "New code added to the client: Amethyst Bypass's Min Growth setting."}];
   var RAW = "https://raw.githubusercontent.com/doglover6900/doglover-client/main/";
   var veil = document.getElementById("srcVeil"), pre = document.getElementById("srcCode"),
       info = document.getElementById("srcInfo"), raw = document.getElementById("srcRaw"),
