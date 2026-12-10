@@ -100,6 +100,102 @@ public final class DogDecor {
         }
     }
 
+    // ---- Loading gauge (LoadingScreens.draw: dogui/Patch.java swaps its two addLine calls and the addQuadFilled head
+    // for the three methods below, with the same arguments). A dog bone waits at the end of the bar, the filled part is
+    // a trail of paw prints, and a running dog at the progress head chases the bone.
+    private static float gaugeX0, gaugeX1, gaugeY;
+
+    private static int gc(int argb, float alpha) { return SpectreWidgets.c(SpectreDraw.col(argb, alpha)); }
+
+    private static float alphaOf(int col) { return ((col >>> 24) & 255) / 255f; }
+
+    /** Track (was a faint line): faint dotted path plus the bone at the far end. */
+    public static void gaugeTrack(ImDrawList dl, float x1, float y1, float x2, float y2, int col, float thick) {
+        gaugeX0 = x1; gaugeX1 = x2; gaugeY = y1;
+        float a = Math.min(1f, alphaOf(col) / 0.18f);
+        float u = Math.max(0.6f, thick / 1.5f);
+        for (float x = x1; x < x2 - 16f * u; x += 6f * u)
+            dl.addCircleFilled(x, y1, 0.9f * u, gc(0xFFFFE0B0, 0.22f * a));
+        float t = seconds();
+        float wob = (float) Math.sin(t * 5.0) * 1.2f * u;
+        bone(dl, x2 - 9f * u, y1 - 1.5f * u + wob, u * 1.3f, a);
+    }
+
+    /** Filled part (was a bright line): paw prints from the start to the progress head. */
+    public static void gaugeFill(ImDrawList dl, float x1, float y1, float x2, float y2, int col, float thick) {
+        float a = Math.max(0.35f, Math.min(1f, alphaOf(col)));
+        float u = Math.max(0.6f, thick / 1.5f);
+        ThemeImages.Texture tex = SpectreDraw.texture(SpectreBrand.LOGO_RESOURCE);
+        float step = 9f * u, s = 5.2f * u;
+        int i = 0;
+        for (float x = x1 + step * 0.5f; x < x2 - 14f * u; x += step, i++) {
+            float py = y1 + ((i & 1) == 0 ? -1.8f : 1.8f) * u;
+            if (tex != null)
+                dl.addImage((long) tex.id(), x - s * 0.5f, py - s * 0.5f, x + s * 0.5f, py + s * 0.5f, 0f, 0f, 1f, 1f, gc(0xFFFFB347, 0.9f * a));
+            else
+                dl.addCircleFilled(x, py, s * 0.4f, gc(0xFFFFB347, 0.9f * a));
+        }
+    }
+
+    /** Progress head (was a small diamond): a running dog chasing the bone. */
+    public static void gaugeHead(ImDrawList dl, float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4, int col) {
+        float cx = (x1 + x2 + x3 + x4) * 0.25f, cy = (y1 + y2 + y3 + y4) * 0.25f;
+        float size = Math.max(Math.abs(x1 - x3), Math.abs(y2 - y4)) + Math.max(Math.abs(x2 - x4), Math.abs(y1 - y3));
+        float u = Math.max(0.6f, size / 7f) * 1.1f;
+        float a = Math.max(0.35f, Math.min(1f, alphaOf(col)));
+        // keep the dog behind the bone
+        if (gaugeX1 > gaugeX0) cx = Math.min(cx, gaugeX1 - 30f * u);
+        dog(dl, cx, cy + 4f * u, u, a);
+    }
+
+    private static void bone(ImDrawList dl, float cx, float cy, float u, float a) {
+        int fill = gc(0xFFFFF4E0, a), edge = gc(0xFF8A5A2E, 0.9f * a);
+        float hl = 6.5f * u, r = 2.6f * u, h = 1.7f * u;
+        for (int pass = 0; pass < 2; pass++) {
+            float g = pass == 0 ? 0.9f * u : 0f;
+            int c = pass == 0 ? edge : fill;
+            dl.addRectFilled(cx - hl - g, cy - h - g, cx + hl + g, cy + h + g, c, h);
+            dl.addCircleFilled(cx - hl, cy - r * 0.75f, r + g, c);
+            dl.addCircleFilled(cx - hl, cy + r * 0.75f, r + g, c);
+            dl.addCircleFilled(cx + hl, cy - r * 0.75f, r + g, c);
+            dl.addCircleFilled(cx + hl, cy + r * 0.75f, r + g, c);
+        }
+    }
+
+    /** Side view of a running golden dog facing right; (cx, cy) is where its paws touch the bar. */
+    private static void dog(ImDrawList dl, float cx, float cy, float u, float a) {
+        float t = seconds() * 1.0f;
+        float ph = t * 13f;
+        float bob = Math.abs((float) Math.sin(ph)) * 1.6f * u;
+        float by = cy - bob;
+        int fur = gc(0xFFD89A4A, a), dark = gc(0xFFA8692A, a), cream = gc(0xFFF3D9A6, a), ink = gc(0xFF2A1A10, a);
+        float leg = 6.5f * u, lw = 1.9f * u;
+        // far legs (darker), then tail, body, near legs, head
+        legPair(dl, cx + 5f * u, by - 7f * u, leg, lw, ph + 1.2f, dark);
+        legPair(dl, cx - 6f * u, by - 7f * u, leg, lw, ph + 2.6f, dark);
+        float wag = (float) Math.sin(t * 22f) * 2.2f * u;
+        dl.addLine(cx - 9f * u, by - 11.5f * u, cx - 14f * u, by - 16.5f * u + wag, fur, 2.2f * u);
+        dl.addRectFilled(cx - 10f * u, by - 14.5f * u, cx + 8f * u, by - 6f * u, fur, 4.2f * u);
+        dl.addRectFilled(cx - 2f * u, by - 9f * u, cx + 7f * u, by - 6f * u, cream, 2.5f * u);
+        legPair(dl, cx + 5f * u, by - 7f * u, leg, lw, ph, fur);
+        legPair(dl, cx - 6f * u, by - 7f * u, leg, lw, ph + 1.4f, fur);
+        float hx = cx + 9.5f * u, hy = by - 15.5f * u;
+        dl.addCircleFilled(hx, hy, 4.3f * u, fur);
+        dl.addRectFilled(hx + 1.5f * u, hy - 0.8f * u, hx + 7.2f * u, hy + 3.0f * u, cream, 1.8f * u);
+        dl.addCircleFilled(hx + 7.0f * u, hy - 0.1f * u, 1.25f * u, ink);
+        dl.addCircleFilled(hx + 1.6f * u, hy - 1.6f * u, 0.85f * u, ink);
+        dl.addCircleFilled(hx + 4.0f * u, hy + 3.6f * u + bob * 0.3f, 1.1f * u, gc(0xFFE86A7A, a));
+        float ear = (float) Math.sin(ph) * 1.2f * u;
+        dl.addTriangleFilled(hx - 2.8f * u, hy - 3.0f * u, hx + 0.2f * u, hy - 3.8f * u, hx - 3.8f * u + ear, hy + 3.4f * u, dark);
+    }
+
+    private static void legPair(ImDrawList dl, float x, float y, float len, float w, float phase, int col) {
+        float sw = (float) Math.sin(phase) * 0.75f;
+        float ex = x + (float) Math.sin(sw) * len, ey = y + (float) Math.cos(sw) * len;
+        dl.addLine(x, y, ex, ey, col, w);
+        dl.addCircleFilled(ex + w * 0.3f, ey, w * 0.65f, col);
+    }
+
     /** Dog-park artwork filling the module workspace frame. */
     public static void workspace(ImDrawList dl, float x, float y, float w, float h, float alpha) {
         if (alpha <= 0.01f || w <= 1f || h <= 1f) return;
