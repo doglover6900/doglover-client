@@ -41,6 +41,10 @@ Modified by doglover6900 on 2026-12-08. Changes:
   lines that many pixels wide (default 2.5) instead of exactly 1 pixel, for every module's tracers
 - Tracers (all modules): TracerEngine.beginFrame also draws tracers while the module menu or HUD editor is open
   (DogEsp.screenOk); Spectre only allowed the chat screen
+- Tracer Width: the slider is also added to Tracers, Item ESP, Storage ESP, Block ESP, Block Entity Debug, Chunk Scanner,
+  Prime Chunk Finder, Player Bypass, Amethyst Bypass and Netherite Finder; all of them set the same width
+- Amethyst Bypass: new "Min Growth" setting (Any / Medium+ / Large+ / Full Cluster; new class DogAmethyst); its isBud and
+  isBudLight checks now skip buds that are less grown than that
 - New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS
   video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled
   "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held

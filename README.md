@@ -24,7 +24,9 @@ Pick **26.2** or **26.3** in the launcher. It adds a "Doglover Client 26.2" or "
 
 **3D Character** has four new characters: **Dog**, **Husky**, **Pug** and a cartoon **Donald Trump**. Detail now starts on High.
 
-Tracers in every module that has them (ESP, Tracers, Storage ESP, Item ESP, Block ESP, the chunk and ore finders) are thicker (2.5 pixels, change it with **Tracer Width** in ESP), and they keep drawing while the module menu or HUD editor is open.
+**Amethyst Bypass** has a new **Min Growth** setting (Any, Medium+, Large+ or Full Cluster) so it only picks up buds that are grown that much.
+
+Tracers in every module that has them (ESP, Tracers, Storage ESP, Item ESP, Block ESP, the chunk and ore finders) are thicker (2.5 pixels; every one of those modules has a **Tracer Width** slider, and they all set the same width), and they keep drawing while the module menu or HUD editor is open.
 
 The main menu and loading screens show the night scene from the website (moon, stars, pines and floating paws), and the loading bar is a paw-print trail with a dog chasing a dog bone.
 
