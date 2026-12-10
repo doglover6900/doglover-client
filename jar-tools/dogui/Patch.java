@@ -119,7 +119,7 @@ public class Patch {
         }
         if (size == null || listOf == null) throw new IllegalStateException("createModules layout changed");
         int count = size.operand;
-        String[] added = {"net/spectre/client/module/impl/render/DogPackModule", "net/spectre/client/module/impl/render/PawTrailModule", "net/spectre/client/module/impl/render/DogSightModule"};
+        String[] added = {"net/spectre/client/module/impl/render/DogPackModule", "net/spectre/client/module/impl/render/PawTrailModule", "net/spectre/client/module/impl/render/DogSightModule", "net/spectre/client/module/impl/render/DogWardrobeModule"};
         size.operand = count + added.length;
         InsnList d = new InsnList();
         for (int i = 0; i < added.length; i++) {
@@ -129,6 +129,8 @@ public class Patch {
             d.add(new InsnNode(Opcodes.AASTORE));
         }
         create.instructions.insertBefore(listOf, d);
+        // Dog Wardrobe adopts the Knife and 3D Character modules (they leave the list; their settings move into the wardrobe)
+        create.instructions.insert(listOf, new MethodInsnNode(Opcodes.INVOKESTATIC, "net/spectre/client/module/impl/render/DogWardrobeModule", "adopt", "(Ljava/util/List;)Ljava/util/List;", false));
         write(bn, out.resolve(bp));
 
         // Sus Chunk Finder: Doglover's Dark Bark, chunk squares and default settings (net/spectre/client/module/DogSusChunk).
