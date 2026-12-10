@@ -1,42 +1,73 @@
-// Doglover Client (new file, not part of Spectre): thicker ESP tracers.
+// Doglover Client (new file, not part of Spectre): tracer thickness and colour for every module that draws tracers.
 // Spectre's TracerEngine drew every tracer exactly 1 pixel wide, which is almost invisible on a large fullscreen
-// window (and with a white tracer colour). dogui/Patch.java makes EspModule call init() at the end of its
-// constructor (adds the "Tracer Width" setting) and makes TracerEngine.draw/stem use width() instead of 1 pixel.
+// window (and with a white tracer colour). dogui/Patch.java makes each tracer module call init() at the end of its
+// constructor, wraps its onRender3D in begin(this) / end(), and makes TracerEngine.draw/stem use width() instead of
+// 1 pixel and pass their colour through color().
+// Each module has its own "Tracer Width"; modules without a tracer colour option of their own also get
+// "Custom Tracer Color" + "Tracer Color".
 // This class lives in net.spectre.client.module so it can use ClientModule's protected addSetting.
 package net.spectre.client.module;
 
+import net.spectre.client.module.setting.BooleanSetting;
+import net.spectre.client.module.setting.ColorSetting;
 import net.spectre.client.module.setting.NumberSetting;
+import net.spectre.client.module.setting.Setting;
 
 public final class DogEsp {
-    // Every module with tracers gets its own "Tracer Width" slider; they all control the same line width, so moving
-    // one moves the others.
-    private static final java.util.List<NumberSetting> widths = new java.util.ArrayList<>();
-    private static float current = -1F;
-    private static boolean syncing;
+    private static final class Opts {
+        NumberSetting width;
+        BooleanSetting custom;
+        ColorSetting color;
+    }
+
+    private static final java.util.Map<ClientModule, Opts> opts = new java.util.IdentityHashMap<>();
+    /** The module whose tracers are being drawn right now (null outside a tracer module's render). */
+    private static Opts current;
 
     private DogEsp() {}
 
     public static void init(ClientModule module) {
-        NumberSetting w = module.addSetting("dog-tracer-width", new NumberSetting("Tracer Width", 2.5F, 1.0F, 6.0F));
-        w.step(0.5F);
-        widths.add(w);
-        w.onChange(() -> {
-            if (syncing) return;
-            syncing = true;
-            try {
-                current = w.get();
-                for (NumberSetting o : widths) if (o != w && o.get() != current) o.set(current);
-            } finally {
-                syncing = false;
-            }
-        });
+        if (opts.containsKey(module)) return;
+        Opts o = new Opts();
+        boolean hasColor = false;
+        for (Setting s : module.settings()) {
+            String id = s.id() == null ? "" : s.id().toLowerCase(java.util.Locale.ROOT);
+            String name = s.name() == null ? "" : s.name().toLowerCase(java.util.Locale.ROOT);
+            if (id.contains("tracer-color") || name.contains("tracer color")) hasColor = true;
+        }
+        o.width = module.addSetting("dog-tracer-width", new NumberSetting("Tracer Width", 2.5F, 1.0F, 6.0F));
+        o.width.step(0.5F);
+        if (!hasColor) {
+            BooleanSetting custom = module.addSetting("dog-tracer-custom", new BooleanSetting("Custom Tracer Color", false));
+            ColorSetting color = module.addSetting("dog-tracer-custom-color", new ColorSetting("Tracer Color", 0xFFFFFFFF));
+            color.visibleWhen(custom::get);
+            o.custom = custom;
+            o.color = color;
+        }
+        opts.put(module, o);
     }
 
-    /** Tracer line width in screen pixels, used by every module's tracers. */
+    /** Called before a module draws its tracers. */
+    public static void begin(ClientModule module) {
+        current = opts.get(module);
+    }
+
+    /** Called after a module has drawn its tracers. */
+    public static void end() {
+        current = null;
+    }
+
+    /** Tracer line width in screen pixels for the module drawing right now. */
     public static float width() {
-        float c = current;
-        if (c < 0F) c = widths.isEmpty() ? 2.5F : widths.get(0).get();
-        return Math.max(1.0F, c);
+        Opts o = current;
+        return o == null ? 2.5F : Math.max(1.0F, o.width.get());
+    }
+
+    /** The tracer colour to draw: the module's custom colour if it is switched on, otherwise the module's own colour. */
+    public static int color(int c) {
+        Opts o = current;
+        if (o == null || o.custom == null || !o.custom.get()) return c;
+        return (c & 0xFF000000) | (o.color.argb() & 0x00FFFFFF);
     }
 
     /**

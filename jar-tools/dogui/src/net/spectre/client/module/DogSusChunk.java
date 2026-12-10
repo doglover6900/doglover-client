@@ -4,7 +4,8 @@
 //  - "Dark Bark": plays a deep dog bark when a newly flagged chunk shows up (optional).
 //  - "Chunk Squares": draws every flagged chunk as a flat, see-through 16x16 square, red for the strongest
 //    finds shading through purple to blue for the weakest (or one colour you pick), drawn through the ground.
-//    The square follows you a few blocks below your feet (or sits at your feet, or at sea level).
+//    Each square sits on the ground of its own chunk (or at your feet, or at sea level).
+//  - "Tracers": a line from the middle of your screen to every flagged chunk.
 //  - Default settings: Simulation Distance 4, Sensitivity 1; kelp, vine and bee-nest clues off.
 // This class lives in net.spectre.client.module so it can use ClientModule's protected addSetting.
 package net.spectre.client.module;
@@ -24,6 +25,8 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.spectre.client.event.impl.Render3DEvent;
 import net.spectre.client.module.setting.BooleanSetting;
@@ -47,6 +50,9 @@ public final class DogSusChunk {
     private static BooleanSetting byStrength;
     private static ColorSetting color;
     private static NumberSetting alpha;
+    private static BooleanSetting tracers;
+    private static BooleanSetting tracerByStrength;
+    private static ColorSetting tracerColor;
 
     private static final LongOpenHashSet known = new LongOpenHashSet();
     private static ClientLevel lastLevel;
@@ -69,15 +75,22 @@ public final class DogSusChunk {
         bark = module.addSetting("dog-bark", new BooleanSetting("Dark Bark", true));
         alert = module.addSetting("dog-screen-alert", new BooleanSetting("Screen Alert", true));
         squares = module.addSetting("dog-squares", new BooleanSetting("Chunk Squares", true));
-        height = module.addSetting("dog-square-height", new ModeSetting("Square Height", "Below Me", "Below Me", "At My Feet", "Sea Level"));
+        // new id: the old "Below Me" choice followed your height around; "Ground" is now the default for everyone
+        height = module.addSetting("dog-square-level", new ModeSetting("Square Height", "Ground", "Ground", "At My Feet", "Sea Level"));
         alpha = module.addSetting("dog-square-alpha", new NumberSetting("Alpha", 80.0F, 10.0F, 255.0F));
         alpha.step(1.0F);
         byStrength = module.addSetting("dog-square-strength", new BooleanSetting("Color By Strength", true));
         color = module.addSetting("dog-square-color", new ColorSetting("Square Color", 0xFFFF2A2A));
+        tracers = module.addSetting("dog-tracers", new BooleanSetting("Tracers", true));
+        tracerByStrength = module.addSetting("dog-tracer-strength", new BooleanSetting("Tracer Color By Strength", true));
+        tracerColor = module.addSetting("dog-tracer-color", new ColorSetting("Tracer Color", 0xFFFF2A2A));
+        tracerByStrength.visibleWhen(() -> tracers.get());
+        tracerColor.visibleWhen(() -> tracers.get() && !tracerByStrength.get());
         height.visibleWhen(() -> squares.get());
         alpha.visibleWhen(() -> squares.get());
         byStrength.visibleWhen(() -> squares.get());
         color.visibleWhen(() -> squares.get() && !byStrength.get());
+        DogEsp.init(module);   // Tracer Width
     }
 
     public static void tick(ClientModule module, Long2IntOpenHashMap visible) {
@@ -117,40 +130,51 @@ public final class DogSusChunk {
                 Mth.lerpInt(t, (a >> 8) & 255, (b >> 8) & 255), Mth.lerpInt(t, a & 255, b & 255));
     }
 
+    /**
+     * The ground in a chunk: the median of five heightmap samples (so one tree or pillar doesn't lift the square),
+     * or {@code fallback} when the chunk isn't loaded or the dimension has a roof (the Nether).
+     */
+    public static double groundY(ClientLevel level, int x0, int z0, double fallback) {
+        if (level.dimension() == Level.NETHER || !level.hasChunk(x0 >> 4, z0 >> 4)) return fallback;
+        int a = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x0 + 8, z0 + 8);
+        int b = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x0 + 3, z0 + 3);
+        int c = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x0 + 12, z0 + 3);
+        int d = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x0 + 3, z0 + 12);
+        int e = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x0 + 12, z0 + 12);
+        int[] h = {a, b, c, d, e};
+        java.util.Arrays.sort(h);
+        return h[2] <= level.getMinY() ? fallback : h[2] + 0.02;
+    }
+
     public static void render(ClientModule module, Long2IntOpenHashMap visible, Render3DEvent event) {
-        if (squares == null || !squares.get() || visible == null || visible.isEmpty()) return;
+        if (squares == null || visible == null || visible.isEmpty()) return;
+        boolean sq = squares.get(), tr = tracers.get();
+        if (!sq && !tr) return;
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
         if (level == null || mc.player == null) return;
-        Vec3 eye = mc.gameRenderer.mainCamera().position();
-        double range = (mc.options.getEffectiveRenderDistance() + 1) * 16.0;
         double feet = Math.floor(mc.player.getY());
-        double y = height.is("Sea Level") ? level.getSeaLevel() - 0.98 : height.is("At My Feet") ? feet - 0.98 : feet - 6.0;
         int a = Mth.clamp(Math.round(alpha.get()), 10, 255);
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
-        if (byStrength.get()) {
-            for (Long2IntMap.Entry e : visible.long2IntEntrySet()) {
-                min = Math.min(min, e.getIntValue());
-                max = Math.max(max, e.getIntValue());
-            }
+        for (Long2IntMap.Entry e : visible.long2IntEntrySet()) {
+            min = Math.min(min, e.getIntValue());
+            max = Math.max(max, e.getIntValue());
         }
         int pick = color.argb();
         for (Long2IntMap.Entry e : visible.long2IntEntrySet()) {
             long key = e.getLongKey();
             int x0 = ChunkPos.getX(key) << 4;
             int z0 = ChunkPos.getZ(key) << 4;
-            double dx = x0 + 8 - eye.x, dz = z0 + 8 - eye.z;
-            if (dx * dx + dz * dz > range * range) continue;
+            double y = height.is("Sea Level") ? level.getSeaLevel() - 0.98 : height.is("At My Feet") ? feet - 0.98 : groundY(level, x0, z0, feet - 0.98);
+            float t = max > min ? (e.getIntValue() - min) / (float) (max - min) : 1.0F;
+            int strength = t < 0.5F ? mix(WEAK, MID, t * 2.0F) : mix(MID, STRONG, (t - 0.5F) * 2.0F);
+            // every flagged chunk gets its tracer (no distance cut-off, so far and corner chunks keep theirs)
+            if (tr) { DogEsp.begin(module); net.spectre.client.util.TracerEngine.draw(new Vec3(x0 + 8, y, z0 + 8), ARGB.opaque(tracerByStrength.get() ? strength : tracerColor.argb())); DogEsp.end(); }
+            if (!sq) continue;
             // a flat square over the whole chunk, a few pixels thick
             AABB box = new AABB(x0, y, z0, x0 + 16, y + 0.06, z0 + 16);
             if (event.frustum != null && !event.frustum.isVisible(box)) continue;
-            int rgb;
-            if (byStrength.get()) {
-                float t = max > min ? (e.getIntValue() - min) / (float) (max - min) : 1.0F;
-                rgb = t < 0.5F ? mix(WEAK, MID, t * 2.0F) : mix(MID, STRONG, (t - 0.5F) * 2.0F);
-            } else {
-                rgb = pick & 0xFFFFFF;
-            }
+            int rgb = byStrength.get() ? strength : pick & 0xFFFFFF;
             // drawn on top of the world, so the squares show through the ground like a map overlay
             Gizmos.cuboid(box, GizmoStyle.strokeAndFill(ARGB.color(Math.min(255, a + 120), rgb), 1.5F, ARGB.color(a, rgb))).setAlwaysOnTop();
         }
