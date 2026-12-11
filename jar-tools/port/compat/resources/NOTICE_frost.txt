@@ -1,0 +1,66 @@
+Frost Client is a modified build of Spectre 0.9.24 by cody-raves, licensed GPL-3.0-only (see LICENSE_spectre).
+Original source: https://github.com/cody-raves/Spectre
+
+Modified for Frost Client, 2026-12. Changes:
+- Display name "Spectre Client" changed to "Frost Client" (window title, logs, UI text, keybind names, headings)
+- "Spectre Hive Map" renamed "Frost Hive Map"; Atmosphere module renamed "Frost Sky", its "Spectre" palette renamed
+  "Frostbite" with icy night colours; new "Galaxy" palette
+- Default theme changed to an ice-blue accent with dark navy panels; logo and window icons replaced with a snowflake
+- fabric.mod.json name, description and contributors updated; "Spectral" cosmetics renamed "Glow"
+- New class FrostDecor (frostui/src) drawn through ASM edits in frostui/Patch.java: the ghost mascot (WorkspaceMascot) is
+  replaced by a snowman; the module workspace gets a frozen-lake backdrop; themed surfaces get a faint snowflake pattern;
+  the main menu gets falling snow; HUD cards get icy trim; the loading bar becomes a snowflake trail with a snowman on a sled
+- Main menu / loading backdrop and mascot images repainted as a snowy night (frostui/gen_night.py, frostui/gen_gui.py, gen.py)
+- New modules (added to BuiltinModuleProvider.createModules with ASM):
+  - Frost Pack (Visuals): bundled resource packs, one per part (frostui/gen_frostpack.py): ice crystal hearts, hot cocoa
+    hunger bar, snowflake crosshair, snowman totem, ice orb snowballs, candy cane sticks, gingerbread cookies, ice bow,
+    cocoa bowl, ornament name tag, Santa hat helmet, frosty bed, snowflake particles, snowy paths, winter sun
+  - Snow Trail (Visuals): fading snowflakes where you walk
+  - Frost Sight (Visuals): high-FPS video settings plus an optional PvP pack (frostui/gen_frostsight.py)
+  - Frost Wardrobe (Visuals): takes over Knife and 3D Character; adds winter and Christmas capes and
+    pickaxe/axe/shovel/hoe/sword skins for your own player (FrostCapeMixin, FrostToolSkinMixin; art by frostui/gen_wardrobe.py)
+  - Media Base Finder and Entity Base Finder (Base Raid): mark chunks with many base blocks / base entities
+  - Pet (Visuals): a client-only animal that follows you
+  - PvP Bot (Combat): locks onto a target, moves around it (circle, zig-zag or straight), times hits at full charge with
+    optional jump crits and W-tap, picks your best sword and swaps to an axe against shields
+- 3D Character: ten new characters (FrostCharacters): Snowman, Santa Claus, Elf, Reindeer, Gingerbread Man, Penguin,
+  Polar Bear, Yeti, Nutcracker and Ice Knight; Detail defaults to High
+- Sus Chunk Finder (FrostSusChunk): "Ice Chime" sound, see-through chunk squares (Ground / below you / feet / sea level),
+  tracers, Screen Alert and new defaults
+- Anti Vanish (FrostVanishFx): optional Screen Alert showing the vanished player's character running across the screen
+- Tracers (FrostEsp): every module that draws tracers gets its own Tracer Width, and modules without a tracer colour get
+  Custom Tracer Color + Tracer Color; tracers also draw while the module menu or HUD editor is open
+- Amethyst Bypass: "Min Growth" setting (FrostAmethyst)
+- Xray works with Sodium (FrostSodiumMeshingMixin, FrostSodiumCullMixin; frost.sodium.mixins.json)
+- Frost Sky: sky dome and sun corona are redrawn from the GPU and rebuilt 20 / 60 times a second (FrostSky); SkyMesh.draw
+  passes a copy of the model-view matrix so the first-person hand stays visible
+- Larp Blocks removed from the module list (the class is still in the jar)
+The mod id, Java packages, config folder and share-code prefixes are unchanged.
+These changes were made by patching the compiled jar; the scripts used are published with the release.
+
+Minecraft 26.3 build (frost-client-0.9.24+mc26.3.jar), ported 2026-12:
+This file is in the 26.3 build only. The 26.2 build is unchanged.
+- Made from the 26.2 jar by rewriting its compiled classes with the port tools (port/port.ps1, Remap.java, Fix.java),
+  using the rules in port/mc26.3.map and port/mc26.3.fixes
+- Render code moved to Minecraft 26.3's new render API (com.mojang.renderpearl), with explicit render passes
+- 26.3 swapped GLFW for SDL3, so the GUI now uses a new input and display layer (net.spectre.client.compat:
+  ImGuiImplSdl, GlfwShim, Keys, Compat, and mixins CompatKeyboardMixin and CompatMouseMixin in frost-compat.mixins.json)
+- Snowflake window icon set through SDL (CompatWindowMixin); cloud colour hooked to 26.3's CloudRenderer.prepare
+- Mixins retargeted where 26.3 changed methods (sky, camera, color grading, motion blur, freecam, weather, sneak, swing)
+- fabric.mod.json now requires Minecraft ~26.3 and Fabric API >= 0.169.0+26.3
+- Features rewritten for 26.3 (same behaviour and look as the 26.2 build), all in net.spectre.client.compat:
+  - Seed ore prediction: new OreSpec and SeedWorldgen (net.spectre.client.util.seedscan) for 26.3's worldgen,
+    which dropped configured features; ore targets are checked by testing 26.3's height-based target rules
+  - In-game account switching: authlib calls moved to 26.3's com.mojang.authlib.services classes
+  - Custom borderless fullscreen (No Inv Leak): CompatBorderlessWindowMixin steers 26.3's SDL fullscreen code
+  - Vehicle Anti-Kick: VehiclePackets, VehiclePacketPosition, CompatMoveVehiclePacketMixin (26.3's vehicle packet is a record)
+  - Hand Aura: CompatHandAuraMixin; Spectre's shaders get the location layouts 26.3's SPIR-V compiler needs
+    (port/shaders263.ps1 writes assets/spectre/shaders/core/*.fsh)
+  - Totem-animation and falling-block hiding (No Render): CompatNoRenderMixins
+  - Swing speed: CompatSwingMixin
+  - First-person hand, knife, skin and swing-animation tweaks: CompatFirstPersonMixin
+  - Time Changer: CompatTimeMixins, OverworldClockTag
+  - Frost Sky: 26.3 draws the sky in one render pass, which made the sky crash the game; SkyPass and CompatSkyMixin
+    pause that pass around Frost Sky's own mesh uploads and draws
+  - Compat.isFullscreen and Compat.blocksMotion replace Window/BlockState methods 26.3 removed
+- CompatShotMixin is a test hook; it does nothing unless the game is started with -Dfrost.autoshot=true
