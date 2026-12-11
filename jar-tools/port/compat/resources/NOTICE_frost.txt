@@ -7,10 +7,17 @@ Modified for Frost Client, 2026-12. Changes:
   "Frostbite" with icy night colours; new "Galaxy" palette
 - Default theme changed to an ice-blue accent with dark navy panels; logo and window icons replaced with a snowflake
 - fabric.mod.json name, description and contributors updated; "Spectral" cosmetics renamed "Glow"
-- New class FrostDecor (frostui/src) drawn through ASM edits in frostui/Patch.java: the ghost mascot (WorkspaceMascot) is
-  replaced by a snowman; the module workspace gets a frozen-lake backdrop; themed surfaces get a faint snowflake pattern;
-  the main menu gets falling snow; HUD cards get icy trim; the loading bar becomes a snowflake trail with a snowman on a sled
-- Main menu / loading backdrop and mascot images repainted as a snowy night (frostui/gen_night.py, frostui/gen_gui.py, gen.py)
+- New frost interface classes in frostui/src, wired in with ASM edits in frostui/Patch.java:
+  - FrostGui: a new module menu (header with a crystal logo, pill tabs, module tiles with switches, search, category
+    chips and a settings drawer) in place of ClickGuiRenderer.renderWorkspaceFrame / renderProfessionalWorkspace
+  - FrostMenu: a new centred title screen in place of DuskMenu.render, and a rounded ice look for the Accounts panel
+    (DuskWidgets helpers and ConnectionsPanel.draw)
+  - FrostDecor: the ghost mascot (WorkspaceMascot) is replaced by a crystal snowflake; crystal snowflakes fall on the
+    loading screen, the title screen, themed panels and the module menu; HUD cards get icy trim; the loading bar
+    becomes a frost line with a spinning snowflake
+- Main menu / loading backdrop repainted as a snowy sky with pine trees (frostui/gen_night.py); icons redrawn as
+  snowflakes (gen.py)
+- Snowfall (Visuals, new module): client-side snow falling around you
 - New modules (added to BuiltinModuleProvider.createModules with ASM):
   - Frost Pack (Visuals): bundled resource packs, one per part (frostui/gen_frostpack.py): ice crystal hearts, hot cocoa
     hunger bar, snowflake crosshair, snowman totem, ice orb snowballs, candy cane sticks, gingerbread cookies, ice bow,
