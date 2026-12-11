@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "net.spectre.client.mixin.frost",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "FrostSodiumCullMixin",
+    "FrostSodiumMeshingMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
