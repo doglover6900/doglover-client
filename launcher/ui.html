@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frost Launcher</title>
+<style>
+:root{
+  --bg:#0A0F1A; --rail:#0C1322; --surface:#101828; --surface-2:#141E31; --line:rgba(160,190,230,.10); --line-2:rgba(160,190,230,.18);
+  --text:#E8EEF7; --muted:#8C9AB0; --faint:#5F6E86; --accent:#7CC8F8; --accent-ink:#06223A; --ok:#5BD69B; --warn:#F3C969; --err:#F07A7A;
+  --r:12px; --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif; --display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased;user-select:none;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{display:grid;grid-template-columns:232px 1fr;height:100%}
+/* rail */
+.rail{background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 14px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 24px}
+.brand svg{width:30px;height:30px}
+.brand b{font:600 16px/1.1 var(--display);letter-spacing:.2px}
+.brand small{display:block;color:var(--faint);font-size:12px;font-weight:400;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:9px;color:var(--muted);font-weight:500;text-align:left;transition:background .15s,color .15s}
+.nav button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav button:hover{background:rgba(255,255,255,.035);color:var(--text)}
+.nav button.on{background:rgba(124,200,248,.10);color:var(--text)}
+.nav button.on svg{stroke:var(--accent)}
+.rail-foot{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--line);color:var(--faint);font-size:12px;display:flex;justify-content:space-between}
+/* main */
+main{overflow-y:auto;padding:26px 30px 30px}
+main::-webkit-scrollbar{width:10px}main::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:10px;border:3px solid var(--bg)}
+.view{display:none;max-width:1000px;margin:0 auto}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font:600 20px/1.2 var(--display);margin-bottom:4px}
+.sub{color:var(--muted);margin-bottom:22px}
+/* hero */
+.hero{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-2);min-height:318px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:#0d1830 url("__HERO__") center 38%/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.94) 0%,rgba(8,13,24,.80) 38%,rgba(8,13,24,.15) 75%),linear-gradient(0deg,rgba(8,13,24,.7),transparent 45%)}
+.hero-in{position:relative;padding:30px 32px 26px;max-width:560px}
+.tag{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px;border-radius:99px;background:rgba(124,200,248,.12);border:1px solid rgba(124,200,248,.25);color:#BFE4FC;font-size:12px;font-weight:500;margin-bottom:14px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.hero h1{font:650 38px/1.05 var(--display);letter-spacing:-.6px;margin-bottom:10px}
+.hero p{color:#B4C1D4;max-width:440px;margin-bottom:22px}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;padding:4px;border-radius:11px;background:rgba(10,16,28,.75);border:1px solid var(--line-2)}
+.seg button{height:36px;padding:0 16px;border-radius:8px;color:var(--muted);font-weight:600;font-size:13px;transition:all .15s}
+.seg button.on{background:var(--surface-2);color:var(--text);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px var(--line-2)}
+.btn{height:46px;padding:0 26px;border-radius:11px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:10px;transition:filter .15s,transform .05s,background .15s}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);min-width:168px;justify-content:center}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{height:46px;background:rgba(10,16,28,.6);border:1px solid var(--line-2);color:var(--text)}
+.btn.ghost:hover{background:rgba(20,30,50,.8)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.prog{position:relative;padding:0 32px 22px;display:none}
+.prog.on{display:block}
+.prog-row{display:flex;justify-content:space-between;font-size:12.5px;color:#B4C1D4;margin-bottom:8px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5DB6F2,var(--accent));border-radius:9px;transition:width .35s ease}
+.note{margin-top:14px;font-size:13px;min-height:20px;color:var(--muted)}
+.note.ok{color:var(--ok)}.note.err{color:var(--err)}
+/* cards */
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.card h3{font:600 14px/1.2 var(--display);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.card h3 span{color:var(--faint);font:400 12px var(--font)}
+.notes{color:#B4C1D4;font-size:13.5px;max-height:240px;overflow:auto;padding-right:6px;user-select:text}
+.notes ul{padding-left:18px}.notes li{margin:5px 0}.notes p{margin:6px 0}.notes h4{font-size:13px;color:var(--text);margin:10px 0 4px}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:2px}
+.row .k{color:var(--muted)}.row .v{font-weight:500;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}
+.links{display:flex;gap:10px;margin-top:16px}
+.link{flex:1;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);transition:border-color .15s,background .15s;text-align:left}
+.link:hover{border-color:var(--line-2);background:var(--surface-2)}
+.link svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.7}
+.link b{display:block;font-weight:600;font-size:13.5px}.link small{color:var(--faint);font-size:12px}
+/* settings */
+.set{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.set:first-of-type{border-top:0}
+.set b{display:block;font-weight:600}.set small{color:var(--muted)}
+.switch{position:relative;width:42px;height:24px;border-radius:99px;background:rgba(255,255,255,.12);transition:background .15s;flex:none}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch.on{background:var(--accent)}.switch.on:after{transform:translateX(18px)}
+input[type=range]{-webkit-appearance:none;width:220px;height:4px;border-radius:9px;background:rgba(255,255,255,.12)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent)}
+.mem{display:flex;align-items:center;gap:14px}.mem output{min-width:46px;text-align:right;font-weight:600}
+.path{font:12.5px Consolas,monospace;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:8px 10px;border-radius:8px;user-select:text;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.about p{color:#B4C1D4;margin:0 0 12px;max-width:640px;user-select:text}
+.about a{color:var(--accent);cursor:pointer;text-decoration:none}.about a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#12233C"/><g stroke="#7CC8F8" stroke-width="2" stroke-linecap="round"><path d="M16 6v20M7.3 11l17.4 10M7.3 21l17.4-10"/><path d="M13 7.8l3 2.2 3-2.2M13 24.2l3-2.2 3 2.2M7.6 14.4l3.1-.6-.6-3M24.4 17.6l-3.1.6.6 3M7.6 17.6l3.1.6-.6 3M24.4 14.4l-3.1-.6.6-3"/></g></svg>
+      <div><b>Frost Client</b><small>Launcher</small></div>
+    </div>
+    <nav class="nav">
+      <button data-view="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+      <button data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+      <button data-view="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>About</button>
+    </nav>
+    <div class="rail-foot"><span id="lver">v1.0.0</span><span id="online">Checking…</span></div>
+  </aside>
+
+  <main>
+    <section class="view on" id="v-home">
+      <div class="hero">
+        <div class="hero-in">
+          <div class="tag"><i></i><span id="reltag">Frost Client 0.9.24</span></div>
+          <h1>Frost Client</h1>
+          <p>A winter-themed Fabric client for Minecraft. Pick your version, install in one click, and play from the official Minecraft Launcher.</p>
+          <div class="controls">
+            <div class="seg" id="seg"><button data-v="26.2">26.2</button><button data-v="26.3">26.3</button></div>
+            <button class="btn primary" id="main"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Install</span></button>
+            <button class="btn ghost" id="reinstall" style="display:none">Reinstall</button>
+          </div>
+          <div class="note" id="note"></div>
+        </div>
+        <div class="prog" id="prog"><div class="prog-row"><span id="ptext">Preparing</span><span id="ppct">0%</span></div><div class="bar"><i id="pbar"></i></div></div>
+      </div>
+
+      <div class="grid">
+        <div class="card"><h3>What's new <span id="reldate"></span></h3><div class="notes" id="notes">Loading release notes…</div></div>
+        <div class="card"><h3>This computer</h3>
+          <div class="rows">
+            <div class="row"><span class="k">Frost Client 26.2</span><span class="v" id="s262"><i class="dot"></i>Not installed</span></div>
+            <div class="row"><span class="k">Frost Client 26.3</span><span class="v" id="s263"><i class="dot"></i>Not installed</span></div>
+            <div class="row"><span class="k">Memory</span><span class="v" id="smem">4 GB</span></div>
+            <div class="row"><span class="k">Voice chat</span><span class="v" id="svc">Included</span></div>
+            <div class="row"><span class="k">Downloads</span><span class="v">Checksum verified</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="links">
+        <button class="link" data-url="website"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Website</b><small>Features and guides</small></span></button>
+        <button class="link" data-url="discord"><svg viewBox="0 0 24 24"><path d="M7 17c-2 0-4-1-4-1V8l3-3h12l3 3v8s-2 1-4 1l-1-2H8z"/><circle cx="9.5" cy="11.5" r="1"/><circle cx="14.5" cy="11.5" r="1"/></svg><span><b>Discord</b><small>Help and updates</small></span></button>
+        <button class="link" data-url="github"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.6 12.6 0 0 0-6.6 0C5.8 1.6 4.7 1.9 4.7 1.9a4.8 4.8 0 0 0-.1 3.6 5.1 5.1 0 0 0-1.4 3.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.3V22"/></svg><span><b>Source code</b><small>Open source on GitHub</small></span></button>
+      </div>
+    </section>
+
+    <section class="view" id="v-settings">
+      <h2>Settings</h2><p class="sub">These apply the next time you install or update.</p>
+      <div class="card">
+        <div class="set"><div><b>Memory</b><small>How much RAM Minecraft may use. 4 GB suits most computers.</small></div>
+          <div class="mem"><input type="range" id="mem" min="2" max="12" step="1"><output id="memv">4 GB</output></div></div>
+        <div class="set"><div><b>Simple Voice Chat</b><small>Also install the Simple Voice Chat mod.</small></div><button class="switch" id="vc"></button></div>
+        <div class="set"><div><b>Close after Play</b><small>Close this launcher once the Minecraft Launcher opens.</small></div><button class="switch" id="cop"></button></div>
+        <div class="set"><div><b>Minecraft folder</b><small>Frost Client 26.3 uses its own folder inside it.</small></div><div class="path" id="mcdir"></div></div>
+        <div class="set"><div><b>Mods folder</b><small>Open the mods folder for the selected version.</small></div><button class="btn ghost" id="openf" style="height:38px;font-size:13px">Open folder</button></div>
+      </div>
+    </section>
+
+    <section class="view about" id="v-about">
+      <h2>About</h2><p class="sub">Frost Client and this launcher are free and open source.</p>
+      <div class="card">
+        <p>Frost Client is a modified build of <a data-url="spectre">Spectre</a> by cody-raves, released under the GPL-3.0 license. The original license and a notice listing every change ship inside the client jar.</p>
+        <p>The launcher downloads Fabric from fabricmc.net, Fabric API and Simple Voice Chat from Modrinth, and Frost Client from the project's GitHub releases. Every file is checked against its published checksum before anything in your mods folder changes, and older mod files are moved to a backup folder, never deleted.</p>
+        <p>Installing adds a "Frost Client" profile to the official Minecraft Launcher. Your account is handled by Microsoft's launcher; Frost Launcher never asks for your login.</p>
+        <p><a data-url="github">Source code</a> &nbsp;·&nbsp; <a data-url="website">Website</a> &nbsp;·&nbsp; <a data-url="discord">Discord</a></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let S = null, version = "26.2", working = false;
+const api = () => window.pywebview && window.pywebview.api;
+
+function esc(t){return t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function md(t){ // small markdown subset for release notes
+  const out=[]; let list=false;
+  for (let l of t.replace(/\r/g,"").split("\n")){
+    l=l.trimEnd(); const li=l.match(/^\s*[-*]\s+(.*)/);
+    if(li){ if(!list){out.push("<ul>");list=true} out.push("<li>"+inl(li[1])+"</li>"); continue }
+    if(list){out.push("</ul>");list=false}
+    if(/^#{1,4}\s/.test(l)) out.push("<h4>"+inl(l.replace(/^#+\s*/,""))+"</h4>"); else if(l) out.push("<p>"+inl(l)+"</p>");
+  }
+  if(list) out.push("</ul>"); return out.join("");
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,"<code>$1</code>").replace(/\[(.+?)\]\((https?:[^)]+)\)/g,"$1")}
+}
+
+function render(){
+  if(!S) return;
+  $$("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===version));
+  const b = S.builds[version], inst = b.installed;
+  $("#main span").textContent = inst ? "Play" : (b.legacy ? "Update to Frost" : "Install");
+  $("#main svg").innerHTML = inst ? '<path d="M8 5v14l11-7z"/>' : '<path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  $("#reinstall").style.display = inst ? "" : "none";
+  for (const v of ["26.2","26.3"]){
+    const el=$("#s"+v.replace(".","")), x=S.builds[v];
+    el.innerHTML = x.installed ? '<i class="dot ok"></i>Installed' : (x.legacy ? '<i class="dot warn"></i>Old version found' : '<i class="dot"></i>Not installed');
+  }
+  const st=S.settings; $("#smem").textContent=st.memory+" GB"; $("#svc").textContent=st.voice_chat?"Included":"Not included";
+  $("#mem").value=st.memory; $("#memv").textContent=st.memory+" GB";
+  $("#vc").classList.toggle("on",!!st.voice_chat); $("#cop").classList.toggle("on",!!st.close_on_play);
+  $("#mcdir").textContent=S.mc; $("#mcdir").title=S.mc; $("#lver").textContent="v"+S.launcher;
+  [$("#main"),$("#reinstall")].forEach(x=>x.disabled=working);
+}
+async function refresh(){ S = await api().state(); render() }
+function note(t,cls){const n=$("#note"); n.textContent=t||""; n.className="note"+(cls?" "+cls:"")}
+async function save(p){ S.settings = await api().save_settings(p); render() }
+
+window.ui = {
+  progress(p,t){ $("#prog").classList.add("on"); $("#pbar").style.width=p+"%"; $("#ppct").textContent=p+"%"; $("#ptext").textContent=t },
+  async done(v,ok,msg){ working=false; note(msg, ok?"ok":"err"); setTimeout(()=>$("#prog").classList.remove("on"), ok?1200:0); await refresh() }
+};
+
+async function install(){ working=true; render(); note(""); ui.progress(0,"Preparing"); if(!(await api().install(version))){ working=false; render() } }
+$("#main").onclick = async () => {
+  if(!S||working) return;
+  if(S.builds[version].installed){ note(await api().play(version)) } else install();
+};
+$("#reinstall").onclick = install;
+$$("#seg button").forEach(b=>b.onclick=()=>{ if(working) return; version=b.dataset.v; save({version}); note("") });
+$$(".nav button").forEach(b=>b.onclick=()=>{ $$(".nav button").forEach(x=>x.classList.toggle("on",x===b)); $$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.view)) });
+$$("[data-url]").forEach(b=>b.onclick=()=>api().open_url(b.dataset.url));
+$("#mem").oninput=e=>$("#memv").textContent=e.target.value+" GB";
+$("#mem").onchange=e=>save({memory:+e.target.value});
+$("#vc").onclick=()=>save({voice_chat:!S.settings.voice_chat});
+$("#cop").onclick=()=>save({close_on_play:!S.settings.close_on_play});
+$("#openf").onclick=()=>api().open_folder(version);
+
+window.addEventListener("pywebviewready", async () => {
+  S = await api().state(); version = S.settings.version in S.builds ? S.settings.version : "26.2"; render();
+  const r = await api().release();
+  if(r.error){ $("#notes").textContent="Release notes could not be loaded. Check your internet connection."; $("#online").textContent="Offline" }
+  else { $("#notes").innerHTML = md(r.body||"No notes for this release."); $("#reltag").textContent = r.name || r.tag; $("#online").textContent="Online";
+         if(r.date) $("#reldate").textContent = new Date(r.date).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}) }
+});
+</script>
+</body>
+</html>
