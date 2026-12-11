@@ -1,104 +1,51 @@
-Doglover Client is a modified build of Spectre 0.9.24 by cody-raves, licensed GPL-3.0-only (see LICENSE_spectre).
+Frost Client is a modified build of Spectre 0.9.24 by cody-raves, licensed GPL-3.0-only (see LICENSE_spectre).
 Original source: https://github.com/cody-raves/Spectre
 
-Modified by doglover6900 on 2026-12-08. Changes:
-- Display name "Spectre Client" changed to "Doglover Client" (window title, logs, UI text)
-- "Spectre Hive Map" renamed "Doglover Hive Map"
-- Atmosphere module renamed "Doglover Sky"; its "Spectre" palette renamed "Dog Park" with amber/plum dusk colors
-- Default theme changed to an amber accent with warm dark panels
-- Logo and window icons replaced with a paw; menu backdrop, menu scene layers and ghost mascots replaced with dog art
-- fabric.mod.json name, description and contributors updated
-- "SPECTRE" headings (loading screen, module workspace, HUD bar, HUD editor, map, main-menu emblem) and keybind names changed to Doglover
-- The animated ghost mascot (WorkspaceMascot.drawRig/drawSplash) now draws a dog image via the new class DogDecor
-- The module workspace (ClickGuiRenderer.renderWorkspaceFrame) draws a dog-park backdrop via DogDecor
-- Themed surfaces (SurfaceBackground.draw: panels, cards, tab bar) get a faint paw-print pattern via DogDecor
-- GUI decorations are static (nothing follows the mouse) so panels stay easy to drag
-- Main menu and loading-screen backdrop repainted as the night scene from the Doglover website: moon, stars, pines, faint paws (dogui/gen_night.py); DuskScene.draw adds slowly floating paw prints
-- HUD cards (HudChrome.card) get a warm amber trim and a paw badge
-  (method bodies rewritten with ASM by dogui/Patch.java; DogDecor source is dogui/src)
-- New Visuals module "Dog Pack" (DogPackModule, added to BuiltinModuleProvider.createModules) turns on bundled resource packs,
-  one per part, each with its own on/off setting (resourcepacks/dogpack_<part>, painted by dogui/gen_dogpack.py): paw hearts,
-  a bone hunger bar, an optional paw crosshair (off by default), tennis-ball snowballs and ender pearls, a dog totem, bone sticks,
-  dog biscuits, a paw heart particle, paw prints on dirt paths, a dog sun, a bone bow and bone arrows, a red dog bowl with kibble,
-  a collar-and-tag name tag, a dog-ear iron helmet and a brown dog bed
-- New Visuals module "Paw Trail" (PawTrailModule, added to BuiltinModuleProvider.createModules) leaves fading paw prints
-  where you walk (client-side particles; texture assets/spectre/textures/particle/paw_print.png, painted by dogui/gen_dogpack.py)
-- Sus Chunk Finder (SusChunkFinderModule; calls added with ASM by dogui/Patch.java into the new class DogSusChunk) gets
-  optional settings: "Dark Bark" plays a deep dog bark (vanilla big-wolf bark and growl, pitched down) when a new sus chunk is
-  found, and "Chunk Squares" draws each flagged chunk as a flat, see-through 16x16 square shown through the ground, a few blocks
-  below you (or at your feet, or at sea level), red for the strongest finds through purple to blue for the weakest (alpha and
-  colour adjustable), and "Screen Alert" shows a small pop-up with the chunk's coordinates when a new one is found; new
-  defaults: Simulation Distance 4, Sensitivity 1, kelp / vine / bee-nest clues off
-- Doglover Sky (ASM edits by dogui/Patch.java): new "Galaxy" sky palette (deep indigo sky, violet and pink nebulae);
-  SkyMesh.draw passes a copy of the model-view matrix to DynamicUniforms.writeTransform (it passed the live stack, which
-  made the first-person hand and held item disappear while the sky was on); stars re-twinkle every 100 ms instead of 50 ms
-- Anti Vanish (AntiVanishModule; calls added with ASM into the new class DogVanishFx) gets an optional "Screen Alert":
-  the vanished player's character, drawn from their skin, runs across the screen with their name, and a dog barks
-- Dog Pack: the dog idol totem is drawn at half size; part changes are applied together after 1.5 s (one resource reload)
-- Menu backdrop veil lightened so the connecting / loading screens are not almost black
-- Loading screens (LoadingScreens.draw; ASM by dogui/Patch.java): the progress bar is drawn by DogDecor as a trail of
-  paw prints with a running dog chasing a dog bone at the end of the bar
-- ESP: new "Tracer Width" setting (new class DogEsp, called from EspModule's constructor); TracerEngine draws tracer
-  lines that many pixels wide (default 2.5) instead of exactly 1 pixel, for every module's tracers
-- Tracers (all modules): TracerEngine.beginFrame also draws tracers while the module menu or HUD editor is open
-  (DogEsp.screenOk); Spectre only allowed the chat screen
-- Tracer Width: the slider is also added to Tracers, Item ESP, Storage ESP, Block ESP, Block Entity Debug, Chunk Scanner,
-  Prime Chunk Finder, Player Bypass, Amethyst Bypass and Netherite Finder; all of them set the same width
-- Amethyst Bypass: new "Min Growth" setting (Any / Medium+ / Large+ / Full Cluster; new class DogAmethyst); its isBud and
-  isBudLight checks now skip buds that are less grown than that
-- Xray: works with Sodium. XrayModule no longer switches itself off when Sodium is installed; new mixins
-  DogSodiumMeshingMixin and DogSodiumCullMixin (doglover.sodium.mixins.json, only applied when Sodium is present) hide
-  non-listed blocks while Sodium builds chunks and draw every face of listed blocks; with Sodium, faded blocks are hidden
-- New Visuals module "Dog Wardrobe" (DogWardrobeModule, added to BuiltinModuleProvider.createModules): it takes over the
-  Knife and 3D Character modules (DogWardrobeModule.adopt removes them from the module list and shows their settings under
-  a Section picker; old Knife/3D Character settings are carried over once) and adds capes and pickaxe/axe/shovel/hoe/sword skins
-  for your own player only: DogCapeMixin (AvatarRenderer.extractRenderState) swaps your cape texture, DogToolSkinMixin
-  (ItemModelResolver.appendItemLayers) swaps your tools' item models (doglover.mixins.json); the cape and tool art in
-  assets/spectre/ (textures/entity/dog_cape, textures/item/dog_*, models/item, items) is painted by dogui/gen_wardrobe.py
-- New Base Raid module "Media Base Finder" (MediaBaseFinderModule, added to BuiltinModuleProvider.createModules): scans
-  loaded chunks for a pickable list of popular base-building blocks and marks chunks with enough of them with the same
-  see-through chunk squares as Sus Chunk Finder, plus optional tracers, bark and a "Screen Alert" pop-up;
-  valuable blocks (netherite/diamond/emerald/gold/lapis blocks, beacons, ender chests, shulker boxes...) count extra
-- New Base Raid module "Entity Base Finder" (EntityBaseFinderModule, added to BuiltinModuleProvider.createModules): scores
-  each chunk from the entities your client can see (item frames, armor stands, paintings, packed villagers, tamed pets,
-  name-tagged mobs, crowded animal pens, hopper/furnace/TNT minecarts, chest donkeys/llamas, allays, display entities)
-  and marks chunks over "Min Score" with the same chunk squares, tracers, bark and "Screen Alert" as Media Base Finder
-- Larp Blocks module removed from the module list (DogWardrobeModule.adopt drops it; the class is still in the jar)
-- New Visuals module "Dog Sight" (DogSightModule, added to BuiltinModuleProvider.createModules): low-quality, high-FPS
-  video settings while it is on (your own settings are saved and put back when it turns off), plus an optional bundled
-  "Dog Sight PvP Pack" (resourcepacks/dogsight_pvp, made by dogui/gen_dogsight.py): lower fire, smaller and lower held
-  items and shield, clear glass, almost clear pumpkin and underwater overlays
-- 3D Character: four new built-in characters made with Spectre's character kit (new class DogloverCharacters, added to
-  CharacterCatalog with ASM): Dog, Husky, Pug and a cartoon Donald Trump; the Detail setting now defaults to High
-- dog18: seven more built-in characters (Corgi, Dalmatian, Robo Dog, Hot Dog, Astronaut, Frog, Alien), ten more capes
-  (Lava, Rainbow, Matrix, Pizza, Camo, Lightning, Ocean, Checkered, Watermelon, Neon), seven more tool skins (Lava,
-  Emerald, Rainbow, Toxic, Obsidian, Neon, Pure Gold) and a Sword slot in Dog Wardrobe's Tools section
-- New Visuals module "Pet" (PetModule, added to BuiltinModuleProvider.createModules): a pet that follows you. It is a
-  client-only copy of a vanilla animal (dog, cat, fox, parrot, bee, allay, axolotl, frog, rabbit, pig, chicken, panda,
-  armadillo, copper golem, turtle, sniffer) added to the client level with a negative entity id; it can't be clicked,
-  hit or pushed, the server never sees it, and Entity Base Finder ignores it
-- Doglover Sky: AtmosphereSky.renderDome and SkyScenery.sun are renamed (dogRenderDomeFull, dogSunFull) and replaced by
-  small methods (Patch.java) that redraw the sky dome and sun corona already on the GPU, rebuilding them only 20 and
-  60 times a second instead of every frame (new class DogSky)
-- dog21: Sus Chunk Finder gets tracers (DogSusChunk: Tracers, Tracer Color By Strength, Tracer Color). Sus Chunk, Media
-  Base and Entity Base Finder squares get a new "Ground" height (the chunk's own ground from the heightmap), now the
-  default under a new setting id; Media Base Finder no longer skips tracers and squares for found chunks near the edge of
-  your view distance. Pet: runs at your speed plus a catch-up push (up to 8 blocks a tick) and finds the ground below you
-- dog21: every module that draws tracers gets its own Tracer Width (DogEsp; was one shared slider), and modules
-  without a tracer colour option get Custom Tracer Color + Tracer Color. Patch.java wraps their onRender3D in
-  DogEsp.begin/end and passes the TracerEngine draw/stem colour through DogEsp.color
-- "Spectral" cosmetic names changed to "Glow" (Glow Hood/Halo/Pendant/Wisps/sun); FakeStats default text ".gg/spectre" changed to "Doglover Client"
+Modified for Frost Client, 2026-12. Changes:
+- Display name "Spectre Client" changed to "Frost Client" (window title, logs, UI text, keybind names, headings)
+- "Spectre Hive Map" renamed "Frost Hive Map"; Atmosphere module renamed "Frost Sky", its "Spectre" palette renamed
+  "Frostbite" with icy night colours; new "Galaxy" palette
+- Default theme changed to an ice-blue accent with dark navy panels; logo and window icons replaced with a snowflake
+- fabric.mod.json name, description and contributors updated; "Spectral" cosmetics renamed "Glow"
+- New class FrostDecor (frostui/src) drawn through ASM edits in frostui/Patch.java: the ghost mascot (WorkspaceMascot) is
+  replaced by a snowman; the module workspace gets a frozen-lake backdrop; themed surfaces get a faint snowflake pattern;
+  the main menu gets falling snow; HUD cards get icy trim; the loading bar becomes a snowflake trail with a snowman on a sled
+- Main menu / loading backdrop and mascot images repainted as a snowy night (frostui/gen_night.py, frostui/gen_gui.py, gen.py)
+- New modules (added to BuiltinModuleProvider.createModules with ASM):
+  - Frost Pack (Visuals): bundled resource packs, one per part (frostui/gen_frostpack.py): ice crystal hearts, hot cocoa
+    hunger bar, snowflake crosshair, snowman totem, ice orb snowballs, candy cane sticks, gingerbread cookies, ice bow,
+    cocoa bowl, ornament name tag, Santa hat helmet, frosty bed, snowflake particles, snowy paths, winter sun
+  - Snow Trail (Visuals): fading snowflakes where you walk
+  - Frost Sight (Visuals): high-FPS video settings plus an optional PvP pack (frostui/gen_frostsight.py)
+  - Frost Wardrobe (Visuals): takes over Knife and 3D Character; adds winter and Christmas capes and
+    pickaxe/axe/shovel/hoe/sword skins for your own player (FrostCapeMixin, FrostToolSkinMixin; art by frostui/gen_wardrobe.py)
+  - Media Base Finder and Entity Base Finder (Base Raid): mark chunks with many base blocks / base entities
+  - Pet (Visuals): a client-only animal that follows you
+  - PvP Bot (Combat): locks onto a target, moves around it (circle, zig-zag or straight), times hits at full charge with
+    optional jump crits and W-tap, picks your best sword and swaps to an axe against shields
+- 3D Character: ten new characters (FrostCharacters): Snowman, Santa Claus, Elf, Reindeer, Gingerbread Man, Penguin,
+  Polar Bear, Yeti, Nutcracker and Ice Knight; Detail defaults to High
+- Sus Chunk Finder (FrostSusChunk): "Ice Chime" sound, see-through chunk squares (Ground / below you / feet / sea level),
+  tracers, Screen Alert and new defaults
+- Anti Vanish (FrostVanishFx): optional Screen Alert showing the vanished player's character running across the screen
+- Tracers (FrostEsp): every module that draws tracers gets its own Tracer Width, and modules without a tracer colour get
+  Custom Tracer Color + Tracer Color; tracers also draw while the module menu or HUD editor is open
+- Amethyst Bypass: "Min Growth" setting (FrostAmethyst)
+- Xray works with Sodium (FrostSodiumMeshingMixin, FrostSodiumCullMixin; frost.sodium.mixins.json)
+- Frost Sky: sky dome and sun corona are redrawn from the GPU and rebuilt 20 / 60 times a second (FrostSky); SkyMesh.draw
+  passes a copy of the model-view matrix so the first-person hand stays visible
+- Larp Blocks removed from the module list (the class is still in the jar)
 The mod id, Java packages, config folder and share-code prefixes are unchanged.
-These changes were made by patching the compiled jar; the scripts used (gen.py, patch.py) are published with the release.
+These changes were made by patching the compiled jar; the scripts used are published with the release.
 
-Minecraft 26.3 build (doglover-client-0.9.24+mc26.3.jar), ported by doglover6900 on 2026-12-09:
-The 26.3 jar carries this whole notice; the 26.2 jar carries the part above.
+Minecraft 26.3 build (frost-client-0.9.24+mc26.3.jar), ported 2026-12:
+This file is in the 26.3 build only. The 26.2 build is unchanged.
 - Made from the 26.2 jar by rewriting its compiled classes with the port tools (port/port.ps1, Remap.java, Fix.java),
   using the rules in port/mc26.3.map and port/mc26.3.fixes
 - Render code moved to Minecraft 26.3's new render API (com.mojang.renderpearl), with explicit render passes
 - 26.3 swapped GLFW for SDL3, so the GUI now uses a new input and display layer (net.spectre.client.compat:
-  ImGuiImplSdl, GlfwShim, Keys, Compat, and mixins CompatKeyboardMixin and CompatMouseMixin in doglover-compat.mixins.json)
-- Paw window icon set through SDL (CompatWindowMixin); cloud colour hooked to 26.3's CloudRenderer.prepare
+  ImGuiImplSdl, GlfwShim, Keys, Compat, and mixins CompatKeyboardMixin and CompatMouseMixin in frost-compat.mixins.json)
+- Snowflake window icon set through SDL (CompatWindowMixin); cloud colour hooked to 26.3's CloudRenderer.prepare
 - Mixins retargeted where 26.3 changed methods (sky, camera, color grading, motion blur, freecam, weather, sneak, swing)
 - fabric.mod.json now requires Minecraft ~26.3 and Fabric API >= 0.169.0+26.3
 - Features rewritten for 26.3 (same behaviour and look as the 26.2 build), all in net.spectre.client.compat:
@@ -113,7 +60,7 @@ The 26.3 jar carries this whole notice; the 26.2 jar carries the part above.
   - Swing speed: CompatSwingMixin
   - First-person hand, knife, skin and swing-animation tweaks: CompatFirstPersonMixin
   - Time Changer: CompatTimeMixins, OverworldClockTag
-  - Doglover Sky: 26.3 draws the sky in one render pass, which made the sky crash the game; SkyPass and CompatSkyMixin
-    pause that pass around Doglover Sky's own mesh uploads and draws
+  - Frost Sky: 26.3 draws the sky in one render pass, which made the sky crash the game; SkyPass and CompatSkyMixin
+    pause that pass around Frost Sky's own mesh uploads and draws
   - Compat.isFullscreen and Compat.blocksMotion replace Window/BlockState methods 26.3 removed
-- CompatShotMixin is a test hook; it does nothing unless the game is started with -Ddoglover.autoshot=true
+- CompatShotMixin is a test hook; it does nothing unless the game is started with -Dfrost.autoshot=true
