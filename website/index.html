@@ -8,6 +8,7 @@
 <meta property="og:title" content="Frost Client">
 <meta property="og:description" content="A free, open-source winter-themed Fabric client for Minecraft 26.2 and 26.3.">
 <meta property="og:image" content="img/menu.jpg">
+<link rel="preload" as="image" type="image/webp" href="img/menu.webp" imagesrcset="img/menu-sm.webp 960w, img/menu.webp 1920w" imagesizes="(max-width: 1100px) 100vw, 1080px">
 <meta name="theme-color" content="#0A0F1A">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="img/icon.png" type="image/png">
@@ -25,12 +26,12 @@
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:rgba(8,12,21,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(8,12,21,.96);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;height:64px;gap:32px}
 .logo{display:flex;align-items:center;gap:10px;font:600 16px var(--display);letter-spacing:.1px}
 .logo img{width:28px;height:28px;border-radius:7px}
@@ -99,6 +100,7 @@ h2{font:700 clamp(30px,4vw,42px)/1.12 var(--display);letter-spacing:-.8px;margin
 .f-media.pixel img{image-rendering:pixelated}
 .cosm{display:grid;gap:1px;background:var(--line)}
 .cosm>div{background:var(--surface);padding:22px}
+.cosm img{image-rendering:pixelated}
 .cosm .lbl{font-size:12.5px;color:var(--faint);font-weight:600;letter-spacing:.6px;text-transform:uppercase;margin-bottom:12px}
 
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -106,7 +108,9 @@ h2{font:700 clamp(30px,4vw,42px)/1.12 var(--display);letter-spacing:-.8px;margin
 .gal img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .gal figcaption{padding:12px 16px;color:var(--muted);font-size:14px}
 @media (max-width:860px){.gal{grid-template-columns:1fr}}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#install,#faq,footer,.table{content-visibility:auto;contain-intrinsic-size:auto 900px}
+picture{display:contents}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;contain:strict}
 header,main,footer{position:relative;z-index:1}
 /* modules explorer */
 .explorer{border:1px solid var(--line-2);border-radius:18px;background:var(--surface);overflow:hidden}
@@ -248,7 +252,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
         <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Free, no account needed</span>
       </div>
     </div>
-    <div class="shot"><img src="img/menu.jpg" alt="Frost Client title screen: a centred menu under a snowy sky with falling snowflakes and pine trees" width="1280" height="720" fetchpriority="high"></div>
+    <div class="shot"><picture><source type="image/webp" srcset="img/menu-sm.webp 960w, img/menu.webp 1920w" sizes="(max-width: 1100px) 100vw, 1080px"><img decoding="async" src="img/menu.jpg" alt="Frost Client title screen: a centred menu under a snowy sky with falling snowflakes and pine trees" width="1920" height="1080" fetchpriority="high"></picture></div>
   </div>
 </div>
 
@@ -279,7 +283,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
           <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Movable HUD elements and a themed main menu</li>
         </ul>
       </div>
-      <div class="f-media"><img src="img/modules.jpg" alt="The Frost Client module menu with the Aim Assist settings open" loading="lazy" width="856" height="536"></div>
+      <div class="f-media"><picture><source type="image/webp" srcset="img/modules-sm.webp 668w, img/modules.webp 1336w" sizes="(max-width: 860px) 100vw, 60vw"><img decoding="async" src="img/modules.jpg" alt="The Frost Client module menu with the Snowfall settings open" loading="lazy" width="1336" height="825"></picture></div>
     </div>
 
     <div class="feature flip">
@@ -293,7 +297,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
           <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Ignores friends and, if you like, invisible players</li>
         </ul>
       </div>
-      <div class="f-media"><img src="img/pvp.jpg" alt="PvP Bot locked onto a target with the target health card shown" loading="lazy" width="854" height="480"></div>
+      <div class="f-media"><picture><source type="image/webp" srcset="img/pvp-sm.webp 960w, img/pvp.webp 1920w" sizes="(max-width: 860px) 100vw, 60vw"><img decoding="async" src="img/pvp.jpg" alt="PvP Bot hitting a target, with the target health card shown" loading="lazy" width="1920" height="1080"></picture></div>
     </div>
 
     <div class="feature">
@@ -322,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
           <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Ice crystal hearts, a hot cocoa hunger bar, candy cane sticks and a snowman totem</li>
         </ul>
       </div>
-      <div class="f-media"><img src="img/gameplay.jpg" alt="In game with ice crystal hearts, a hot cocoa hunger bar and a polar bear pet" loading="lazy" width="1280" height="624"></div>
+      <div class="f-media"><picture><source type="image/webp" srcset="img/gameplay-sm.webp 960w, img/gameplay.webp 1920w" sizes="(max-width: 860px) 100vw, 60vw"><img decoding="async" src="img/gameplay.jpg" alt="In game with ice crystal hearts, a hot cocoa hunger bar, falling snow and a polar bear pet" loading="lazy" width="1920" height="1080"></picture></div>
     </div>
   </div>
 </section>
@@ -336,9 +340,9 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
       <p class="sec-lead">Crystal snowflakes fall on the loading screen, the title screen and behind the module menu. Turn on Snowfall for snow in game too.</p>
     </div>
     <div class="gal">
-      <figure><img src="img/loading.jpg" alt="Loading screen with a spinning crystal snowflake and falling snow" loading="lazy" width="854" height="480"><figcaption>Loading screen</figcaption></figure>
-      <figure><img src="img/menu.jpg" alt="Centred title screen under a snowy sky" loading="lazy" width="1280" height="720"><figcaption>Title screen</figcaption></figure>
-      <figure><img src="img/gui.jpg" alt="Module menu with tiles, categories and search" loading="lazy" width="856" height="536"><figcaption>Module menu</figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="img/loading-sm.webp 960w, img/loading.webp 1920w" sizes="(max-width: 860px) 100vw, 34vw"><img decoding="async" src="img/loading.jpg" alt="Loading screen with a spinning crystal snowflake and falling snow" loading="lazy" width="1920" height="1080"></picture><figcaption>Loading screen</figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="img/menu-sm.webp 960w, img/menu.webp 1920w" sizes="(max-width: 860px) 100vw, 60vw"><img decoding="async" src="img/menu.jpg" alt="Centred title screen under a snowy sky" loading="lazy" width="1920" height="1080"></picture><figcaption>Title screen</figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="img/gui-sm.webp 668w, img/gui.webp 1336w" sizes="(max-width: 860px) 100vw, 34vw"><img decoding="async" src="img/gui.jpg" alt="Module menu with tiles, categories and search" loading="lazy" width="1336" height="825"></picture><figcaption>Module menu</figcaption></figure>
     </div>
   </div>
 </section>
@@ -605,7 +609,7 @@ const tabs = document.getElementById("tabs"), grid = document.getElementById("gr
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 tabs.innerHTML = CATS.map(c => `<button role="tab" data-c="${c}" class="${c===cat?"on":""}">${c}<span class="n">${c==="All"?MODS.length:MODS.filter(m=>m[1]===c).length}</span></button>`).join("");
 tabs.onclick = e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; [...tabs.children].forEach(x => x.classList.toggle("on", x === b)); draw(); };
-q.oninput = draw;
+let qt; q.oninput = () => { clearTimeout(qt); qt = setTimeout(draw, 90); };
 function draw(){
   const t = q.value.trim().toLowerCase();
   const list = MODS.filter(m => (cat === "All" || m[1] === cat) && (!t || (m[0] + " " + m[2]).toLowerCase().includes(t)));
@@ -626,27 +630,45 @@ document.getElementById("vpick").onclick = e => {
 
 // Falling snowflakes behind the page.
 (() => {
-  const c = document.getElementById("snow"), x = c.getContext("2d");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let W, H, F = [];
-  const size = () => { W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; };
-  size(); addEventListener("resize", size);
-  for (let i = 0; i < 70; i++) F.push({x: Math.random(), y: Math.random(), d: Math.random(), r: Math.random() * 6.28, s: Math.random() - .5});
-  const flake = (r) => { for (let k = 0; k < 6; k++) { x.rotate(Math.PI / 3); x.moveTo(0, 0); x.lineTo(0, -r); x.moveTo(0, -r * .55); x.lineTo(r * .25, -r * .78); x.moveTo(0, -r * .55); x.lineTo(-r * .25, -r * .78); } };
-  let last = performance.now();
-  (function tick(now) {
-    const dt = Math.min(50, now - last) / 1000; last = now;
-    x.clearRect(0, 0, W, H); const k = devicePixelRatio;
+  const c = document.getElementById("snow");
+  if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches) { if (c) c.remove(); return; }
+  const x = c.getContext("2d", { alpha: true, desynchronized: true });
+  const dpr = Math.min(1.5, devicePixelRatio || 1);
+  // pre-drawn sprites: a soft dot and three snowflake sizes
+  const sprite = (r, flake) => {
+    const s = document.createElement("canvas"), n = Math.ceil(r * 2 + 4) * dpr;
+    s.width = s.height = n; const g = s.getContext("2d");
+    g.translate(n / 2, n / 2); g.scale(dpr, dpr); g.strokeStyle = g.fillStyle = "#cfeaff"; g.lineCap = "round";
+    if (!flake) { g.beginPath(); g.arc(0, 0, r * .45, 0, 6.283); g.fill(); return s; }
+    g.lineWidth = Math.max(1, r / 6.5); g.beginPath();
+    for (let k = 0; k < 6; k++) { g.rotate(Math.PI / 3); g.moveTo(0, 0); g.lineTo(0, -r); g.moveTo(0, -r * .55); g.lineTo(r * .26, -r * .8); g.moveTo(0, -r * .55); g.lineTo(-r * .26, -r * .8); }
+    g.stroke(); return s;
+  };
+  const S = [sprite(3, false), sprite(4.5, true), sprite(6.5, true), sprite(9, true)];
+  let W = 0, H = 0, F = [];
+  const fit = () => {
+    W = c.width = Math.round(innerWidth * dpr); H = c.height = Math.round(innerHeight * dpr);
+    const want = Math.max(18, Math.min(55, Math.round(innerWidth * innerHeight / 26000)));
+    while (F.length < want) F.push({ x: Math.random(), y: Math.random(), d: Math.random(), r: Math.random() * 6.28, s: Math.random() - .5 });
+    F.length = want;
+    for (const f of F) { f.i = f.d < .35 ? 0 : f.d < .6 ? 1 : f.d < .85 ? 2 : 3; f.a = .18 + f.d * .4; }
+  };
+  let rt; fit(); addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 150); });
+  let last = 0, acc = 0;
+  const step = now => {
+    requestAnimationFrame(step);
+    const dt = Math.min(100, now - (last || now)); last = now; acc += dt;
+    if (acc < 33) return;                       // about 30 frames a second is plenty for slow snow
+    const t = acc / 1000; acc = 0;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
     for (const f of F) {
-      f.y += dt * (.02 + f.d * .05); f.x += dt * Math.sin(now / 2000 + f.r) * .006; f.r += dt * f.s;
+      f.y += t * (.02 + f.d * .05); f.x += t * Math.sin(now / 2000 + f.r) * .006; f.r += t * f.s;
       if (f.y > 1.03) { f.y = -.03; f.x = Math.random(); }
-      const r = (2 + f.d * 7) * k;
-      x.save(); x.translate(f.x * W, f.y * H); x.rotate(f.r); x.globalAlpha = .15 + f.d * .35;
-      x.strokeStyle = "#cfeaff"; x.lineWidth = Math.max(1, r / 7); x.lineCap = "round";
-      x.beginPath(); if (f.d < .35) x.arc(0, 0, r * .3, 0, 6.28); else flake(r); x.stroke(); x.restore();
+      const sp = S[f.i], h = sp.width / 2, cs = Math.cos(f.r), sn = Math.sin(f.r);
+      x.globalAlpha = f.a; x.setTransform(cs, sn, -sn, cs, f.x * W, f.y * H); x.drawImage(sp, -h, -h);
     }
-    requestAnimationFrame(tick);
-  })(last);
+  };
+  requestAnimationFrame(step);
 })();
 </script>
 </body>
