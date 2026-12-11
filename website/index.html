@@ -101,6 +101,13 @@ h2{font:700 clamp(30px,4vw,42px)/1.12 var(--display);letter-spacing:-.8px;margin
 .cosm>div{background:var(--surface);padding:22px}
 .cosm .lbl{font-size:12.5px;color:var(--faint);font-weight:600;letter-spacing:.6px;text-transform:uppercase;margin-bottom:12px}
 
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gal figure{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--surface)}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.gal figcaption{padding:12px 16px;color:var(--muted);font-size:14px}
+@media (max-width:860px){.gal{grid-template-columns:1fr}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1}
 /* modules explorer */
 .explorer{border:1px solid var(--line-2);border-radius:18px;background:var(--surface);overflow:hidden}
 .ex-top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -122,6 +129,8 @@ h2{font:700 clamp(30px,4vw,42px)/1.12 var(--display);letter-spacing:-.8px;margin
 .tag.new{background:rgba(124,200,248,.12);color:var(--accent-2)}
 .mod p{color:var(--muted);font-size:14.2px;line-height:1.55}
 .empty{padding:40px;text-align:center;color:var(--muted);background:var(--surface);grid-column:1/-1}
+.more{display:block;width:100%;height:52px;border:0;border-top:1px solid var(--line);background:var(--bg-2);color:var(--accent-2);font:600 14.5px var(--font);cursor:pointer}
+.more:hover{background:var(--surface-2)}
 .ex-foot{padding:14px 18px;border-top:1px solid var(--line);color:var(--faint);font-size:13.5px}
 
 /* install */
@@ -221,6 +230,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
   </div>
 </header>
 
+<canvas id="snow" aria-hidden="true"></canvas>
 <main id="top">
 <div class="hero">
   <div class="wrap">
@@ -238,7 +248,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
         <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Free, no account needed</span>
       </div>
     </div>
-    <div class="shot"><img src="img/menu.jpg" alt="Frost Client main menu: a snowy night with northern lights, pine trees and a snowman" width="1280" height="720" fetchpriority="high"></div>
+    <div class="shot"><img src="img/menu.jpg" alt="Frost Client title screen: a centred menu under a snowy sky with falling snowflakes and pine trees" width="1280" height="720" fetchpriority="high"></div>
   </div>
 </div>
 
@@ -269,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
           <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Movable HUD elements and a themed main menu</li>
         </ul>
       </div>
-      <div class="f-media"><img src="img/modules.jpg" alt="The Frost Client module menu showing PvP Bot settings" loading="lazy" width="868" height="544"></div>
+      <div class="f-media"><img src="img/modules.jpg" alt="The Frost Client module menu with the Aim Assist settings open" loading="lazy" width="856" height="536"></div>
     </div>
 
     <div class="feature flip">
@@ -317,12 +327,28 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
   </div>
 </section>
 
-<section id="modules" style="padding-top:0">
+
+<section id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">Look and feel</div>
+      <h2>Snowflakes everywhere</h2>
+      <p class="sec-lead">Crystal snowflakes fall on the loading screen, the title screen and behind the module menu. Turn on Snowfall for snow in game too.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="img/loading.jpg" alt="Loading screen with a spinning crystal snowflake and falling snow" loading="lazy" width="854" height="480"><figcaption>Loading screen</figcaption></figure>
+      <figure><img src="img/menu.jpg" alt="Centred title screen under a snowy sky" loading="lazy" width="1280" height="720"><figcaption>Title screen</figcaption></figure>
+      <figure><img src="img/gui.jpg" alt="Module menu with tiles, categories and search" loading="lazy" width="856" height="536"><figcaption>Module menu</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="modules">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Modules</div>
-      <h2>Browse the modules</h2>
-      <p class="sec-lead">A selection of what's included. Frost Client also keeps every module from Spectre 0.9.24.</p>
+      <h2>All 126 modules</h2>
+      <p class="sec-lead">Every module in Frost Client 0.9.24, straight from the build. Search by name or pick a category.</p>
     </div>
     <div class="explorer">
       <div class="ex-top">
@@ -330,6 +356,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
         <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search modules" aria-label="Search modules"></label>
       </div>
       <div class="grid" id="grid"></div>
+      <button class="more" id="more" hidden></button>
       <div class="ex-foot"><span class="tag new" style="margin-right:6px">Frost</span> marks modules added or changed in Frost Client.</div>
     </div>
   </div>
@@ -344,7 +371,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
     </div>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Download the launcher</h3><p>Get <span class="mono">Frost-Launcher.exe</span> from the latest GitHub release.</p></div>
-      <div class="step"><div class="num">2</div><h3>Pick a version and install</h3><p>Choose 26.2 or 26.3. The launcher sets up Fabric, Fabric API and Frost Client.</p></div>
+      <div class="step"><div class="num">2</div><h3>Pick a version and install</h3><p>Choose 26.2 or 26.3, with or without voice chat. The launcher sets up Fabric, Fabric API and Frost Client.</p></div>
       <div class="step"><div class="num">3</div><h3>Press Play</h3><p>The Minecraft Launcher opens with the Frost Client profile. Press Play there.</p></div>
     </div>
     <div class="install-grid">
@@ -364,7 +391,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
         <p>Nothing happens until you press Install.</p>
         <div class="kv">
           <div><span>Fabric</span>from fabricmc.net</div>
-          <div><span>Fabric API, Simple Voice Chat</span>from Modrinth</div>
+          <div><span>Fabric API, Simple Voice Chat (optional)</span>from Modrinth</div>
           <div><span>Frost Client</span>from GitHub releases</div>
           <div><span>26.2 mods folder</span><span class="mono">.minecraft/mods</span></div>
           <div><span>26.3 game folder</span><span class="mono">.minecraft/frost-26.3</span></div>
@@ -443,31 +470,137 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;margin-top:40px;colo
 
 <script>
 const MODS = [
-  ["PvP Bot","Combat","Locks onto a target, moves around them and times every hit at full charge, with jump crits and W-tap.",1],
-  ["Aim Assist","Combat","Smoothly turns your aim toward the nearest target while you fight.",0],
-  ["Trigger Bot","Combat","Attacks when your crosshair is on a target and your weapon is charged.",0],
-  ["Anchor Macro","Combat","Places and charges respawn anchors in one keypress.",0],
-  ["Crystal Macro","Combat","Places and breaks end crystals quickly.",0],
-  ["Frost Wardrobe","Visuals","Capes, tool skins, 3D characters and the knife model in one module.",1],
-  ["Frost Pack","Visuals","Winter textures with one switch per part: hearts, hunger, totem, sticks, paths and more.",1],
-  ["Frost Sight","Visuals","Low graphics for high FPS, plus an optional PvP texture pack. Your settings return when it's off.",1],
-  ["Pet","Visuals","A client-side pet that follows you, sits when you stop and can't be hit.",1],
-  ["Snow Trail","Visuals","Leaves fading snowflakes where you walk.",1],
-  ["Frost Sky","Visuals","Custom sky palettes, including Frostbite and Galaxy.",1],
-  ["ESP","Visuals","Outlines players and mobs through walls, with tracers whose colour and width you choose.",1],
-  ["Storage ESP","Visuals","Highlights chests, barrels, shulkers and other storage, with optional tracers.",1],
-  ["Xray","Visuals","Shows only the blocks you pick. Works with Sodium.",1],
-  ["Sus Chunk Finder","Base Raid","Marks chunks with signs of players, with see-through squares, tracers and a chime.",1],
-  ["Media Base Finder","Base Raid","Finds chunks full of base-building blocks and valuables like beacons and shulker boxes.",1],
-  ["Entity Base Finder","Base Raid","Finds bases from item frames, armor stands, trading halls, pets and minecarts.",1],
-  ["Anti Vanish","Donut","Warns you when a player vanishes, with an optional on-screen alert.",1],
-  ["Amethyst Bypass","Donut","Picks up amethyst buds, with a minimum growth setting.",1],
-  ["Time Changer","Misc","Sets the time of day you see without changing the server.",0],
-  ["Freecam","Misc","Moves the camera freely while your player stays put.",0],
-  ["HUD Editor","Misc","Arrange the coordinates, clock, FPS and other HUD elements.",0]
+  ["PvP Bot", "Combat", "Locks onto the nearest enemy, moves around them and hits them for you: aim assist, trigger bot and movement in one.", 1],
+  ["Aim Assist", "Combat", "Smooth combat aim assist with FOV, range, part, and weapon filters.", 0],
+  ["Anchor Macro", "Combat", "Places, charges and blows up respawn anchors on right-click.", 0],
+  ["Auto Inventory Totem", "Combat", "Refills the offhand totem after a pop, through the inventory or a hotbar swap.", 0],
+  ["Crystal Aura", "Combat", "Places and breaks end crystals for the most damage.", 0],
+  ["Crystal Macro", "Combat", "Breaks and places crystals while you hold right-click.", 0],
+  ["Crystal Optimizer", "Combat", "Removes crystals on your screen as soon as your hit breaks them.", 0],
+  ["FastXP", "Combat", "Throws experience bottles every 100 ms while physical right-click is held.", 0],
+  ["Friend Guard", "Combat", "Stops you from hitting players on your friends list.", 0],
+  ["Hover Totem", "Combat", "Swaps a hovered inventory totem into the offhand or selected hotbar slot.", 0],
+  ["Kill Aura", "Combat", "Attacks nearby targets without moving your camera.", 0],
+  ["Mace", "Combat", "Swaps to a mace for smash hits while falling, with an optional smash assist.", 0],
+  ["Shield Breaker", "Combat", "Switches to an axe and hits when the targeted player is blocking with a shield.", 0],
+  ["Spear Swap", "Combat", "Swaps to your Lunge spear, lunges and swaps back.", 0],
+  ["Triggerbot", "Combat", "Hits the entity under the crosshair once the swing is charged, with a reaction delay.", 0],
+  ["W Tap Recode", "Combat", "Timed movement taps after a successful hit.", 0],
+  ["Auto Jump", "Movement", "Automatically jumps.", 0],
+  ["Auto Walk", "Movement", "Automatically walks forward.", 0],
+  ["Boat Fly", "Movement", "Transforms your boat (or any ridden vehicle) into a plane.", 0],
+  ["Boat Noclip", "Movement", "Fly your boat through blocks and entities.", 0],
+  ["Click TP", "Movement", "Teleports you to the block you click on.", 0],
+  ["Elytra Fly", "Movement", "Gives you more control over your elytra.", 0],
+  ["Elytra Swap", "Movement", "Swaps between your chestplate and elytra with one key.", 0],
+  ["Entity Control", "Movement", "Lets you control rideable entities without a saddle.", 0],
+  ["Entity Speed", "Movement", "Makes you go faster horizontally when riding entities.", 0],
+  ["Fly", "Movement", "Lets you fly.", 0],
+  ["Jesus", "Movement", "Walk on liquids and powder snow like Jesus.", 0],
+  ["No Jump Delay", "Movement", "Removes the delay between jumps.", 0],
+  ["Sneak", "Movement", "Sneaks for you.", 0],
+  ["Speed", "Movement", "Modifies your movement speed when moving on the ground.", 0],
+  ["Spider", "Movement", "Allows you to climb walls like a spider.", 0],
+  ["Sprint", "Movement", "Automatically sprints.", 0],
+  ["Trident Boost", "Movement", "Boosts you when using riptide with a trident.", 0],
+  ["ESP", "Render", "Highlights players, hostile and passive mobs with outlines, boxes and tracers.", 1],
+  ["Storage ESP", "Render", "Highlights storage blocks and spawners with per-type colours.", 1],
+  ["Tracers", "Render", "Displays tracer lines to specified entities.", 1],
+  ["Xray", "Render", "Hide or fade everything but a block whitelist to see ores through terrain.", 1],
+  ["Block ESP", "Render", "Highlights chosen blocks; touching blocks merge into one shape.", 0],
+  ["Freelook", "Render", "Turns the camera and the player separately.", 0],
+  ["Fullbright", "Render", "Brighten dark areas by overriding the client lightmap gamma.", 0],
+  ["Glow ESP", "Render", "Outlines entities through walls with a glow.", 0],
+  ["Hole ESP", "Render", "Highlights holes, tunnels, and staircases.", 0],
+  ["Item ESP", "Render", "Highlights selected dropped items with model outlines and tracers.", 0],
+  ["Low Health Warning", "Render", "Flashes the screen edges when your health is low.", 0],
+  ["Nametags", "Render", "Player nametags with held items, armour, health, ping and distance.", 0],
+  ["No Render", "Render", "Hide selected overlays, screen effects and entity renders.", 0],
+  ["Pearl Trajectory", "Render", "Predicts where a held pearl lands and previews the flight of thrown pearls.", 0],
+  ["Spawner Nametags", "Render", "Shows each spawner's mob and activation range over the block.", 0],
+  ["Time Changer", "Render", "Makes you able to set a custom time.", 0],
+  ["Trajectories", "Render", "Shows where your projectiles will land.", 0],
+  ["3D Character", "Visuals", "Replaces your player model with a 3D character.", 1],
+  ["Frost Pack", "Visuals", "Winter textures with one switch per part: ice crystal hearts, a hot cocoa hunger bar, candy cane sticks, a snowman totem and more.", 1],
+  ["Frost Sight", "Visuals", "Low graphics for high FPS, with an optional PvP texture pack. Your own settings come back when you turn it off.", 1],
+  ["Frost Sky", "Visuals", "Custom skies with nebulae, auroras, shooting stars and the Frostbite and Galaxy palettes.", 1],
+  ["Frost Wardrobe", "Visuals", "Your 3D character, knife, cape and tool skins in one place. Only you see them.", 1],
+  ["Jump Circles", "Visuals", "Draws a fading Frost Client ring where you jump.", 1],
+  ["Knife", "Visuals", "Replaces the first-person sword model with a local cosmetic knife and inspect animation.", 1],
+  ["Pet", "Visuals", "A pet that follows you around. Pick a polar bear, snow golem, wolf, cat, fox and more. Only you see it.", 1],
+  ["Snow Trail", "Visuals", "Leaves fading snowflakes on the ground where you walk.", 1],
+  ["Snowfall", "Visuals", "Gentle snow falls from the sky around you, in any biome. Only you can see it.", 1],
+  ["Block Overlay", "Visuals", "A smooth, animated outline and fill on the block you look at.", 0],
+  ["Color Grading", "Visuals", "Adds color, contrast and a vignette to the world.", 0],
+  ["Custom Crosshair", "Visuals", "Draws a configurable crosshair in place of the vanilla one.", 0],
+  ["Custom Fov", "Visuals", "Changes your field of view (FOV).", 0],
+  ["Custom Glint", "Visuals", "Recolours the enchantment glint and changes its speed and pattern size.", 0],
+  ["Glow Hood", "Visuals", "A glowing hood, cowl or halo for your player model.", 0],
+  ["Glow Wisps", "Visuals", "Stars, moons and wisps drift around your player.", 0],
+  ["Hand Aura", "Visuals", "Adds a glowing outline to your hand and held item.", 0],
+  ["Hand Pose", "Visuals", "Moves, rotates and resizes your first-person hands.", 0],
+  ["Hit Particles", "Visuals", "Spawns particles where your hits land.", 0],
+  ["Motion Blur", "Visuals", "Adds motion blur when you turn.", 0],
+  ["Particles", "Visuals", "Glowing particles for totem pops, projectiles and footsteps.", 0],
+  ["Swing Animation", "Visuals", "Changes your first-person swing animation.", 0],
+  ["Target ESP", "Visuals", "Draws a mark on your combat target.", 0],
+  ["Totem Spirit", "Visuals", "A glowing spirit rises when a player pops a totem.", 0],
+  ["Zoom", "Visuals", "Hold the key to zoom in.", 0],
+  ["Amethyst Bypass", "Base Raid", "Shows amethyst geodes hidden by anti-xray.", 1],
+  ["Entity Base Finder", "Base Raid", "Finds bases from the entities players leave around them: item frames, armor stands, trading halls, pets, farms...", 1],
+  ["Media Base Finder", "Base Raid", "Finds chunks full of popular base-building blocks and highlights them like Sus Chunk Finder.", 1],
+  ["Sus Chunk Finder", "Base Raid", "Outlines containers, machines, redstone and other base clues, with see-through squares, tracers and a chime.", 1],
+  ["Block Entity Debug", "Base Raid", "Shows every block entity the server sends, as ESP.", 0],
+  ["Chunk Scanner", "Base Raid", "Marks suspicious chunks with signs of player activity.", 0],
+  ["Home Meta", "Base Raid", "Re-sets a home, RTPs away, then teleports back home.", 0],
+  ["Larp Blocks", "Base Raid", "Highlights a list of important blocks in single-player.", 0],
+  ["Light Debug", "Base Raid", "Highlights artificial light underground.", 0],
+  ["Player Bypass", "Base Raid", "Flags chunks with signs of underground player bases from light data.", 0],
+  ["Prime Chunk Finder", "Base Raid", "Flags chunks with light and redstone changes below Y 0.", 0],
+  ["Quantum", "Base Raid", "Finds player activity in resent chunks.", 0],
+  ["Render Distance Toggle", "Base Raid", "Reloads chunks when you go below a Y level.", 0],
+  ["Render Util", "Base Raid", "Renders the chunks flagged by Quantum.", 0],
+  ["Anti Vanish", "Donut", "Detects vanished players.", 1],
+  ["Air Stuck", "Donut", "Freezes you in place, even mid-air.", 0],
+  ["Anti Trap", "Donut", "Allows you to escape from armor stands and chest minecarts.", 0],
+  ["Auto Relog", "Donut", "Relogs once when you go down to deepslate level.", 0],
+  ["Donut NoFall", "Donut", "Take no fall damage on DonutSMP.", 0],
+  ["Donut Speed Mine", "Donut", "Finishes breaking blocks before the full break time.", 0],
+  ["Fake Stats", "Donut", "Shows your own name and stats on the sidebar and tab list. Blank stats get scrambled.", 0],
+  ["Netherite Finder", "Donut", "Boxes Nether chunk sections hiding ancient debris.", 0],
+  ["Player Detection", "Donut", "Detects when players are in the world.", 0],
+  ["Spawner Drop", "Donut", "Pages through spawner storage and drops the loot on a timer.", 0],
+  ["Spawner Notifier", "Donut", "Scans chunks for mob spawners and highlights them.", 0],
+  ["Spawner Protect", "Donut", "Mines your spawners into an ender chest when someone gets close.", 0],
+  ["Staff List", "Donut", "Lists online DonutSMP staff.", 0],
+  ["Trident Util", "Donut", "Use tridents out of water and charge them faster.", 0],
+  ["Auto Clicker", "Misc", "Clicks the left and/or right mouse button at a randomised, human CPS.", 0],
+  ["Auto Eat", "Misc", "Eats hotbar or offhand food once hunger or health drops too low.", 0],
+  ["Auto Reconnect", "Misc", "Reconnects to the last server after an unexpected disconnect.", 0],
+  ["Auto Replenish", "Misc", "Refills a hotbar or offhand slot from the main inventory once it runs low.", 0],
+  ["Chat Macro", "Misc", "Sends chat messages or commands with a key press.", 0],
+  ["Coord Snapper", "Misc", "Copies the coordinates you look at or stand on with one key.", 0],
+  ["Freecam", "Misc", "Detached camera.", 0],
+  ["Legit Auto Tool", "Misc", "Auto tool that only switches hotbar slots like a player.", 0],
+  ["Name Protect", "Misc", "Shows aliases instead of player names on your screen.", 0],
+  ["No Inv Leak", "Misc", "Hides your items on screen for screen shares. Stream Only keeps them visible to you alone.", 0],
+  ["Skin Change", "Misc", "Wear any player's skin client-side.", 0],
+  ["Slow Swing", "Misc", "Control hand swing animation speed.", 0],
+  ["Spam", "Misc", "Spams specified messages in chat.", 0],
+  ["Weather Notifier", "Misc", "Shows an advancement-style toast when it starts raining.", 0],
+  ["Hive Map", "Frost Client", "Explore nearby chunks in a 3D map with underground and Y-slice views.", 0],
+  ["Hotkeys", "Frost Client", "Lists the modules you have bound to a key, and their keys.", 0],
+  ["HUD", "Frost Client", "Module list, coordinates and status overlays.", 0],
+  ["Media Player", "Frost Client", "Watch YouTube and play SoundCloud in-game, with an optional desktop media HUD.", 0],
+  ["Performance", "Frost Client", "Render performance settings.", 0],
+  ["Radar", "Frost Client", "A round radar of the players around you.", 0],
+  ["Region Map", "Frost Client", "DonutSMP region map with directional indicator.", 0],
+  ["Base Builder", "Base Builder", "Import a schematic, preview its placement and plan materials and shulker storage.", 0]
 ];
 const CATS = ["All", ...new Set(MODS.map(m => m[1]))];
-let cat = "All";
+let cat = "All", showAll = false;
+const more = document.getElementById("more");
+more.onclick = () => { showAll = true; draw(); };
 const tabs = document.getElementById("tabs"), grid = document.getElementById("grid"), q = document.getElementById("q");
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 tabs.innerHTML = CATS.map(c => `<button role="tab" data-c="${c}" class="${c===cat?"on":""}">${c}<span class="n">${c==="All"?MODS.length:MODS.filter(m=>m[1]===c).length}</span></button>`).join("");
@@ -476,7 +609,9 @@ q.oninput = draw;
 function draw(){
   const t = q.value.trim().toLowerCase();
   const list = MODS.filter(m => (cat === "All" || m[1] === cat) && (!t || (m[0] + " " + m[2]).toLowerCase().includes(t)));
-  grid.innerHTML = list.length ? list.map(m => `<div class="mod"><div class="mod-h"><h4>${esc(m[0])}</h4><span class="tag${m[3]?" new":""}">${m[3]?"Frost":esc(m[1])}</span></div><p>${esc(m[2])}</p></div>`).join("")
+  const cut = cat === "All" && !t && !showAll ? 18 : list.length;
+  more.hidden = cut >= list.length; more.textContent = "Show all " + list.length + " modules";
+  grid.innerHTML = list.length ? list.slice(0, cut).map(m => `<div class="mod"><div class="mod-h"><h4>${esc(m[0])}</h4><span class="tag${m[3]?" new":""}">${m[3]?"Frost":esc(m[1])}</span></div><p>${esc(m[2])}</p></div>`).join("")
     : `<div class="empty">No modules match "${esc(q.value)}".</div>`;
 }
 draw();
@@ -488,6 +623,31 @@ document.getElementById("vpick").onclick = e => {
   document.getElementById("jarlink").href = base + jar; document.getElementById("shalink").href = base + jar + ".sha256";
   document.getElementById("jarname").textContent = jar; document.getElementById("jarsub").textContent = "Mod jar for Minecraft " + b.dataset.v + " · manual install";
 };
+
+// Falling snowflakes behind the page.
+(() => {
+  const c = document.getElementById("snow"), x = c.getContext("2d");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let W, H, F = [];
+  const size = () => { W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; };
+  size(); addEventListener("resize", size);
+  for (let i = 0; i < 70; i++) F.push({x: Math.random(), y: Math.random(), d: Math.random(), r: Math.random() * 6.28, s: Math.random() - .5});
+  const flake = (r) => { for (let k = 0; k < 6; k++) { x.rotate(Math.PI / 3); x.moveTo(0, 0); x.lineTo(0, -r); x.moveTo(0, -r * .55); x.lineTo(r * .25, -r * .78); x.moveTo(0, -r * .55); x.lineTo(-r * .25, -r * .78); } };
+  let last = performance.now();
+  (function tick(now) {
+    const dt = Math.min(50, now - last) / 1000; last = now;
+    x.clearRect(0, 0, W, H); const k = devicePixelRatio;
+    for (const f of F) {
+      f.y += dt * (.02 + f.d * .05); f.x += dt * Math.sin(now / 2000 + f.r) * .006; f.r += dt * f.s;
+      if (f.y > 1.03) { f.y = -.03; f.x = Math.random(); }
+      const r = (2 + f.d * 7) * k;
+      x.save(); x.translate(f.x * W, f.y * H); x.rotate(f.r); x.globalAlpha = .15 + f.d * .35;
+      x.strokeStyle = "#cfeaff"; x.lineWidth = Math.max(1, r / 7); x.lineCap = "round";
+      x.beginPath(); if (f.d < .35) x.arc(0, 0, r * .3, 0, 6.28); else flake(r); x.stroke(); x.restore();
+    }
+    requestAnimationFrame(tick);
+  })(last);
+})();
 </script>
 </body>
 </html>
