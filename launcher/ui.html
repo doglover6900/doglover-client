@@ -45,6 +45,7 @@ h2{font:600 20px/1.2 var(--display);margin-bottom:4px}
 .controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .seg{display:inline-flex;padding:4px;border-radius:11px;background:rgba(10,16,28,.75);border:1px solid var(--line-2)}
 .seg button{height:36px;padding:0 16px;border-radius:8px;color:var(--muted);font-weight:600;font-size:13px;transition:all .15s}
+.seg button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;vertical-align:-3px;margin-right:6px}
 .seg button.on{background:var(--surface-2);color:var(--text);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px var(--line-2)}
 .btn{height:46px;padding:0 26px;border-radius:11px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:10px;transition:filter .15s,transform .05s,background .15s}
 .btn svg{width:18px;height:18px;fill:currentColor}
@@ -116,7 +117,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
           <h1>Frost Client</h1>
           <p>A winter-themed Fabric client for Minecraft. Pick your version, install in one click, and play from the official Minecraft Launcher.</p>
           <div class="controls">
-            <div class="seg" id="seg"><button data-v="26.2">26.2</button><button data-v="26.3">26.3</button></div>
+            <div class="seg" id="seg" title="Minecraft version"><button data-v="26.2">26.2</button><button data-v="26.3">26.3</button></div>
+            <div class="seg" id="vseg" title="Simple Voice Chat"><button data-vc="1"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>With voice chat</button><button data-vc="0">Without</button></div>
+          </div>
+          <div class="controls" style="margin-top:12px">
             <button class="btn primary" id="main"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Install</span></button>
             <button class="btn ghost" id="reinstall" style="display:none">Reinstall</button>
           </div>
@@ -189,9 +193,10 @@ function md(t){ // small markdown subset for release notes
 function render(){
   if(!S) return;
   $$("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===version));
-  const b = S.builds[version], inst = b.installed;
-  $("#main span").textContent = inst ? "Play" : (b.legacy ? "Update to Frost" : "Install");
-  $("#main svg").innerHTML = inst ? '<path d="M8 5v14l11-7z"/>' : '<path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  const b = S.builds[version], vcWant = !!S.settings.voice_chat, apply = b.installed && b.voice !== vcWant, inst = b.installed && !apply;
+  $$("#vseg button").forEach(x=>x.classList.toggle("on",(x.dataset.vc==="1")===vcWant));
+  $("#main span").textContent = apply ? (vcWant ? "Add voice chat" : "Remove voice chat") : inst ? "Play" : (b.legacy ? "Update to Frost" : "Install");
+  $("#main svg").innerHTML = inst ?'<path d="M8 5v14l11-7z"/>' : '<path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   $("#reinstall").style.display = inst ? "" : "none";
   for (const v of ["26.2","26.3"]){
     const el=$("#s"+v.replace(".","")), x=S.builds[v];
@@ -215,9 +220,11 @@ window.ui = {
 async function install(){ working=true; render(); note(""); ui.progress(0,"Preparing"); if(!(await api().install(version))){ working=false; render() } }
 $("#main").onclick = async () => {
   if(!S||working) return;
-  if(S.builds[version].installed){ note(await api().play(version)) } else install();
+  const b=S.builds[version];
+  if(b.installed && b.voice===!!S.settings.voice_chat){ note(await api().play(version)) } else install();
 };
 $("#reinstall").onclick = install;
+$$("#vseg button").forEach(x=>x.onclick=()=>{ if(working) return; save({voice_chat:x.dataset.vc==="1"}); note("") });
 $$("#seg button").forEach(b=>b.onclick=()=>{ if(working) return; version=b.dataset.v; save({version}); note("") });
 $$(".nav button").forEach(b=>b.onclick=()=>{ $$(".nav button").forEach(x=>x.classList.toggle("on",x===b)); $$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.view)) });
 $$("[data-url]").forEach(b=>b.onclick=()=>api().open_url(b.dataset.url));

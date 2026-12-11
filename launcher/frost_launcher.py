@@ -179,6 +179,7 @@ class Api:
             "settings": self.settings,
             "links": LINKS,
             "builds": {v: {"installed": self._installed(v), "folder": game_dir(v),
+                           "voice": bool(glob.glob(os.path.join(game_dir(v), "mods", "voicechat-*.jar"))),
                            "legacy": bool(glob.glob(os.path.join(game_dir(v) if v == "26.2" else os.path.join(mc_dir(), "doglover-26.3"), "mods", "doglover-client-*.jar")))}
                        for v in BUILDS},
             "busy": self.busy,
