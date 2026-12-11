@@ -1,5 +1,5 @@
 # Frost Client: paints the main-menu scene layers (menu/bg_sky.jpg, bg_sun.png, bg_mid.png, bg_near.png) as a snowy night
-# and replaces Spectre's four ghost mascot poses (ghost_idle/active/freecam/roles.png) with snowmen in the same spots.
+# and replaces Spectre's four ghost mascot poses (ghost_idle/active/freecam/roles.png) with crystal snowflakes in the same spots.
 # Usage: python -I gen.py <extracted Spectre jar dir> <newassets dir>
 import math, random, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -64,15 +64,6 @@ def hills(W, H, ybase, amp, col, seed):
         pts.append((x, y))
     pts.append((W, H)); return pts
 
-def snowman_sil(d, cx, base, s, col):
-    """Snowman silhouette with a top hat and stick arms."""
-    for r, y in ((.34, .30), (.26, .82), (.19, 1.24)):
-        d.ellipse([cx - r*s, base - (y + r)*s, cx + r*s, base - (y - r)*s], fill=col)
-    d.rectangle([cx - .24*s, base - 1.44*s, cx + .24*s, base - 1.40*s], fill=col)
-    d.rectangle([cx - .15*s, base - 1.74*s, cx + .15*s, base - 1.42*s], fill=col)
-    for side in (-1, 1):
-        d.line([(cx + side*.22*s, base - .9*s), (cx + side*.55*s, base - 1.15*s)], fill=col, width=max(2, int(s*.03)))
-
 def near_layer(W, H):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     col = (214, 234, 250, 255)
@@ -80,7 +71,6 @@ def near_layer(W, H):
     rnd = random.Random(11)
     for x in (.04, .10, .90, .96, .84):
         pine(d, x*W, H*.9, H*rnd.uniform(.36, .52), H*.17, (16, 44, 56, 255), (236, 246, 255, 255))
-    snowman_sil(d, W*.30, H*.86, H*.22, (16, 30, 48, 255))
     d.rectangle([0, H*.93, W, H], fill=col)
     return im
 
@@ -103,54 +93,43 @@ near = near_layer(W, H); near.save(OUT + '/menu/bg_near.png')
 comp = sk.resize((W, H)).convert('RGBA'); comp.alpha_composite(sn.resize((600, 600)), (1000, 150)); comp.alpha_composite(mid); comp.alpha_composite(near)
 comp.convert('RGB').save(OUT + '/spectre_backdrop.png')
 
-# ---------- snowman mascot ----------
-def ell(cx, cy, rx, ry, rot=0, n=48):
-    pts = []
-    for i in range(n):
-        a = i/n*6.2832; x = rx*math.cos(a); y = ry*math.sin(a)
-        pts.append((cx + x*math.cos(rot) - y*math.sin(rot), cy + x*math.sin(rot) + y*math.cos(rot)))
-    return pts
-
-def snowman(size, expr='happy', hat=False):
-    """Snowman head and shoulders: snowball head, coal eyes and smile, carrot nose, red scarf, top hat
-    (or a yellow hard hat where Spectre's ghost wore one)."""
-    S = 3; N = size*S; im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    U = lambda v: v*N
-    OL = (28, 52, 84, 255); SNOW = (246, 251, 255, 255); SHADE = (204, 224, 242, 255); COAL = (26, 33, 48, 255)
-    RED = (216, 48, 58, 255); CARROT = (255, 138, 42, 255)
-    def shape(pts, col):
-        d.polygon([(U(x), U(y)) for x, y in pts], fill=col)
-    def outlined(pts, col):
-        cx = sum(p[0] for p in pts)/len(pts); cy = sum(p[1] for p in pts)/len(pts); big = []
-        for x, y in pts:
-            dx, dy = x-cx, y-cy; L = math.hypot(dx, dy) or 1
-            big.append((x+dx/L*.016, y+dy/L*.016))
-        shape(big, OL); shape(pts, col)
-    outlined(ell(.5, .98, .40, .22), SNOW)                       # shoulders (body snowball)
-    shape(ell(.5, 1.02, .34, .14), SHADE)
-    outlined(ell(.5, .56, .30, .29), SNOW)                       # head
-    shape(ell(.56, .62, .22, .2), (236, 245, 253, 255))
-    outlined([(.22, .78), (.78, .78), (.80, .86), (.20, .86)], RED)   # scarf
-    outlined([(.64, .80), (.74, .80), (.80, .98), (.68, .99)], RED)
-    for ex in (.40, .60):                                         # coal eyes
-        d.ellipse([U(ex-.04), U(.48-.045), U(ex+.04), U(.48+.045)], fill=COAL)
-        d.ellipse([U(ex-.018), U(.48-.03), U(ex+.004), U(.48-.008)], fill=(255, 255, 255, 255))
-    if expr == 'angry':
-        d.line([(U(.32), U(.38)), (U(.45), U(.43))], fill=COAL, width=int(N*.022)); d.line([(U(.68), U(.38)), (U(.55), U(.43))], fill=COAL, width=int(N*.022))
-    outlined([(.5, .55), (.5, .62), (.74, .60)], CARROT)          # carrot nose
-    for i in range(-2, 3):                                        # coal smile (frown when angry)
-        dy = i*i*.008 if expr != 'angry' else -i*i*.008
-        y = .70 + dy if expr != 'angry' else .72 + dy
-        d.ellipse([U(.5+i*.055-.018), U(y-.018), U(.5+i*.055+.018), U(y+.018)], fill=COAL)
-    if hat:
-        d.pieslice([U(.26), U(.10), U(.74), U(.52)], 180, 360, fill=(250, 205, 40, 255), outline=OL, width=int(N*.012))
-        d.rectangle([U(.22), U(.29), U(.78), U(.33)], fill=(250, 205, 40, 255), outline=OL, width=int(N*.01))
-    else:
-        d.rectangle([U(.28), U(.27), U(.72), U(.31)], fill=COAL)  # top hat brim, red band, crown
-        d.rectangle([U(.36), U(.04), U(.64), U(.28)], fill=COAL)
-        d.rectangle([U(.36), U(.21), U(.64), U(.26)], fill=RED)
+# ---------- crystal snowflake mascot ----------
+def crystal(size, bright=False):
+    """Frost's mascot: a crystalline six-armed snowflake with tapered arms, three pairs of branches, diamond tips,
+    a hexagon core and a soft icy glow."""
+    S = 4; N = size*S; c = N/2; r = N*.40
+    im = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+    glow = Image.new('RGBA', (N, N), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    gd.ellipse([c-r*.9, c-r*.9, c+r*.9, c+r*.9], fill=(127, 212, 255, 120 if bright else 80))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(N*.08)))
+    d = ImageDraw.Draw(im)
+    ICE = (127, 212, 255, 255); FROST = (236, 248, 255, 255); DEEP = (30, 92, 150, 255); OL = (20, 60, 104, 255)
+    def arm_pts(ang, w0, tip):
+        ux, uy = math.cos(ang), math.sin(ang); px, py = -uy, ux
+        return [(c + ux*r*.08 + px*w0, c + uy*r*.08 + py*w0), (c + ux*tip, c + uy*tip), (c + ux*r*.08 - px*w0, c + uy*r*.08 - py*w0)]
+    for layer, (col, grow) in enumerate(((OL, 1.0), (FROST, 0.0))):
+        for i in range(6):
+            ang = -math.pi/2 + i*math.pi/3
+            d.polygon(arm_pts(ang, r*.09 + grow*N*.012, r + grow*N*.012), fill=col)
+            for at, ln, wd in ((.36, .30, .055), (.58, .24, .045), (.78, .15, .035)):
+                bx, by = c + math.cos(ang)*r*at, c + math.sin(ang)*r*at
+                for sd in (-1, 1):
+                    b = ang + sd*1.0
+                    d.line([(bx, by), (bx + math.cos(b)*r*ln, by + math.sin(b)*r*ln)], fill=col, width=max(1, int(r*wd + grow*N*.02)))
+            tx, ty = c + math.cos(ang)*r, c + math.sin(ang)*r; dd = r*.08 + grow*N*.01
+            ux, uy = math.cos(ang), math.sin(ang)
+            d.polygon([(tx+ux*dd, ty+uy*dd), (tx-uy*dd*.7, ty+ux*dd*.7), (tx-ux*dd, ty-uy*dd), (tx+uy*dd*.7, ty-ux*dd*.7)], fill=col if layer == 0 else ICE)
+    for i in range(6):   # icy centre line on each arm
+        ang = -math.pi/2 + i*math.pi/3
+        d.line([(c, c), (c + math.cos(ang)*r*.95, c + math.sin(ang)*r*.95)], fill=ICE, width=max(1, int(r*.03)))
+    hexa = lambda rr: [(c + math.cos(math.pi/6 + k*math.pi/3)*rr, c + math.sin(math.pi/6 + k*math.pi/3)*rr) for k in range(6)]
+    d.polygon(hexa(r*.22), fill=DEEP, outline=FROST, width=max(1, int(r*.03)))
+    d.polygon(hexa(r*.1), fill=FROST)
+    if bright:
+        for sx, sy, ss in ((.78, .2, .05), (.2, .3, .035), (.82, .74, .03)):
+            x, y, q = N*sx, N*sy, N*ss
+            d.polygon([(x, y-q), (x+q*.25, y-q*.25), (x+q, y), (x+q*.25, y+q*.25), (x, y+q), (x-q*.25, y+q*.25), (x-q, y), (x-q*.25, y-q*.25)], fill=FROST)
     return im.resize((size, size), Image.LANCZOS)
-
 def comps(a):
     # bounding boxes of connected alpha regions (coarse, via downsample + flood)
     sm = (np.array(Image.fromarray(a).resize((a.shape[1]//6, a.shape[0]//6))) > 30)
@@ -180,10 +159,9 @@ for name, expr in (('ghost_idle', 'happy'), ('ghost_active', 'angry'), ('ghost_f
     for (x0, y0, x1, y1) in comps(a[..., 3]):
         cw, ch = x1-x0, y1-y0
         sub = a[y0:y1, x0:x1]
-        yellow = ((sub[..., 0] > 220) & (sub[..., 1] > 170) & (sub[..., 2] < 90) & (sub[..., 3] > 200)).sum() > 200
         side = int(min(cw, ch*1.15)) if name != 'ghost_freecam' else int(min(cw*.78, ch))
         side = max(side, 40)
-        d = snowman(side, expr if name != 'ghost_roles' else 'angry', hat=bool(yellow))
+        d = crystal(side, bright=(expr == 'angry'))
         px = x0 + (0 if name == 'ghost_freecam' else (cw-side)//2); py = y0 + max(0, (ch-side)//2) + (int(ch*.1) if name == 'ghost_freecam' else 0)
         out.alpha_composite(d, (px, py))
         if name == 'ghost_freecam': camera(out, (x0, y0, x1, y1))
