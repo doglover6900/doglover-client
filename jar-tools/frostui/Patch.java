@@ -50,22 +50,31 @@ public class Patch {
 
         String cg = "net/spectre/client/gui/ClickGuiRenderer.class";
         ClassNode c = read(in.resolve(cg));
+        // Frost's own module menu (FrostGui): open up ClickGuiRenderer's members so FrostGui can reuse the setting rows,
+        // then send the workspace frame and the Modules page to FrostGui.frame / FrostGui.modules.
+        String CGR = "net/spectre/client/gui/ClickGuiRenderer", GUI = "net/spectre/client/gui/FrostGui";
+        int PRIV = Opcodes.ACC_PRIVATE | Opcodes.ACC_PROTECTED;
+        for (FieldNode f : c.fields) f.access = (f.access & ~PRIV) | Opcodes.ACC_PUBLIC;
+        for (MethodNode mm : c.methods) if (!mm.name.startsWith("lambda$") && !mm.name.startsWith("<")) mm.access = (mm.access & ~PRIV) | Opcodes.ACC_PUBLIC;
         MethodNode frame = method(c, "renderWorkspaceFrame", "(FF)V");
-        AbstractInsnNode hit = null;
-        for (AbstractInsnNode n : frame.instructions) {
-            if (n instanceof MethodInsnNode mi && mi.owner.equals("imgui/ImDrawList") && mi.name.equals("addRectFilled")) { hit = n; break; }
-        }
-        if (hit == null) throw new IllegalStateException("addRectFilled not found");
         InsnList l = new InsnList();
-        l.add(new VarInsnNode(Opcodes.ALOAD, 4));
-        for (String f : new String[]{"workspaceX", "workspaceY", "workspaceW", "workspaceH"}) {
-            l.add(new VarInsnNode(Opcodes.ALOAD, 0));
-            l.add(new FieldInsnNode(Opcodes.GETFIELD, "net/spectre/client/gui/ClickGuiRenderer", f, "F"));
-        }
-        l.add(new VarInsnNode(Opcodes.FLOAD, 1));
-        l.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "workspace", "(" + DL + "FFFFF)V", false));
-        frame.instructions.insert(hit, l);
+        l.add(new VarInsnNode(Opcodes.ALOAD, 0)); l.add(new VarInsnNode(Opcodes.FLOAD, 1)); l.add(new VarInsnNode(Opcodes.FLOAD, 2));
+        l.add(new MethodInsnNode(Opcodes.INVOKESTATIC, GUI, "frame", "(L" + CGR + ";FF)V", false));
+        l.add(new InsnNode(Opcodes.RETURN));
+        frame.instructions = l; frame.tryCatchBlocks.clear(); if (frame.localVariables != null) frame.localVariables.clear();
+        MethodNode work = method(c, "renderProfessionalWorkspace", "(FFF)V");
+        InsnList w2 = new InsnList();
+        w2.add(new VarInsnNode(Opcodes.ALOAD, 0)); for (int i = 1; i <= 3; i++) w2.add(new VarInsnNode(Opcodes.FLOAD, i));
+        w2.add(new MethodInsnNode(Opcodes.INVOKESTATIC, GUI, "modules", "(L" + CGR + ";FFF)V", false));
+        w2.add(new InsnNode(Opcodes.RETURN));
+        work.instructions = w2; work.tryCatchBlocks.clear(); if (work.localVariables != null) work.localVariables.clear();
+        for (InnerClassNode ic : c.innerClasses) if (ic.name.startsWith(CGR + "$")) ic.access = (ic.access & ~PRIV) | Opcodes.ACC_PUBLIC;
         write(c, out.resolve(cg));
+        String tabCls = CGR + "$Tab.class";
+        ClassNode tabN = read(in.resolve(tabCls));
+        tabN.access |= Opcodes.ACC_PUBLIC;
+        for (InnerClassNode ic : tabN.innerClasses) if (ic.name.startsWith(CGR + "$")) ic.access = (ic.access & ~PRIV) | Opcodes.ACC_PUBLIC;
+        write(tabN, out.resolve(tabCls));
 
         // Snowflakes on every themed surface: call FrostDecor.flakes(dl, x, y, w, h, alpha) first in
         // SurfaceBackground.draw(dl, surface, x, y, w, h, rounding, alpha).
@@ -78,6 +87,68 @@ public class Patch {
         p.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "flakes", "(" + DL + "FFFFF)V", false));
         draw.instructions.insert(p);
         write(s, out.resolve(sb));
+        // Title screen and Accounts panel look (FrostMenu): DuskMenu.render and DuskWidgets' drawing helpers call FrostMenu.
+        String FM = "net/spectre/client/gui/mainmenu/FrostMenu";
+        String dmCls = "net/spectre/client/gui/mainmenu/DuskMenu.class";
+        ClassNode dmN = read(in.resolve(dmCls));
+        MethodNode dmR = method(dmN, "render", "(Lnet/spectre/client/gui/mainmenu/MenuContext;)V");
+        InsnList dmL = new InsnList();
+        dmL.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        dmL.add(new MethodInsnNode(Opcodes.INVOKESTATIC, FM, "render", dmR.desc, false));
+        dmL.add(new InsnNode(Opcodes.RETURN));
+        dmR.instructions = dmL; dmR.tryCatchBlocks.clear(); if (dmR.localVariables != null) dmR.localVariables.clear();
+        write(dmN, out.resolve(dmCls));
+        String dwCls = "net/spectre/client/gui/mainmenu/DuskWidgets.class";
+        ClassNode dwN = read(in.resolve(dwCls));
+        int swapped = 0;
+        for (MethodNode mm : dwN.methods) {
+            if ((mm.access & Opcodes.ACC_STATIC) == 0) continue;
+            if (!java.util.Set.of("cartouche", "cartoucheButton", "shenRing", "ringButton", "tag", "panel", "row", "field").contains(mm.name)) continue;
+            InsnList fl = new InsnList();
+            int slot = 0;
+            for (Type at : Type.getArgumentTypes(mm.desc)) { fl.add(new VarInsnNode(at.getOpcode(Opcodes.ILOAD), slot)); slot += at.getSize(); }
+            fl.add(new MethodInsnNode(Opcodes.INVOKESTATIC, FM, mm.name, mm.desc, false));
+            fl.add(new InsnNode(Type.getReturnType(mm.desc).getOpcode(Opcodes.IRETURN)));
+            mm.instructions = fl; mm.tryCatchBlocks.clear(); if (mm.localVariables != null) mm.localVariables.clear();
+            swapped++;
+        }
+        if (swapped != 8) throw new IllegalStateException("DuskWidgets helpers found: " + swapped);
+        write(dwN, out.resolve(dwCls));
+        // Accounts window box: the shadow before, and the fill + border after, the panel colour constant become FrostMenu calls.
+        String cpCls = "net/spectre/client/gui/mainmenu/ConnectionsPanel.class";
+        ClassNode cpN = read(in.resolve(cpCls));
+        MethodNode cpD = method(cpN, "draw", "()V");
+        AbstractInsnNode mark = null;
+        for (AbstractInsnNode n : cpD.instructions) if (n instanceof LdcInsnNode ld && Integer.valueOf(-15461610).equals(ld.cst)) { mark = n; break; }
+        if (mark == null) throw new IllegalStateException("ConnectionsPanel panel colour not found");
+        String DLX = "Limgui/ImDrawList;";
+        AbstractInsnNode back = mark;
+        while (back != null && !(back instanceof MethodInsnNode mi && mi.name.equals("addRectFilled"))) back = back.getPrevious();
+        AbstractInsnNode fwd = mark;
+        while (fwd != null && !(fwd instanceof MethodInsnNode mi && mi.name.equals("addRectFilled"))) fwd = fwd.getNext();
+        AbstractInsnNode brd = fwd;
+        while (brd != null && !(brd instanceof MethodInsnNode mi && mi.name.equals("addRect"))) brd = brd.getNext();
+        if (back == null || fwd == null || brd == null) throw new IllegalStateException("ConnectionsPanel box calls not found");
+        cpD.instructions.set(back, new MethodInsnNode(Opcodes.INVOKESTATIC, FM, "windowShadow", "(" + DLX + "FFFFI)V", false));
+        cpD.instructions.set(fwd, new MethodInsnNode(Opcodes.INVOKESTATIC, FM, "windowFill", "(" + DLX + "FFFFI)V", false));
+        cpD.instructions.set(brd, new MethodInsnNode(Opcodes.INVOKESTATIC, FM, "windowBorder", "(" + DLX + "FFFFIFIF)V", false));
+        write(cpN, out.resolve(cpCls));
+
+        // Title screen + loading screen backdrop: after the picture, crystal snowflakes fall (FrostDecor.backdropSnow).
+        String sbCls = "net/spectre/client/gui/SpectreBrand.class";
+        ClassNode sbN = read(in.resolve(sbCls));
+        MethodNode bd = method(sbN, "backdrop", "(" + DL + "FFFF)V");
+        int rets = 0;
+        for (AbstractInsnNode n : bd.instructions.toArray()) {
+            if (n.getOpcode() != Opcodes.RETURN) continue;
+            InsnList sn = new InsnList();
+            sn.add(new VarInsnNode(Opcodes.ALOAD, 0)); sn.add(new VarInsnNode(Opcodes.FLOAD, 1)); sn.add(new VarInsnNode(Opcodes.FLOAD, 2)); sn.add(new VarInsnNode(Opcodes.FLOAD, 4));
+            sn.add(new MethodInsnNode(Opcodes.INVOKESTATIC, DECOR, "backdropSnow", "(" + DL + "FFF)V", false));
+            bd.instructions.insertBefore(n, sn); rets++;
+        }
+        if (rets == 0) throw new IllegalStateException("SpectreBrand.backdrop has no return");
+        write(sbN, out.resolve(sbCls));
+
         // Main menu: keep the backdrop, then draw falling snow.
         String ds = "net/spectre/client/gui/mainmenu/DuskScene.class";
         ClassNode dn = read(in.resolve(ds));
@@ -119,7 +190,7 @@ public class Patch {
         }
         if (size == null || listOf == null) throw new IllegalStateException("createModules layout changed");
         int count = size.operand;
-        String[] added = {"net/spectre/client/module/impl/render/FrostPackModule", "net/spectre/client/module/impl/render/SnowTrailModule", "net/spectre/client/module/impl/render/FrostSightModule", "net/spectre/client/module/impl/render/FrostWardrobeModule", "net/spectre/client/module/impl/render/MediaBaseFinderModule", "net/spectre/client/module/impl/render/EntityBaseFinderModule", "net/spectre/client/module/impl/render/PetModule", "net/spectre/client/module/impl/combat/PvpBotModule"};
+        String[] added = {"net/spectre/client/module/impl/render/FrostPackModule", "net/spectre/client/module/impl/render/SnowTrailModule", "net/spectre/client/module/impl/render/SnowfallModule", "net/spectre/client/module/impl/render/FrostSightModule", "net/spectre/client/module/impl/render/FrostWardrobeModule", "net/spectre/client/module/impl/render/MediaBaseFinderModule", "net/spectre/client/module/impl/render/EntityBaseFinderModule", "net/spectre/client/module/impl/render/PetModule", "net/spectre/client/module/impl/combat/PvpBotModule"};
         size.operand = count + added.length;
         InsnList d = new InsnList();
         for (int i = 0; i < added.length; i++) {
@@ -500,6 +571,6 @@ public class Patch {
         }
         if (lines != 2 || quads != 1) throw new IllegalStateException("LoadingScreens.draw gauge changed: " + lines + " lines, " + quads + " quads");
         write(lsn, out.resolve(ls + ".class"));
-        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer.renderWorkspaceFrame, SurfaceBackground.draw, DuskScene.draw, HudChrome.card, SusChunkFinderModule (chime + chunk squares), BuiltinModuleProvider.createModules (" + count + " -> " + (count + added.length) + " modules)");
+        System.out.println("patched WorkspaceMascot.drawRig/drawSplash, ClickGuiRenderer (FrostGui frame + Modules page), DuskMenu.render + DuskWidgets helpers (FrostMenu), SurfaceBackground.draw, DuskScene.draw, HudChrome.card, SusChunkFinderModule (chime + chunk squares), BuiltinModuleProvider.createModules (" + count + " -> " + (count + added.length) + " modules)");
     }
 }
