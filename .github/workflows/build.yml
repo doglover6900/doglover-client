@@ -11,31 +11,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # Each jar is stored in two parts (browser uploads are limited in size); join them and check the hash.
-      # doglover-client.jar is the Minecraft 26.2 build, doglover-client-26.3.jar the 26.3 build.
+      # frost-client.jar is the Minecraft 26.2 build, frost-client-26.3.jar the 26.3 build.
       - name: Join jars
         shell: pwsh
         run: |
-          foreach ($jar in 'doglover-client.jar', 'doglover-client-26.3.jar') {
+          foreach ($jar in 'frost-client.jar', 'frost-client-26.3.jar') {
             $a = [IO.File]::ReadAllBytes("release/$jar.part1")
             $b = [IO.File]::ReadAllBytes("release/$jar.part2")
             [IO.File]::WriteAllBytes("release/$jar", $a + $b)
-            $want = (Get-Content "release/$jar.sha256" -Raw).Trim()
+            $want = (Get-Content "release/$jar.sha256" -Raw).Trim().Split()[0].ToLower()
             $got = (Get-FileHash "release/$jar" -Algorithm SHA256).Hash.ToLower()
             if ($got -ne $want) { throw "Joined $jar hash $got does not match $want" }
+            Set-Content "release/$jar.sha256" "$got  $jar" -NoNewline
           }
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyinstaller
-      - run: pyinstaller --onefile --name Doglover-Installer Doglover6900Installer.py
-      - run: pyinstaller --onefile --noconsole --name Doglover-Launcher Doglover-Launcher.py
-      # Attach the launcher, the console installer and the client jar to the release.
-      # The website and installers use /releases/latest/download/<name>, so keep these names fixed.
+      - run: pip install pyinstaller pywebview
+      - name: Build Frost Launcher
+        shell: pwsh
+        run: |
+          pyinstaller --onefile --noconsole --name Frost-Launcher --icon launcher/frost.ico `
+            --add-data "launcher/ui.html;." --add-data "launcher/hero.jpg;." launcher/frost_launcher.py
+      # The website and the launcher use /releases/latest/download/<name>, so keep these names fixed.
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.release.tag_name || 'latest' }}
           files: |
-            dist/Doglover-Launcher.exe
-            dist/Doglover-Installer.exe
-            release/doglover-client.jar
-            release/doglover-client-26.3.jar
+            dist/Frost-Launcher.exe
+            release/frost-client.jar
+            release/frost-client.jar.sha256
+            release/frost-client-26.3.jar
+            release/frost-client-26.3.jar.sha256
