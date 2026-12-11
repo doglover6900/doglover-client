@@ -3,7 +3,7 @@
 param([switch]$EnterWorld, [Parameter(ValueFromRemainingArguments = $true)][string[]]$Commands)
 $in = Join-Path $PSScriptRoot 'input.ps1'
 if ($EnterWorld) {
-    & $in -Click 0.5,0.563; Start-Sleep 2
+    & $in -Click 0.5,0.482; Start-Sleep 2   # Singleplayer on the Frost title screen
     & $in -Click 0.4,0.28; Start-Sleep -Milliseconds 300
     & $in -Click 0.31,0.825; Start-Sleep 15
 }
